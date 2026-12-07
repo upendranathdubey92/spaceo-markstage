@@ -10,15 +10,18 @@ import Contours from './Contours.astro';
     <div class="t-label flex flex-wrap items-center gap-x-6 gap-y-2 text-soft" data-reveal>
       <span class="flex items-center gap-2">
         <span class="h-1.5 w-1.5 rounded-full bg-brand"></span>
-        Variant 02 · Editorial
+        Est. 2010
       </span>
       <span>1,200+ clients</span>
       <span class="hidden sm:inline">97% retention</span>
     </div>
 
-    <h1 class="t-display mt-10 max-w-[13ch] text-ink" data-split>
-      We build the <span class="text-accent">unglamorous</span> half that has to work.
-    </h1>
+    {/* the styled word and its comma sit in one nowrap box: the word split
+          makes each word inline-block, which otherwise lets the line break
+          between "ships" and the comma */}
+      <h1 class="t-display mt-10 max-w-[15ch] text-ink" data-split>
+        Software that <span class="whitespace-nowrap"><span class="text-accent">ships</span>,</span> not slideware.
+      </h1>
 
     <div class="mt-14 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
       <p class="max-w-lg text-pretty text-[17px] leading-relaxed text-muted" data-reveal>

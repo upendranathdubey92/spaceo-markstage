@@ -2,10 +2,7 @@
 import Button from './Button.astro';
 import Logo from './Logo.astro';
 import ThemeSwitcher from './ThemeSwitcher.astro';
-import VariantLink from './VariantLink.astro';
 import { navigation } from '../lib/content';
-
-const onV2 = Astro.url.pathname.startsWith('/v2');
 
 const nav = navigation.primary;
 ---
@@ -30,7 +27,6 @@ const nav = navigation.primary;
     </nav>
 
     <div class="flex items-center gap-2 sm:gap-3">
-      <VariantLink to={onV2 ? "v1" : "v2"} />
       <ThemeSwitcher />
       <span class="hidden lg:block">
         <Button href="/contact/" size="md">Start a project</Button>

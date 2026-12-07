@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
-import Services from '../components/Services.astro';
-import KeyStats from '../components/KeyStats.astro';
+import Hero from '../components/v2/HeroV2.astro';
+import Services from '../components/v2/ServiceIndex.astro';
+import KeyStats from '../components/v2/DataStrip.astro';
 import CtaBanner from '../components/CtaBanner.astro';
-import CaseStudies from '../components/CaseStudies.astro';
+import CaseStudies from '../components/v2/WorkScroller.astro';
 import Testimonials from '../components/Testimonials.astro';
 import CardGrid from '../components/CardGrid.astro';
 import ClientLogos from '../components/ClientLogos.astro';
@@ -127,7 +127,8 @@ const engagementCards = [
 ];
 
 const chapters = [
-  { id: 'services', label: 'Capabilities' },
+  { id: 'capabilities', label: 'Capabilities' },
+  { id: 'numbers', label: 'Numbers' },
   { id: 'applied-ai', label: 'Applied AI' },
   { id: 'work', label: 'Work' },
   { id: 'clients', label: 'Clients' },
@@ -156,7 +157,7 @@ const description =
 
     <CardGrid
       id="applied-ai"
-      index="02"
+      index="03"
       eyebrow="Applied AI"
       title="Where AI actually earns its place in the build"
       lede="Custom AI-driven solutions aimed at real business problems — automating workflows, analysing data, and improving decisions."
@@ -177,7 +178,7 @@ const description =
     <CardGrid
       id="responsible-ai"
       invert
-      index="06"
+      index="07"
       eyebrow="Responsible AI"
       title="Built for the scrutiny your enterprise buyers will apply"
       lede="Production AI demands more than a working model. Every system we ship is engineered for data privacy, regulatory compliance, and ongoing safety by default."
@@ -188,7 +189,7 @@ const description =
     <CardGrid
       id="process"
       timeline
-      index="07"
+      index="08"
       eyebrow="Process"
       title="Six stages, each with something you can inspect"
       lede="Product discovery, technical architecture, development, testing, and deployment — aligned to your requirements and long-term growth plans."
@@ -200,7 +201,7 @@ const description =
 
     <CardGrid
       id="engagement"
-      index="10"
+      index="11"
       eyebrow="Engagement"
       title="Four ways to work with us"
       lede="A dedicated team, extra developers, or a fixed-cost build against settled scope — chosen after requirement analysis, not before."
