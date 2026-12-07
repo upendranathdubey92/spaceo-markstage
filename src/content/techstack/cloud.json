@@ -1,0 +1,11 @@
+{
+  "title": "Cloud Platforms",
+  "order": 4,
+  "heading": "Cloud Platforms",
+  "items": [
+    "AWS",
+    "Microsoft Azure",
+    "Google Cloud Platform"
+  ],
+  "source": "live site, verbatim"
+}

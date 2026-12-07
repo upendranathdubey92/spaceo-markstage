@@ -12,6 +12,13 @@ export default defineConfig({
       url: '/#faq',
     },
     {
+      id: 'services',
+      label: 'Services',
+      format: 'json',
+      dir: 'src/content/services',
+      url: '/services/{id}/',
+    },
+    {
       id: 'casestudies',
       label: 'Case studies',
       format: 'json',

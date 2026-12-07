@@ -1,0 +1,12 @@
+{
+  "title": "Database Management",
+  "order": 3,
+  "heading": "Database Management",
+  "items": [
+    "PostgreSQL",
+    "MySQL",
+    "MongoDB",
+    "Redis"
+  ],
+  "source": "live site, verbatim"
+}

@@ -1,8 +1,0 @@
-{
-  "title": "What does the delivery process look like?",
-  "order": 6,
-  "question": "What does the delivery process look like?",
-  "answer": "Six stages: requirement analysis, planning and UI/UX design, agile development, QA and bug fixing, deployment and go-live, then maintenance and support — with CI/CD, version control, and documented architecture throughout.",
-  "reviewed": false,
-  "note": "Drafted from other on-page copy, not from the live FAQ. Needs review before publishing."
-}

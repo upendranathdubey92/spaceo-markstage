@@ -1,0 +1,14 @@
+{
+  "title": "DevOps & CI/CD",
+  "order": 6,
+  "heading": "DevOps & CI/CD",
+  "items": [
+    "Docker",
+    "Kubernetes",
+    "Jenkins",
+    "GitHub Actions",
+    "Terraform",
+    "Ansible"
+  ],
+  "source": "live site, verbatim"
+}

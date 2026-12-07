@@ -1,0 +1,39 @@
+{
+  "title": "Consulting",
+  "order": 6,
+  "icon": "compass",
+  "name": "Consulting",
+  "count": "Since 2010",
+  "blurb": "Architecture and roadmap before anyone writes code.",
+  "href": "/services/consulting/",
+  "items": [
+    {
+      "label": "IT strategy",
+      "href": "/services/it-strategy/"
+    },
+    {
+      "label": "AI consulting",
+      "href": "/services/ai-consulting/"
+    },
+    {
+      "label": "ERP selection",
+      "href": "/services/erp-selection/"
+    },
+    {
+      "label": "Platform modernisation",
+      "href": "/services/platform-modernisation/"
+    },
+    {
+      "label": "ServiceNow",
+      "href": "/services/servicenow/"
+    },
+    {
+      "label": "Odoo",
+      "href": "/services/odoo/"
+    },
+    {
+      "label": "Architecture review",
+      "href": "/services/architecture-review/"
+    }
+  ]
+}

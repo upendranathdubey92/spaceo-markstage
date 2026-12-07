@@ -1,45 +1,28 @@
 ---
 import SectionHead from './SectionHead.astro';
-import Icon from './Icon.astro';
-import type { IconName } from '../lib/icons';
-
-/* Sectors named in the live copy, plus those evidenced by the case studies
-   and testimonials on the page. */
-const industries: { name: string; note: string; icon: IconName }[] = [
-  { name: 'Healthcare', note: 'HIPAA-ready, medical devices', icon: 'pulse' },
-  { name: 'Fintech & Banking', note: 'Lending, payments', icon: 'bank' },
-  { name: 'Retail & eCommerce', note: 'Marketplaces, storefronts', icon: 'cart' },
-  { name: 'Education', note: 'eLearning platforms', icon: 'book' },
-  { name: 'Logistics', note: 'Dispatch, tracking, courier', icon: 'truck' },
-  { name: 'Aviation', note: 'Operational systems', icon: 'plane' },
-  { name: 'On-Demand', note: 'Delivery, ride, services', icon: 'bolt' },
-  { name: 'Enterprise', note: 'ERP, ITSM, internal tools', icon: 'building' },
-];
+import { industries } from '../lib/content';
 ---
 
 <section id="sectors" class="border-b border-line bg-bg py-24 lg:py-32">
   <div class="mx-auto max-w-[1360px] px-5 lg:px-8">
     <SectionHead
-      index="09"
-      eyebrow="Sectors"
-      title="Where the domain knowledge already exists"
-      lede="Regulated, high-volume, and consumer-facing work — the context that shapes architecture, compliance, and experience decisions before the first sprint."
+      index="14"
+      eyebrow="Industry Specific"
+      title="Industries We Serve"
+      lede="We develop industry-specific software solutions for healthcare, fintech, logistics, retail, and more, helping businesses tackle unique challenges with custom-built technology."
     />
 
     <ul
-      class="mt-16 grid gap-px overflow-hidden rounded-panel border border-line bg-line sm:grid-cols-2 lg:grid-cols-4"
+      class="mt-16 grid gap-px overflow-hidden rounded-panel border border-line bg-line grid-cols-2 sm:grid-cols-3 lg:grid-cols-4"
       data-reveal-group
     >
       {
-        industries.map((i) => (
+        industries.map((i, n) => (
           <li class="group bg-bg p-7 transition-colors hover:bg-bg-raised" data-reveal>
-            <span class="icon-chip">
-              <Icon name={i.icon} class="h-[18px] w-[18px]" draw />
-            </span>
-            <span class="mt-6 block font-display text-lg font-medium tracking-tight text-ink">
+            <span class="t-label text-accent">{String(n + 1).padStart(2, '0')}</span>
+            <span class="mt-4 block font-display text-lg font-medium tracking-tight text-ink">
               {i.name}
             </span>
-            <span class="t-label mt-2.5 block text-soft">{i.note}</span>
           </li>
         ))
       }

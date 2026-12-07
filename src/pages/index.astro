@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/v2/HeroV2.astro';
-import Services from '../components/v2/ServiceIndex.astro';
 import KeyStats from '../components/v2/DataStrip.astro';
 import CtaBanner from '../components/CtaBanner.astro';
 import CaseStudies from '../components/v2/WorkScroller.astro';
@@ -13,6 +12,12 @@ import Partners from '../components/Partners.astro';
 import Industries from '../components/Industries.astro';
 import TechStack from '../components/TechStack.astro';
 import Faq from '../components/Faq.astro';
+import Ratings from '../components/Ratings.astro';
+import Solutions from '../components/Solutions.astro';
+import WhyUs from '../components/WhyUs.astro';
+import HireDevelopers from '../components/HireDevelopers.astro';
+import Services from '../components/v2/ServiceIndex.astro';
+import Awards from '../components/Awards.astro';
 import Footer from '../components/Footer.astro';
 import ChapterNav from '../components/ChapterNav.astro';
 import PipelineDiagram from '../components/PipelineDiagram.astro';
@@ -127,17 +132,21 @@ const engagementCards = [
 ];
 
 const chapters = [
-  { id: 'capabilities', label: 'Capabilities' },
-  { id: 'numbers', label: 'Numbers' },
-  { id: 'applied-ai', label: 'Applied AI' },
-  { id: 'work', label: 'Work' },
+  { id: 'ratings', label: 'Recognition' },
+  { id: 'capabilities', label: 'Services' },
+  { id: 'numbers', label: 'Key stats' },
+  { id: 'work', label: 'Case studies' },
   { id: 'clients', label: 'Clients' },
-  { id: 'partners', label: 'Partners' },
+  { id: 'solutions', label: 'Solutions' },
+  { id: 'applied-ai', label: 'AI' },
+  { id: 'why-us', label: 'Why us' },
   { id: 'responsible-ai', label: 'Responsible AI' },
   { id: 'process', label: 'Process' },
-  { id: 'sectors', label: 'Sectors' },
-  { id: 'stack', label: 'Stack' },
   { id: 'engagement', label: 'Engagement' },
+  { id: 'awards', label: 'Awards' },
+  { id: 'hire', label: 'Hire' },
+  { id: 'sectors', label: 'Industries' },
+  { id: 'stack', label: 'Tech stack' },
   { id: 'faq', label: 'FAQ' },
 ];
 
@@ -152,15 +161,36 @@ const description =
   <main>
     <Hero />
     <ClientLogos />
+    <Ratings />
     <Services />
     <KeyStats />
 
+    <CtaBanner
+      eyebrow="Got a Business Idea?"
+      title="Ready to Take it Digital?"
+      body="We build powerful software, mobile, web, and AI solutions designed to solve real business challenges. Our team brings the right technical expertise to create secure, scalable, and high-performing digital experiences."
+      cta="Book a Free Consultation"
+    />
+
+    <Partners />
+    <CaseStudies />
+    <Testimonials />
+    <Solutions />
+
+    <CtaBanner
+      eyebrow="Cost Calculator"
+      title="Calculate Your Software Development Cost"
+      body="Get a personalized cost estimate based on your project requirements. Enter a few details to see your estimated development cost instantly."
+      cta="Calculate the Cost"
+      href="/estimation/"
+    />
+
     <CardGrid
       id="applied-ai"
-      index="03"
-      eyebrow="Applied AI"
-      title="Where AI actually earns its place in the build"
-      lede="Custom AI-driven solutions aimed at real business problems — automating workflows, analysing data, and improving decisions."
+      index="08"
+      eyebrow="Integrates AI"
+      title="How Space-O Technologies Integrates <span class='font-medium text-accent'>AI and Emerging Technologies</span>"
+      lede="We design and build custom AI-driven solutions that solve real business problems, from automating workflows to analyzing data and improving decision-making."
       cards={aiCards}
       columns={2}
     />
@@ -171,17 +201,15 @@ const description =
       </div>
     </section>
 
-    <CaseStudies />
-    <Testimonials />
-    <Partners />
+    <WhyUs />
 
     <CardGrid
       id="responsible-ai"
       invert
-      index="07"
-      eyebrow="Responsible AI"
-      title="Built for the scrutiny your enterprise buyers will apply"
-      lede="Production AI demands more than a working model. Every system we ship is engineered for data privacy, regulatory compliance, and ongoing safety by default."
+      index="10"
+      eyebrow="Responsible AI Framework"
+      title="Responsible AI, Built for Enterprise Scrutiny"
+      lede="Production AI demands more than a working model. Every AI system we ship is engineered for data privacy, regulatory compliance, and ongoing safety: by default, not as an add-on."
       cards={responsibleAiCards}
       columns={2}
     />
@@ -189,33 +217,27 @@ const description =
     <CardGrid
       id="process"
       timeline
-      index="08"
-      eyebrow="Process"
-      title="Six stages, each with something you can inspect"
-      lede="Product discovery, technical architecture, development, testing, and deployment — aligned to your requirements and long-term growth plans."
+      index="11"
+      eyebrow="Our Process"
+      title="Our Framework for Building <span class='font-medium text-accent'>Scalable Software</span>"
+      lede="We bring together product discovery, technical architecture, development, testing, and deployment to create software that performs beyond launch. Every stage is aligned with your business requirements, technical priorities, user needs, and long-term growth plans."
       cards={processCards}
     />
 
-    <Industries />
-    <TechStack />
-
     <CardGrid
       id="engagement"
-      index="11"
-      eyebrow="Engagement"
-      title="Four ways to work with us"
-      lede="A dedicated team, extra developers, or a fixed-cost build against settled scope — chosen after requirement analysis, not before."
+      index="12"
+      eyebrow="Choose What Fits Your Project"
+      title="Engagement Models We Offer"
+      lede="Choose the engagement model that fits your project needs. Whether you need a dedicated team, extra developers, or a fixed-cost solution for a well-defined scope, we have a model that works for you."
       cards={engagementCards}
       columns={2}
     />
 
-    <CtaBanner
-      eyebrow="Start here"
-      title="Tell us what is breaking, or what is not built yet"
-      body="A short call with an engineer, not a salesperson. We will tell you whether this is a project worth running, and what it would realistically take."
-      cta="Book a strategy call"
-    />
-
+    <Awards />
+    <HireDevelopers />
+    <Industries />
+    <TechStack />
     <Faq />
   </main>
   <StickyCta />

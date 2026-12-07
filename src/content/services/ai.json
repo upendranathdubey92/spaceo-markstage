@@ -1,0 +1,47 @@
+{
+  "title": "AI",
+  "order": 4,
+  "icon": "spark",
+  "name": "AI",
+  "count": "50+ in production",
+  "blurb": "AI past experimentation and into production workflows.",
+  "href": "/services/ai/",
+  "items": [
+    {
+      "label": "Generative AI",
+      "href": "/services/generative-ai/"
+    },
+    {
+      "label": "AI agents",
+      "href": "/services/ai-agents/"
+    },
+    {
+      "label": "LLM development",
+      "href": "/services/llm-development/"
+    },
+    {
+      "label": "Chatbots",
+      "href": "/services/chatbots/"
+    },
+    {
+      "label": "Computer vision",
+      "href": "/services/computer-vision/"
+    },
+    {
+      "label": "ML models",
+      "href": "/services/ml-models/"
+    },
+    {
+      "label": "Predictive analytics",
+      "href": "/services/predictive-analytics/"
+    },
+    {
+      "label": "AI deployment",
+      "href": "/services/ai-deployment/"
+    },
+    {
+      "label": "Model maintenance",
+      "href": "/services/model-maintenance/"
+    }
+  ]
+}

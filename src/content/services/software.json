@@ -1,0 +1,47 @@
+{
+  "title": "Software",
+  "order": 1,
+  "icon": "code",
+  "name": "Software",
+  "count": "300+ delivered",
+  "blurb": "Custom systems across healthcare, fintech, retail and enterprise.",
+  "href": "/services/software/",
+  "items": [
+    {
+      "label": "Enterprise software",
+      "href": "/services/enterprise-software/"
+    },
+    {
+      "label": "SaaS platforms",
+      "href": "/services/saas-platforms/"
+    },
+    {
+      "label": "MVP development",
+      "href": "/services/mvp-development/"
+    },
+    {
+      "label": "Healthcare systems",
+      "href": "/services/healthcare-systems/"
+    },
+    {
+      "label": "Fintech systems",
+      "href": "/services/fintech-systems/"
+    },
+    {
+      "label": "ERP",
+      "href": "/services/erp/"
+    },
+    {
+      "label": "CRM",
+      "href": "/services/crm/"
+    },
+    {
+      "label": "API development",
+      "href": "/services/api-development/"
+    },
+    {
+      "label": "Maintenance",
+      "href": "/services/maintenance/"
+    }
+  ]
+}

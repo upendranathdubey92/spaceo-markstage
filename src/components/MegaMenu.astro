@@ -1,0 +1,57 @@
+---
+import Icon from './Icon.astro';
+import type { IconName } from '../lib/icons';
+import { services } from '../lib/content';
+---
+
+{/* Desktop panel. Hidden until its trigger opens it; full width under the header. */}
+<div
+  id="mega-services"
+  hidden
+  class="absolute inset-x-0 top-full hidden border-b border-line bg-bg/98 backdrop-blur-xl lg:block"
+>
+  <div class="mx-auto max-w-[1360px] px-5 py-10 lg:px-8">
+    <div class="grid gap-x-10 gap-y-9 lg:grid-cols-3 xl:grid-cols-6">
+      {
+        services.map((g) => (
+          <div>
+            <a
+              href={g.href}
+              class="group flex items-center gap-2.5 border-b border-line-strong pb-3 transition-colors hover:text-accent"
+            >
+              <span class="icon-chip h-8 w-8 shrink-0">
+                <Icon name={g.icon as IconName} class="h-4 w-4" />
+              </span>
+              <span class="font-display text-[15px] font-medium tracking-tight text-ink">
+                {g.name}
+              </span>
+            </a>
+            <p class="t-label mt-3 text-accent">{g.count}</p>
+
+            <ul class="mt-3.5 space-y-1.5">
+              {g.items.map((it) => (
+                <li>
+                  <a
+                    href={it.href}
+                    class="block py-0.5 text-[13px] leading-snug text-muted transition-colors hover:text-ink"
+                  >
+                    {it.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="mt-9 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
+      <p class="t-label text-soft">
+        Six practices, one delivery model — every line is work we have shipped
+      </p>
+      <a href="/contact/" class="t-label text-accent transition-colors hover:text-ink">
+        Scope a project &rarr;
+      </a>
+    </div>
+  </div>
+</div>

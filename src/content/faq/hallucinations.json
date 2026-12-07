@@ -1,0 +1,7 @@
+{
+  "title": "How do you prevent hallucinations in production AI systems?",
+  "order": 7,
+  "question": "How do you prevent hallucinations in production AI systems?",
+  "answer": "We combine four techniques to keep production AI grounded and reliable: retrieval-augmented generation grounded in your verified data so the model answers from facts, not memory; structured output and validation layers that reject malformed or out-of-bounds responses before they surface; confidence scoring with human-review checkpoints for any output that falls below an acceptable threshold; and continuous evaluation suites that flag regressions before users see them.",
+  "source": "live site, verbatim"
+}

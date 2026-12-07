@@ -1,0 +1,7 @@
+{
+  "title": "Do you fine-tune models or use RAG? How do you decide?",
+  "order": 9,
+  "question": "Do you fine-tune models or use RAG? How do you decide?",
+  "answer": "Most enterprise problems are solved better and cheaper by RAG (retrieval-augmented generation) over your knowledge base than by fine-tuning. We recommend fine-tuning only when the use case requires a specific tone, output schema, or domain language that prompting alone cannot reliably produce. The approach is decided during discovery and reviewed quarterly.",
+  "source": "live site, verbatim"
+}

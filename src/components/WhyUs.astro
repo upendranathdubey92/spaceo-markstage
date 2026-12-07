@@ -1,0 +1,30 @@
+---
+import SectionHead from './SectionHead.astro';
+import { whyUs } from '../lib/content';
+---
+
+<section id="why-us" class="border-b border-line bg-bg py-24 lg:py-32">
+  <div class="mx-auto max-w-[1360px] px-5 lg:px-8">
+    <SectionHead
+      index="09"
+      eyebrow="Why Space-O"
+      title="Why We&rsquo;re A Trusted <span class='font-medium text-accent'>Software Development Company</span>"
+      lede="We focus on building software that makes a meaningful difference to your business. By combining technical expertise with a business-first approach, we create solutions that improve operations, enable growth, and adapt to changing needs."
+    />
+
+    <div
+      class="mt-16 grid gap-px overflow-hidden rounded-panel border border-line bg-line sm:grid-cols-2 lg:grid-cols-3"
+      data-reveal-group
+    >
+      {
+        whyUs.map((c, i) => (
+          <div class="lift flex flex-col bg-bg p-8 hover:bg-bg-raised lg:p-10" data-reveal>
+            <span class="t-label text-accent">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="mt-6 font-display text-xl font-medium tracking-tight text-ink">{c.title}</h3>
+            <p class="mt-4 text-pretty text-[14px] leading-relaxed text-muted">{c.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

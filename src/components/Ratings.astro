@@ -1,0 +1,36 @@
+---
+import SectionHead from './SectionHead.astro';
+import { ratings } from '../lib/content';
+
+/* Live section 02. The score itself is drawn inside each badge SVG, so no
+   number is written here — nothing to get wrong or invent. */
+---
+
+<section id="ratings" class="band-invert border-b border-line bg-bg py-20 lg:py-24">
+  <div class="mx-auto max-w-[1360px] px-5 lg:px-8">
+    <SectionHead
+      index="01"
+      eyebrow="Industry Trust"
+      title="Recognized Across <span class='font-medium text-accent'>Top Platforms</span>"
+      lede="Consistently top-rated by the clients we serve and the platforms that evaluate us — our ratings reflect 16+ years of delivering results."
+    />
+
+    <ul class="mt-14 grid gap-px overflow-hidden rounded-panel border border-line bg-line sm:grid-cols-3" data-reveal-group>
+      {
+        ratings.map((r) => (
+          <li class="flex flex-col items-center gap-5 bg-bg p-8 text-center lg:p-10" data-reveal>
+            <img
+              src={r.badge}
+              alt={`${r.name} rating`}
+              height="68"
+              loading="lazy"
+              decoding="async"
+              class="h-16 w-auto"
+            />
+            <span class="t-label text-soft">{r.note}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

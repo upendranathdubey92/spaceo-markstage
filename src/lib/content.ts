@@ -15,8 +15,40 @@ export const faqs = load(
   import.meta.glob('../content/faq/*.json', { eager: true }) as Record<string, Entry>
 );
 
+export const services = load(
+  import.meta.glob('../content/services/*.json', { eager: true }) as Record<string, Entry>
+) as {
+  id: string;
+  name: string;
+  count: string;
+  blurb: string;
+  icon: string;
+  href: string;
+  items: { label: string; href: string }[];
+}[];
+
 export const caseStudies = load(
   import.meta.glob('../content/casestudies/*.json', { eager: true }) as Record<string, Entry>
+);
+
+export const industries = load(
+  import.meta.glob('../content/industries/*.json', { eager: true }) as Record<string, Entry>
+);
+
+export const techStack = load(
+  import.meta.glob('../content/techstack/*.json', { eager: true }) as Record<string, Entry>
+);
+
+export const solutions = load(
+  import.meta.glob('../content/solutions/*.json', { eager: true }) as Record<string, Entry>
+);
+
+export const whyUs = load(
+  import.meta.glob('../content/whyus/*.json', { eager: true }) as Record<string, Entry>
+);
+
+export const ratings = load(
+  import.meta.glob('../content/ratings/*.json', { eager: true }) as Record<string, Entry>
 );
 
 const navEntries = import.meta.glob('../content/navigation/main.json', {

@@ -1,0 +1,8 @@
+{
+  "title": "Clutch",
+  "order": 2,
+  "name": "Clutch",
+  "note": "Verified reviews from global businesses",
+  "badge": "/logos/rating-clutch.svg",
+  "source": "live site; the score itself is drawn inside the badge SVG, so none is written here"
+}

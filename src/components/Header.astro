@@ -2,9 +2,14 @@
 import Button from './Button.astro';
 import Logo from './Logo.astro';
 import ThemeSwitcher from './ThemeSwitcher.astro';
-import { navigation } from '../lib/content';
+import MegaMenu from './MegaMenu.astro';
+import Icon from './Icon.astro';
+import type { IconName } from '../lib/icons';
+import { navigation, services } from '../lib/content';
 
 const nav = navigation.primary;
+/* which primary item opens the mega menu */
+const MEGA = 'Services';
 ---
 
 <header class="sticky top-0 z-50 border-b border-line bg-bg/80 backdrop-blur-xl">
@@ -15,14 +20,35 @@ const nav = navigation.primary;
 
     <nav class="hidden items-center gap-8 lg:flex" aria-label="Primary">
       {
-        nav.map((item) => (
-          <a
-            href={item.href}
-            class="t-label text-muted transition-colors hover:text-ink"
-          >
-            {item.label}
-          </a>
-        ))
+        nav.map((item) =>
+          item.label === MEGA ? (
+            <button
+              type="button"
+              id="mega-trigger"
+              aria-expanded="false"
+              aria-controls="mega-services"
+              class="t-label flex cursor-pointer items-center gap-1.5 text-muted transition-colors hover:text-ink aria-expanded:text-ink"
+            >
+              {item.label}
+              <svg
+                class="h-3 w-3 transition-transform duration-200"
+                data-chev
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          ) : (
+            <a href={item.href} class="t-label text-muted transition-colors hover:text-ink">
+              {item.label}
+            </a>
+          )
+        )
       }
     </nav>
 
@@ -56,21 +82,68 @@ const nav = navigation.primary;
     </div>
   </div>
 
-  <div id="mobile-nav" hidden class="border-t border-line bg-bg lg:hidden">
+  <MegaMenu />
+
+  <div
+    id="mobile-nav"
+    hidden
+    class="max-h-[80vh] overflow-y-auto border-t border-line bg-bg lg:hidden"
+  >
     <nav class="mx-auto max-w-[1360px] px-5 py-3" aria-label="Mobile">
       <ul class="divide-y divide-line">
         {
-          nav.map((item, i) => (
-            <li>
-              <a
-                href={item.href}
-                class="flex items-baseline gap-4 py-4 font-display text-2xl tracking-tight text-ink"
-              >
-                <span class="t-label text-accent">{String(i + 1).padStart(2, '0')}</span>
-                {item.label}
-              </a>
-            </li>
-          ))
+          nav.map((item, i) =>
+            item.label === MEGA ? (
+              <li>
+                {/* the same six groups, as an accordion */}
+                <details class="group">
+                  <summary class="flex cursor-pointer list-none items-baseline gap-4 py-4 font-display text-2xl tracking-tight text-ink">
+                    <span class="t-label text-accent">{String(i + 1).padStart(2, '0')}</span>
+                    {item.label}
+                    <span
+                      class="ml-auto self-center text-accent transition-transform group-open:rotate-45"
+                      aria-hidden="true"
+                    >
+                      +
+                    </span>
+                  </summary>
+
+                  <div class="pb-4">
+                    {services.map((g) => (
+                      <details class="border-t border-line">
+                        <summary class="flex cursor-pointer list-none items-center gap-2.5 py-3">
+                          <span class="icon-chip h-7 w-7 shrink-0">
+                            <Icon name={g.icon as IconName} class="h-3.5 w-3.5" />
+                          </span>
+                          <span class="text-[15px] text-ink">{g.name}</span>
+                          <span class="t-label ml-auto text-soft">{g.count}</span>
+                        </summary>
+                        <ul class="pb-3 pl-10">
+                          {g.items.map((it) => (
+                            <li>
+                              <a href={it.href} class="block py-1.5 text-[13px] text-muted">
+                                {it.label}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                    ))}
+                  </div>
+                </details>
+              </li>
+            ) : (
+              <li>
+                <a
+                  href={item.href}
+                  class="flex items-baseline gap-4 py-4 font-display text-2xl tracking-tight text-ink"
+                >
+                  <span class="t-label text-accent">{String(i + 1).padStart(2, '0')}</span>
+                  {item.label}
+                </a>
+              </li>
+            )
+          )
         }
       </ul>
       <Button href="/contact/" class="mt-5 w-full">Start a project</Button>
@@ -79,6 +152,7 @@ const nav = navigation.primary;
 </header>
 
 <script>
+  /* ---------- mobile drawer ---------- */
   const toggle = document.getElementById('nav-toggle');
   const panel = document.getElementById('mobile-nav');
 
@@ -88,7 +162,7 @@ const nav = navigation.primary;
     const bot = toggle.querySelector<HTMLElement>('[data-bar="bot"]');
 
     const setOpen = (open: boolean) => {
-      panel.hidden = !open;
+      panel.hidden = open === false;
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       top?.classList.toggle('translate-y-[6px]', open);
@@ -100,10 +174,60 @@ const nav = navigation.primary;
 
     toggle.addEventListener('click', () => setOpen(panel.hidden));
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !panel.hidden) setOpen(false);
+      if (e.key === 'Escape' && panel.hidden === false) setOpen(false);
     });
     matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
       if (e.matches) setOpen(false);
+    });
+  }
+
+  /* ---------- desktop mega menu ---------- */
+  const trigger = document.getElementById('mega-trigger');
+  const mega = document.getElementById('mega-services');
+
+  if (trigger && mega) {
+    const chev = trigger.querySelector<SVGElement>('[data-chev]');
+    let closeTimer = 0;
+
+    const setMega = (open: boolean) => {
+      mega.hidden = open === false;
+      trigger.setAttribute('aria-expanded', String(open));
+      chev?.classList.toggle('rotate-180', open);
+    };
+
+    const openNow = () => {
+      window.clearTimeout(closeTimer);
+      setMega(true);
+    };
+
+    // a short delay so crossing the gap between trigger and panel does not close it
+    const closeSoon = () => {
+      window.clearTimeout(closeTimer);
+      closeTimer = window.setTimeout(() => setMega(false), 180);
+    };
+
+    trigger.addEventListener('click', () => setMega(mega.hidden));
+    trigger.addEventListener('mouseenter', openNow);
+    trigger.addEventListener('mouseleave', closeSoon);
+    mega.addEventListener('mouseenter', openNow);
+    mega.addEventListener('mouseleave', closeSoon);
+
+    // Escape closes and hands focus back; tabbing or clicking out closes too
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mega.hidden === false) {
+        setMega(false);
+        trigger.focus();
+      }
+    });
+    document.addEventListener('focusin', (e) => {
+      const t = e.target as Node;
+      if (mega.hidden === false && mega.contains(t) === false && t !== trigger) setMega(false);
+    });
+    document.addEventListener('click', (e) => {
+      const t = e.target as Node;
+      if (mega.hidden === false && mega.contains(t) === false && trigger.contains(t) === false) {
+        setMega(false);
+      }
     });
   }
 </script>

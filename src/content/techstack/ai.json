@@ -1,0 +1,19 @@
+{
+  "title": "AI Technologies",
+  "order": 5,
+  "heading": "AI Technologies",
+  "items": [
+    "OpenAI",
+    "Anthropic",
+    "Google Gemini",
+    "Llama (Meta)",
+    "Mistral AI",
+    "Hugging Face",
+    "LangChain",
+    "TensorFlow",
+    "AWS Bedrock",
+    "IBM Watson",
+    "n8n"
+  ],
+  "source": "live site, verbatim"
+}

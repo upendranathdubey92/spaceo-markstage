@@ -1,0 +1,47 @@
+{
+  "title": "Mobile",
+  "order": 2,
+  "icon": "mobile",
+  "name": "Mobile",
+  "count": "4,400+ apps",
+  "blurb": "Native and cross-platform apps for iOS, Android and iPadOS.",
+  "href": "/services/mobile/",
+  "items": [
+    {
+      "label": "iOS",
+      "href": "/services/ios/"
+    },
+    {
+      "label": "Android",
+      "href": "/services/android/"
+    },
+    {
+      "label": "iPadOS",
+      "href": "/services/ipados/"
+    },
+    {
+      "label": "React Native",
+      "href": "/services/react-native/"
+    },
+    {
+      "label": "Cross-platform",
+      "href": "/services/cross-platform/"
+    },
+    {
+      "label": "Enterprise mobility",
+      "href": "/services/enterprise-mobility/"
+    },
+    {
+      "label": "B2B apps",
+      "href": "/services/b2b-apps/"
+    },
+    {
+      "label": "On-demand apps",
+      "href": "/services/on-demand-apps/"
+    },
+    {
+      "label": "App modernisation",
+      "href": "/services/app-modernisation/"
+    }
+  ]
+}

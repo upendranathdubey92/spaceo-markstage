@@ -1,0 +1,39 @@
+{
+  "title": "Dedicated teams",
+  "order": 5,
+  "icon": "users",
+  "name": "Dedicated teams",
+  "count": "180+ engineers",
+  "blurb": "Vetted engineers who work inside your process.",
+  "href": "/services/teams/",
+  "items": [
+    {
+      "label": "Software developers",
+      "href": "/services/software-developers/"
+    },
+    {
+      "label": "AI developers",
+      "href": "/services/ai-developers/"
+    },
+    {
+      "label": "Prompt engineers",
+      "href": "/services/prompt-engineers/"
+    },
+    {
+      "label": "Mobile developers",
+      "href": "/services/mobile-developers/"
+    },
+    {
+      "label": "Full-stack",
+      "href": "/services/full-stack/"
+    },
+    {
+      "label": "Backend",
+      "href": "/services/backend/"
+    },
+    {
+      "label": "Staff augmentation",
+      "href": "/services/staff-augmentation/"
+    }
+  ]
+}
