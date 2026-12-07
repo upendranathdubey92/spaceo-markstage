@@ -1,0 +1,105 @@
+---
+import SectionHead from './SectionHead.astro';
+import Icon from './Icon.astro';
+import type { IconName } from '../lib/icons';
+
+interface Card {
+  title: string;
+  body: string;
+  step?: string;
+  icon?: IconName;
+}
+
+interface Props {
+  id?: string;
+  index?: string;
+  eyebrow?: string;
+  title: string;
+  lede?: string;
+  cards: Card[];
+  columns?: 2 | 3;
+  timeline?: boolean;
+  invert?: boolean;
+}
+
+const {
+  id,
+  index,
+  eyebrow,
+  title,
+  lede,
+  cards,
+  columns = 3,
+  timeline = false,
+  invert = false,
+} = Astro.props;
+
+const cols = columns === 2 ? 'lg:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3';
+---
+
+<section
+  id={id}
+  class={`${invert ? 'band-invert ' : ''}border-b border-line bg-bg py-24 lg:py-32`}
+>
+  <div class="mx-auto max-w-[1360px] px-5 lg:px-8">
+    <SectionHead index={index} eyebrow={eyebrow} title={title} lede={lede} />
+
+    {
+      timeline ? (
+        <div class="mt-16" data-reveal-group>
+          <div class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {cards.map((c, i) => (
+              <div class="group relative" data-reveal>
+                <div class="flex items-center gap-4">
+                  <span class="icon-chip relative z-10 shrink-0 bg-bg">
+                    {c.icon ? (
+                      <Icon name={c.icon} class="h-[18px] w-[18px]" draw />
+                    ) : (
+                      <span class="t-label">{c.step ?? String(i + 1).padStart(2, '0')}</span>
+                    )}
+                  </span>
+                  <span class="t-label text-accent">
+                    {c.step ?? String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span class="h-px grow bg-line" aria-hidden="true" />
+                </div>
+
+                <h3 class="mt-6 font-display text-xl font-medium tracking-tight text-ink">
+                  {c.title}
+                </h3>
+                <p class="mt-4 text-pretty text-[14px] leading-relaxed text-muted">{c.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <div
+          class={`mt-16 grid gap-px overflow-hidden rounded-panel border border-line bg-line ${cols}`}
+          data-reveal-group
+        >
+          {cards.map((c, i) => (
+            <div class="lift group flex flex-col bg-bg p-8 hover:bg-bg-raised lg:p-10" data-reveal>
+              <div class="flex items-center justify-between gap-4">
+                {c.icon ? (
+                  <span class="icon-chip">
+                    <Icon name={c.icon} class="h-[18px] w-[18px]" draw />
+                  </span>
+                ) : (
+                  <span />
+                )}
+                <span class="t-label text-accent">
+                  {c.step ?? String(i + 1).padStart(2, '0')}
+                </span>
+              </div>
+
+              <h3 class="mt-7 font-display text-xl font-medium tracking-tight text-ink">
+                {c.title}
+              </h3>
+              <p class="mt-4 text-pretty text-[14px] leading-relaxed text-muted">{c.body}</p>
+            </div>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</section>

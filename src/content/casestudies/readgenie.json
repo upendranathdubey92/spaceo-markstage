@@ -1,0 +1,14 @@
+{
+  "title": "ReadGenie",
+  "order": 3,
+  "code": "READGENIE",
+  "sector": "Consumer iOS",
+  "sub": "Image-to-text reading assistant",
+  "figure": null,
+  "body": "OCR plus GPT-3.5 to convert images into text, summarise key information and generate content — for students, professionals and heavy readers.",
+  "stack": [
+    "OCR",
+    "GPT-3.5",
+    "iOS"
+  ]
+}

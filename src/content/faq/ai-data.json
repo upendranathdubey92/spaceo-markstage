@@ -1,0 +1,8 @@
+{
+  "title": "What happens to our data in an AI project?",
+  "order": 3,
+  "question": "What happens to our data in an AI project?",
+  "answer": "We do not train foundation models on client data, and we work with providers under contracts that prohibit training on your inputs and outputs. PII is masked before reaching any third-party model. Our posture covers SOC 2, ISO 27001 alignment, HIPAA-ready frameworks, and GDPR by default, with regional residency options across the US, EU, and India.",
+  "reviewed": false,
+  "note": "Drafted from other on-page copy, not from the live FAQ. Needs review before publishing."
+}

@@ -1,0 +1,87 @@
+---
+import Icon from '../Icon.astro';
+import type { IconName } from '../../lib/icons';
+
+const groups: { icon: IconName; name: string; count: string; items: string[] }[] = [
+  {
+    icon: 'code',
+    name: 'Software',
+    count: '300+ delivered',
+    items: ['Enterprise software', 'SaaS platforms', 'MVP development', 'Healthcare systems', 'Fintech systems', 'ERP', 'CRM', 'API development', 'Maintenance'],
+  },
+  {
+    icon: 'mobile',
+    name: 'Mobile',
+    count: '4,400+ apps',
+    items: ['iOS', 'Android', 'iPadOS', 'React Native', 'Cross-platform', 'Enterprise mobility', 'B2B apps', 'On-demand apps', 'App modernisation'],
+  },
+  {
+    icon: 'globe',
+    name: 'Web',
+    count: '350+ solutions',
+    items: ['Web applications', 'Enterprise portals', 'B2B portals', 'PWAs', 'Laravel', 'Node.js', 'Angular', 'Ruby on Rails', 'Front & back end'],
+  },
+  {
+    icon: 'spark',
+    name: 'AI',
+    count: '50+ in production',
+    items: ['Generative AI', 'AI agents', 'LLM development', 'Chatbots', 'Computer vision', 'ML models', 'Predictive analytics', 'AI deployment', 'Model maintenance'],
+  },
+  {
+    icon: 'users',
+    name: 'Dedicated teams',
+    count: '180+ engineers',
+    items: ['Software developers', 'AI developers', 'Prompt engineers', 'Mobile developers', 'Full-stack', 'Backend', 'Staff augmentation'],
+  },
+  {
+    icon: 'compass',
+    name: 'Consulting',
+    count: 'Since 2010',
+    items: ['IT strategy', 'AI consulting', 'ERP selection', 'Platform modernisation', 'ServiceNow', 'Odoo', 'Architecture review'],
+  },
+];
+---
+
+<section id="capabilities" class="v2-rule bg-bg py-20 lg:py-24">
+  <div class="mx-auto max-w-[1360px] px-5 lg:px-8">
+    <div class="flex items-baseline gap-4" data-reveal>
+      <span class="t-label text-accent">01</span>
+      <h2 class="t-section text-ink">Capability index</h2>
+    </div>
+    <p class="mt-6 max-w-xl text-[15px] leading-relaxed text-muted" data-reveal>
+      Six practices, one delivery model. Every line is work we have shipped, not a service menu.
+    </p>
+
+    <div class="mt-12 grid gap-x-16 gap-y-12 lg:grid-cols-2" data-reveal-group>
+      {
+        groups.map((g, i) => (
+          <div data-reveal>
+            <div class="flex items-center gap-3.5 border-b border-line-strong pb-4">
+              <span class="icon-chip h-9 w-9 shrink-0">
+                <Icon name={g.icon} class="h-4 w-4" draw />
+              </span>
+              <h3 class="font-display text-xl font-medium tracking-tight text-ink">{g.name}</h3>
+              <span class="t-label ml-auto text-accent">{g.count}</span>
+            </div>
+
+            <ul>
+              {g.items.map((it, j) => (
+                <li>
+                  <a href="#" class="v2-row t-label text-muted">
+                    <span class="text-soft tabular-nums">
+                      {String(i + 1)}.{String(j + 1).padStart(2, '0')}
+                    </span>
+                    <span class="truncate normal-case tracking-normal text-[14px] font-sans">
+                      {it}
+                    </span>
+                    <span class="text-accent">&rarr;</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

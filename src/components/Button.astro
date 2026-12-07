@@ -1,0 +1,31 @@
+---
+interface Props {
+  href: string;
+  variant?: 'primary' | 'ghost';
+  size?: 'md' | 'lg';
+  class?: string;
+}
+const { href, variant = 'primary', size = 'lg', class: extra = '' } = Astro.props;
+
+const base =
+  'group inline-flex items-center justify-center gap-2.5 rounded-full font-medium transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.97]';
+
+const sizes = {
+  md: 'px-5 py-2.5 text-[13px]',
+  lg: 'px-7 py-3.5 text-sm',
+};
+
+const variants = {
+  /* brand green on near-black ink — 8.9:1 */
+  primary: 'bg-brand text-on-brand hover:bg-brand-bright',
+  ghost: 'border border-line-strong text-ink hover:border-ink/60 hover:bg-ink/5',
+};
+---
+
+<a href={href} class={`${base} ${sizes[size]} ${variants[variant]} ${extra}`}>
+  <slot />
+  <span
+    class="transition-transform duration-200 group-hover:translate-x-0.5"
+    aria-hidden="true"
+  >&rarr;</span>
+</a>

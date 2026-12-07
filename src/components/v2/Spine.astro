@@ -1,0 +1,100 @@
+---
+import Icon from '../Icon.astro';
+import type { IconName } from '../../lib/icons';
+
+const steps: { icon: IconName; title: string; body: string; out: string }[] = [
+  {
+    icon: 'search',
+    title: 'Requirement analysis',
+    body: 'Business goals, user journeys and technical requirements defined with stakeholders. Feasibility analysis, system dependencies, functional and non-functional requirements documented.',
+    out: 'Scope + risk log',
+  },
+  {
+    icon: 'layout',
+    title: 'Planning and UI/UX design',
+    body: 'System architecture, database schemas and API contracts. Wireframes and interactive prototypes focused on usability, accessibility and a scalable design system.',
+    out: 'Schema + API contract',
+  },
+  {
+    icon: 'branch',
+    title: 'Agile development',
+    body: 'Modular builds in sprints with clean code practice, version control and CI/CD. REST or GraphQL APIs, backend services and integrations against the defined architecture.',
+    out: 'Shippable increments',
+  },
+  {
+    icon: 'shield',
+    title: 'QA testing and bug fixing',
+    body: 'Automated and manual testing — unit, integration, regression and performance. Bottlenecks, security vulnerabilities and edge cases identified before release.',
+    out: 'Test report',
+  },
+  {
+    icon: 'rocket',
+    title: 'Deployment and go-live',
+    body: 'Secure, scalable cloud environments with CI/CD pipelines. Environment configuration, containerisation and release management for a rollout with minimal downtime.',
+    out: 'Production cutover',
+  },
+  {
+    icon: 'refresh',
+    title: 'Maintenance and support',
+    body: 'Ongoing monitoring, performance optimisation and issue resolution. Updates, scalability work and security patches as the business changes.',
+    out: 'SLA + patch cadence',
+  },
+];
+---
+
+<section id="process" class="v2-rule bg-bg py-20 lg:py-24">
+  <div class="mx-auto max-w-[1360px] px-5 lg:px-8">
+    <div class="flex items-baseline gap-4" data-reveal>
+      <span class="t-label text-accent">04</span>
+      <h2 class="t-section text-ink">How the work runs</h2>
+    </div>
+
+    <div class="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-20">
+      <ol data-reveal-group>
+        {
+          steps.map((s, i) => (
+            <li class="spine-item" data-reveal>
+              <span class="spine-dot">
+                <Icon name={s.icon} class="h-4 w-4" draw />
+              </span>
+              <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <span class="t-label text-accent">{String(i + 1).padStart(2, '0')}</span>
+                <h3 class="font-display text-xl font-medium tracking-tight text-ink">{s.title}</h3>
+              </div>
+              <p class="mt-3.5 max-w-xl text-pretty text-[14px] leading-relaxed text-muted">
+                {s.body}
+              </p>
+              <p class="t-label mt-4 inline-block rounded-full border border-line px-3 py-1.5 text-soft">
+                {s.out}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+
+      <aside class="lg:sticky lg:top-12 lg:self-start" data-reveal>
+        <div class="panel p-7">
+          <p class="t-label text-soft">Engagement models</p>
+          <ul class="mt-6 space-y-0">
+            {
+              [
+                ['Dedicated team', 'Long-term builds, managed by you'],
+                ['Time & material', 'When requirements will move'],
+                ['Fixed cost', 'When scope is genuinely settled'],
+                ['Staff augmentation', 'Extend an existing team'],
+              ].map(([t, d]) => (
+                <li class="border-b border-line py-4 last:border-b-0">
+                  <p class="text-[14px] font-medium text-ink">{t}</p>
+                  <p class="t-label mt-1.5 text-soft">{d}</p>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mt-6 text-[13px] leading-relaxed text-muted">
+            The model is chosen after requirement analysis, not before it.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

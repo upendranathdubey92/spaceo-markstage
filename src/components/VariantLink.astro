@@ -1,0 +1,21 @@
+---
+/* Inline badge linking between the two design variants. Review aid — remove
+   before anything ships. Sits in the flow so it cannot overlap page content. */
+interface Props {
+  to: 'v1' | 'v2';
+  class?: string;
+}
+const { to, class: cls = '' } = Astro.props;
+const href = to === 'v2' ? '/v2/' : '/';
+const label = to === 'v2' ? 'V2' : 'V1';
+const title = to === 'v2' ? 'See variant 02 — editorial' : 'See variant 01 — stacked';
+---
+
+<a
+  href={href}
+  title={title}
+  class={`t-label flex h-10 shrink-0 items-center gap-2 rounded-full border border-line-strong px-3.5 text-soft transition-colors hover:border-brand hover:text-ink ${cls}`}
+>
+  <span class="h-1.5 w-1.5 rounded-full bg-brand"></span>
+  {label}
+</a>

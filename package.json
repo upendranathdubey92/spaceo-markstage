@@ -1,0 +1,19 @@
+{
+  "name": "soi-astro",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@markstage/astro": "file:../markstage/packages/astro",
+    "@markstage/core": "file:../markstage/packages/core",
+    "@markstage/editor": "file:../markstage/packages/editor",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.14",
+    "tailwindcss": "^4.3.5"
+  }
+}

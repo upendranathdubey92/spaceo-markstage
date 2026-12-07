@@ -1,0 +1,83 @@
+---
+/* An illustrative delivery board, not a screenshot and not client data.
+   Labelled "sample board" on the face so it cannot read as real proof. */
+const rows = [
+  { stage: 'Requirement analysis', out: 'Scope + risk log', state: 'signed off', tone: 'done' },
+  { stage: 'Architecture', out: 'Schema + API contract', state: 'signed off', tone: 'done' },
+  { stage: 'Sprint 04', out: 'Payments module', state: 'in build', tone: 'live' },
+  { stage: 'QA regression', out: '212 cases', state: 'in build', tone: 'live' },
+  { stage: 'Model eval', out: 'Hallucination + bias', state: 'queued', tone: 'next' },
+  { stage: 'Go-live', out: 'Blue/green cutover', state: 'queued', tone: 'next' },
+];
+
+const toneClass = {
+  done: 'bg-brand text-on-brand',
+  live: 'border border-line-strong text-ink',
+  next: 'border border-line text-soft',
+};
+---
+
+<div class="panel overflow-hidden" data-reveal>
+  <div class="flex items-center justify-between gap-4 border-b border-line px-5 py-4">
+    <div class="flex items-center gap-2.5">
+      <span class="h-2 w-2 rounded-full bg-brand"></span>
+      <span class="text-[13px] font-medium text-ink">Delivery board</span>
+    </div>
+    <span class="t-label text-soft">Sample board · 6 stages</span>
+  </div>
+
+  <div class="t-label grid grid-cols-[1fr_auto] gap-4 border-b border-line px-5 py-2.5 text-soft">
+    <span>Stage / output</span>
+    <span>State</span>
+  </div>
+
+  <ul>
+    {
+      rows.map((r, i) => (
+        <li
+          class="grid grid-cols-[1fr_auto] items-center gap-4 border-b border-line px-5 py-3.5 last:border-b-0"
+          style={`--row:${i}`}
+          data-board-row
+        >
+          <span class="min-w-0">
+            <span class="block truncate text-[13px] text-ink">{r.stage}</span>
+            <span class="t-label mt-1 block truncate text-soft">{r.out}</span>
+          </span>
+          <span class={`t-label shrink-0 rounded-full px-2.5 py-1 ${toneClass[r.tone]}`}>
+            {r.state}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="flex items-center justify-between gap-4 border-t border-line px-5 py-3.5">
+    <span class="t-label text-soft">Every stage has something you can inspect</span>
+    <span class="t-label text-accent">2 / 6 live</span>
+  </div>
+</div>
+
+<style>
+  /* rows stream in after the headline, one by one */
+  :global(.js-reveal) [data-board-row] {
+    opacity: 0;
+    transform: translateX(10px);
+    transition:
+      opacity 0.55s var(--ease-out-expo),
+      transform 0.55s var(--ease-out-expo);
+    transition-delay: calc(var(--row) * 90ms + 350ms);
+  }
+
+  :global(.js-reveal) [data-reveal].is-in [data-board-row] {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js-reveal) [data-board-row] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+</style>

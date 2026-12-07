@@ -1,0 +1,81 @@
+---
+interface Props {
+  chapters: { id: string; label: string }[];
+}
+const { chapters } = Astro.props;
+---
+
+{/* Appears once the hero is past; tracks which chapter is in view. */}
+<div
+  id="chapter-nav"
+  class="sticky top-[72px] z-40 -translate-y-2 border-y border-line bg-bg/85 opacity-0 backdrop-blur-xl transition-[opacity,transform] duration-300"
+  aria-hidden="true"
+>
+  <div class="scrollbar-none mx-auto flex max-w-[1360px] gap-x-6 overflow-x-auto px-5 py-3 lg:px-8">
+    {
+      chapters.map((c, i) => (
+        <a
+          href={`#${c.id}`}
+          data-chapter={c.id}
+          class="t-label flex shrink-0 items-center gap-2.5 text-soft transition-colors hover:text-ink"
+        >
+          <span class="chapter-dot h-1.5 w-1.5 rounded-full bg-line-strong transition-colors"></span>
+          <span class="chapter-label">{c.label}</span>
+        </a>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  const nav = document.getElementById('chapter-nav');
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-chapter]')];
+  const hero = document.querySelector('main > section');
+
+  if (nav && links.length) {
+    // show the bar only after the hero has scrolled past
+    if (hero) {
+      const heroObs = new IntersectionObserver(
+        ([e]) => {
+          const show = !e.isIntersecting;
+          nav.classList.toggle('opacity-0', !show);
+          nav.classList.toggle('-translate-y-2', !show);
+          nav.setAttribute('aria-hidden', String(!show));
+          nav.style.pointerEvents = show ? 'auto' : 'none';
+        },
+        { rootMargin: '-120px 0px 0px 0px' }
+      );
+      heroObs.observe(hero);
+    }
+
+    const setActive = (id: string) => {
+      links.forEach((l) => {
+        const on = l.dataset.chapter === id;
+        l.classList.toggle('text-ink', on);
+        l.classList.toggle('text-soft', !on);
+        const dot = l.querySelector('.chapter-dot');
+        dot?.classList.toggle('bg-brand', on);
+        dot?.classList.toggle('bg-line-strong', !on);
+      });
+    };
+
+    const targets = links
+      .map((l) => document.getElementById(l.dataset.chapter!))
+      .filter((el): el is HTMLElement => !!el);
+
+    const spy = new IntersectionObserver(
+      (entries) => {
+        // pick the entry nearest the top of the viewport among those visible
+        const visible = entries.filter((e) => e.isIntersecting);
+        if (!visible.length) return;
+        const top = visible.sort(
+          (a, b) => a.boundingClientRect.top - b.boundingClientRect.top
+        )[0];
+        setActive(top.target.id);
+      },
+      { rootMargin: '-25% 0px -60% 0px', threshold: 0 }
+    );
+
+    targets.forEach((t) => spy.observe(t));
+  }
+</script>

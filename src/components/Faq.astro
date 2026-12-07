@@ -1,0 +1,31 @@
+---
+import SectionHead from './SectionHead.astro';
+import { faqs } from '../lib/content';
+---
+
+<section id="faq" class="border-b border-line bg-bg py-24 lg:py-32">
+  <div class="mx-auto max-w-[1360px] px-5 lg:px-8">
+    <div class="grid gap-12 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-20">
+      <SectionHead index="11" eyebrow="Questions" title="Before you get in touch" />
+
+      <div class="border-t border-line" data-reveal-group>
+        {
+          faqs.map((f) => (
+            <details class="group border-b border-line" data-reveal>
+              <summary class="flex cursor-pointer list-none items-start justify-between gap-8 py-6 text-left text-[16px] font-medium text-ink transition-colors hover:text-accent">
+                {f.question}
+                <span
+                  class="mt-1 shrink-0 text-accent transition-transform duration-300 group-open:rotate-45"
+                  aria-hidden="true"
+                >
+                  +
+                </span>
+              </summary>
+              <p class="max-w-2xl pb-7 text-pretty text-[14px] leading-relaxed text-muted">{f.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

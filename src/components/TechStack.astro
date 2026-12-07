@@ -1,0 +1,43 @@
+---
+import SectionHead from './SectionHead.astro';
+import Icon from './Icon.astro';
+
+/* Technologies named in the live page copy, grouped. */
+const groups = [
+  { heading: 'Frontend', icon: 'layout', tone: 'text-accent', items: ['ReactJS', 'Angular', 'Vue.js', 'TypeScript'] },
+  { heading: 'Backend', icon: 'branch', tone: 'text-accent', items: ['Node.js', 'PHP', 'Laravel', 'CodeIgniter', 'Symfony', 'CakePHP', 'Yii', 'Zend', 'Ruby on Rails'] },
+  { heading: 'Mobile', icon: 'mobile', tone: 'text-accent', items: ['iOS', 'Android', 'iPadOS', 'React Native', 'Cross-platform'] },
+  { heading: 'AI & ML', icon: 'spark', tone: 'text-accent', items: ['OpenAI', 'Anthropic', 'TensorFlow', 'Whisper', 'Computer Vision', 'NLP'] },
+  { heading: 'Data', icon: 'layers', tone: 'text-accent', items: ['Hadoop', 'Spark', 'Predictive Analytics'] },
+  { heading: 'Platforms', icon: 'plug', tone: 'text-accent', items: ['AWS', 'ServiceNow', 'Odoo', 'CI/CD', 'Containerization'] },
+];
+---
+
+<section id="stack" class="band-invert border-b border-line bg-bg py-24 lg:py-32">
+  <div class="mx-auto max-w-[1360px] px-5 lg:px-8">
+    <SectionHead
+      index="09"
+      eyebrow="Stack"
+      title="Chosen for your load and maintenance window, not for the trend cycle"
+    />
+
+    <div class="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-16" data-reveal-group>
+      {
+        groups.map((g) => (
+          <div data-reveal>
+            <div class="flex items-center gap-3 border-b border-line pb-4">
+              <Icon name={g.icon} class="h-[18px] w-[18px] text-accent" draw />
+              <h3 class="t-label text-ink">{g.heading}</h3>
+              <span class="t-label ml-auto text-soft">{String(g.items.length).padStart(2, '0')}</span>
+            </div>
+            <ul class="mt-5 flex flex-wrap gap-x-5 gap-y-2.5">
+              {g.items.map((i) => (
+                <li class="text-[14px] text-muted">{i}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

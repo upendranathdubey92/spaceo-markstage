@@ -1,0 +1,33 @@
+---
+import Button from './Button.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  body: string;
+  cta: string;
+  href?: string;
+}
+const { eyebrow, title, body, cta, href = '/contact/' } = Astro.props;
+---
+
+<section class="band-invert relative overflow-hidden border-b border-line bg-bg py-24 lg:py-32">
+  <div class="rule-grid absolute inset-0 opacity-50" aria-hidden="true"></div>
+  <div
+    class="pointer-events-none absolute left-1/2 top-1/2 h-[30rem] w-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-[0.12]"
+    style="background: radial-gradient(circle, var(--brand-green) 0%, transparent 65%)"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="relative mx-auto max-w-[1360px] px-5 text-center lg:px-8">
+    {eyebrow && <p class="t-label text-accent" data-reveal>{eyebrow}</p>}
+    <h2 class="t-section mx-auto mt-6 max-w-[20ch] text-ink" data-reveal>{title}</h2>
+    <p class="mx-auto mt-6 max-w-xl text-pretty text-[15px] leading-relaxed text-muted" data-reveal>
+      {body}
+    </p>
+    <div class="mt-10 flex justify-center" data-reveal>
+      <Button href={href}>{cta}</Button>
+    </div>
+  </div>
+</section>

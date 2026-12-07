@@ -1,0 +1,8 @@
+{
+  "title": "Where does a human stay in the loop?",
+  "order": 5,
+  "question": "Where does a human stay in the loop?",
+  "answer": "For consequential decisions in hiring, lending, clinical, and legal workflows, review checkpoints are designed in by default. Automation handles volume; a qualified person approves before any output influences a final decision.",
+  "reviewed": false,
+  "note": "Drafted from other on-page copy, not from the live FAQ. Needs review before publishing."
+}

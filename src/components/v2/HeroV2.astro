@@ -1,0 +1,54 @@
+---
+import Button from '../Button.astro';
+import Contours from './Contours.astro';
+---
+
+<section class="relative overflow-hidden pb-20 pt-12 lg:pb-28 lg:pt-20">
+  <Contours />
+
+  <div class="relative mx-auto max-w-[1360px] px-5 lg:px-8">
+    <div class="t-label flex flex-wrap items-center gap-x-6 gap-y-2 text-soft" data-reveal>
+      <span class="flex items-center gap-2">
+        <span class="h-1.5 w-1.5 rounded-full bg-brand"></span>
+        Variant 02 · Editorial
+      </span>
+      <span>1,200+ clients</span>
+      <span class="hidden sm:inline">97% retention</span>
+    </div>
+
+    <h1 class="t-display mt-10 max-w-[13ch] text-ink" data-split>
+      We build the <span class="text-accent">unglamorous</span> half that has to work.
+    </h1>
+
+    <div class="mt-14 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
+      <p class="max-w-lg text-pretty text-[17px] leading-relaxed text-muted" data-reveal>
+        Payment reconciliation. Audit trails. The migration nobody scoped. Space-O has shipped
+        custom software, mobile, web and AI systems since 2010 — for Nike, McAfee, Toshiba and HP,
+        and for founders who had one shot at the launch.
+      </p>
+
+      <div class="flex flex-col gap-6" data-reveal>
+        <div class="flex flex-wrap items-center gap-3">
+          <Button href="/contact/">Book a strategy call</Button>
+          <Button href="/our-work/" variant="ghost">See the work</Button>
+        </div>
+        <dl class="grid grid-cols-3 gap-px bg-line">
+          {
+            [
+              ['16+', 'Years'],
+              ['50+', 'AI systems live'],
+              ['05', 'Unicorns built'],
+            ].map(([v, l]) => (
+              <div class="bg-bg py-4 pr-4">
+                <dt class="font-display text-2xl font-medium tracking-tight text-ink" data-count={v}>
+                  {v}
+                </dt>
+                <dd class="t-label mt-1.5 text-soft">{l}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>

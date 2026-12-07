@@ -1,0 +1,38 @@
+---
+const clients = [
+  { name: 'Nike', src: '/logos/client-01.svg' },
+  { name: 'McAfee', src: '/logos/client-02.svg' },
+  { name: 'Naqel', src: '/logos/client-03.svg' },
+  { name: 'Saint Gobain', src: '/logos/client-04.svg' },
+];
+---
+
+<section class="border-b border-line bg-bg py-14">
+  <div
+    class="mx-auto flex max-w-[1360px] flex-col gap-8 px-5 lg:flex-row lg:items-center lg:gap-16 lg:px-8"
+  >
+    <p class="t-label max-w-[16ch] shrink-0 text-soft" data-reveal>
+      Shipped for teams at
+    </p>
+
+    <ul
+      class="grid grow grid-cols-2 items-center gap-x-10 gap-y-8 sm:grid-cols-4"
+      data-reveal-group
+    >
+      {
+        clients.map((c) => (
+          <li class="flex items-center lg:justify-center" data-reveal>
+            <img
+              src={c.src}
+              alt={c.name}
+              height="28"
+              loading="lazy"
+              decoding="async"
+              class="h-7 w-auto opacity-45 logo-adaptive transition-opacity duration-300 hover:opacity-90"
+            />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

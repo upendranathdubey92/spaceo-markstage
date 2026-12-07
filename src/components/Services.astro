@@ -1,0 +1,173 @@
+---
+import SectionHead from './SectionHead.astro';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+
+const services = [
+  {
+    id: 'software',
+    icon: 'code',
+    tab: 'Software',
+    title: 'AI-Powered Software Development',
+    body: 'Reliable, scalable systems across healthcare, fintech, retail, and enterprise. 300+ solutions and 500+ SaaS products delivered — custom software, SaaS platforms, and MVPs.',
+    metric: '300+',
+    metricLabel: 'solutions delivered',
+    links: ['Enterprise Software', 'Development Outsourcing', 'Healthcare Software', 'Fintech Software', 'ERP Software', 'Software Maintenance', 'SaaS Development', 'MVP Development', 'CMS Development', 'CRM Development', 'Full-Stack Development', 'API Development'],
+  },
+  {
+    id: 'mobile',
+    icon: 'mobile',
+    tab: 'Mobile',
+    title: 'Mobile Development',
+    body: 'Native and cross-platform applications for iOS, Android, iPadOS, and hybrid environments. 4,400+ apps across B2B, B2C, and on-demand, with secure backend integration and CI/CD.',
+    metric: '4,400+',
+    metricLabel: 'apps delivered',
+    links: ['Mobile App Development', 'Enterprise Mobile Apps', 'B2B Mobile Apps', 'Android Development', 'iOS Development', 'iPad Development', 'Cross-Platform', 'React Native', 'On-Demand Apps'],
+  },
+  {
+    id: 'web',
+    icon: 'globe',
+    tab: 'Web',
+    title: 'Web Development',
+    body: 'High-performance sites, web apps, and enterprise portals on PHP, Laravel, Node.js, Angular, and Rails. 350+ solutions — PWAs, B2B platforms, and full-stack apps on scalable architectures.',
+    metric: '350+',
+    metricLabel: 'web solutions',
+    links: ['Web Development', 'Enterprise Web Apps', 'Web Application Development', 'PWA Development', 'Web Portals', 'B2B Portals', 'Backend Development', 'Frontend Development', 'PHP', 'Laravel', 'Node.js', 'Angular'],
+  },
+  {
+    id: 'ai',
+    icon: 'spark',
+    tab: 'AI',
+    title: 'AI Development',
+    body: 'AI that moves past experimentation into production workflows. Generative AI, conversational systems, custom agents, computer vision, and ML models with real data pipelines and deployment frameworks.',
+    metric: '50+',
+    metricLabel: 'AI systems in production',
+    links: ['AI Development', 'Gen AI Development', 'GenAI Integration', 'AI Chatbots', 'AI Agents', 'Computer Vision', 'ML Development', 'LLM Development', 'AI Apps', 'Predictive Analytics', 'AI Deployment', 'AI Maintenance'],
+  },
+  {
+    id: 'hire',
+    icon: 'users',
+    tab: 'Hire',
+    title: 'Hire Dedicated Developers',
+    body: 'Vetted engineers across AI, mobile, web, backend, and full-stack. 180+ engineers who integrate with your tools, sprint cycles, and governance models through structured onboarding.',
+    metric: '180+',
+    metricLabel: 'engineers on staff',
+    links: ['Software Developers', 'Prompt Engineers', 'AI Developers', 'Mobile Developers', 'Android Developers', 'iOS Developers', 'MVP Developers', 'Backend Developers', 'Web Developers', 'Full Stack Developers', 'Generative AI Developers', 'LLM Developers'],
+  },
+  {
+    id: 'consulting',
+    icon: 'compass',
+    tab: 'Consulting',
+    title: 'IT Consulting',
+    body: 'Architecture and execution for AI/ML adoption, ERP selection, and platform modernization. We assess current state, define a scalable target, and deliver a roadmap with milestones and governance.',
+    metric: '16 yrs',
+    metricLabel: 'of delivery experience',
+    links: ['IT Consulting', 'AI Consulting', 'Generative AI Consulting', 'Computer Vision Consulting', 'ML Consulting', 'Software Consulting', 'ERP Consulting', 'Odoo Consulting', 'ServiceNow Consulting', 'ReactJS Consulting', 'Node.js Consulting', 'Laravel Consulting'],
+  },
+];
+---
+
+<section id="services" class="border-b border-line bg-bg py-24 lg:py-32">
+  <div class="mx-auto max-w-[1360px] px-5 lg:px-8">
+    <SectionHead
+      index="01"
+      eyebrow="Capabilities"
+      title="What we build, and what it takes&nbsp;to&nbsp;run&nbsp;it"
+      lede="A partner for new builds, legacy transformation, process automation, and API and AI integration — shaped around your constraints, not a service menu."
+    />
+
+    <div class="mt-16">
+      <div
+        class="scrollbar-none -mx-5 flex gap-2 overflow-x-auto px-5 lg:mx-0 lg:px-0"
+        role="tablist"
+        aria-label="Services"
+        data-reveal
+      >
+        {
+          services.map((s, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${s.id}`}
+              aria-controls={`panel-${s.id}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              data-tab={s.id}
+              class="t-label inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border border-line px-4 py-2.5 text-soft transition-colors hover:border-line-strong hover:text-ink aria-selected:border-brand aria-selected:bg-brand aria-selected:text-on-brand"
+            >
+              <Icon name={s.icon} class="h-4 w-4" />
+              {s.tab}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="mt-10">
+        {
+          services.map((s, i) => (
+            <div
+              id={`panel-${s.id}`}
+              role="tabpanel"
+              aria-labelledby={`tab-${s.id}`}
+              data-panel={s.id}
+              hidden={i !== 0}
+            >
+              <div class="panel grid gap-10 p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16 lg:p-12">
+                <div class="flex flex-col">
+                  <span class="icon-chip mb-6"><Icon name={s.icon} class="h-[18px] w-[18px]" draw /></span>
+                  <h3 class="font-display text-3xl font-medium tracking-tight text-ink lg:text-4xl">
+                    {s.title}
+                  </h3>
+                  <p class="mt-5 text-pretty text-[15px] leading-relaxed text-muted">{s.body}</p>
+
+                  <div class="mt-8 flex items-baseline gap-4 border-t border-line pt-8">
+                    <span class="t-metric text-accent">{s.metric}</span>
+                    <span class="t-label text-soft">{s.metricLabel}</span>
+                  </div>
+
+                  <div class="mt-8">
+                    <Button href="/contact/">Scope this with us</Button>
+                  </div>
+                </div>
+
+                <ul class="grid gap-x-8 gap-y-0 self-start sm:grid-cols-2">
+                  {s.links.map((l) => (
+                    <li class="border-b border-line">
+                      <a
+                        href="#"
+                        class="group flex items-center justify-between gap-3 py-3 text-[13px] text-muted transition-colors hover:text-ink"
+                      >
+                        {l}
+                        <span
+                          class="text-accent opacity-0 transition-opacity group-hover:opacity-100"
+                          aria-hidden="true"
+                        >
+                          &rarr;
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-tab]');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      tabs.forEach((other) => {
+        const id = other.dataset.tab;
+        const selected = other === tab;
+        other.setAttribute('aria-selected', String(selected));
+        const panel = document.querySelector<HTMLElement>(`[data-panel="${id}"]`);
+        if (panel) panel.hidden = !selected;
+      });
+    });
+  });
+</script>

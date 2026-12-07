@@ -1,0 +1,244 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={Astro.site?.href} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    {/* Runs before first paint so a stored theme never flashes the default. */}
+    <script is:inline>
+      (function () {
+        try {
+          var m = localStorage.getItem('soi-theme');
+          // Light is the default; only an explicit stored choice changes it.
+          if (m === 'dark' || m === 'light') document.documentElement.setAttribute('data-theme', m);
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Geist:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="relative bg-bg font-sans text-ink antialiased">
+    <div class="glow-layer pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+      <div
+        class="absolute -top-1/4 right-[-10%] h-[46rem] w-[46rem] rounded-full"
+        style="background: radial-gradient(circle, var(--brand-green) 0%, transparent 62%)"
+      >
+      </div>
+      <div
+        class="absolute bottom-[-20%] left-[-12%] h-[40rem] w-[40rem] rounded-full opacity-60"
+        style="background: radial-gradient(circle, var(--brand-green) 0%, transparent 62%)"
+      >
+      </div>
+    </div>
+
+    <div class="grain" aria-hidden="true"></div>
+
+    <div class="relative z-10">
+      <slot />
+    </div>
+
+    <script>
+      const allowsMotion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (allowsMotion) {
+        document.documentElement.classList.add('js-reveal');
+
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add('is-in');
+              io.unobserve(entry.target);
+            });
+          },
+          { threshold: 0.15, rootMargin: '0px 0px -8% 0px' }
+        );
+
+        const register = () => {
+          document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
+            const group = el.closest<HTMLElement>('[data-reveal-group]');
+            if (group) {
+              const siblings = Array.from(group.querySelectorAll('[data-reveal]'));
+              const i = Math.min(siblings.indexOf(el), 8);
+              el.style.setProperty('--reveal-delay', `${i * 60}ms`);
+            }
+            io.observe(el);
+          });
+        };
+
+        // Headline word split. Done in JS so the markup stays plain text for
+        // assistive tech and for a no-JS visitor; the <h1> keeps its own name.
+        const splitWords = () => {
+          document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
+            const label = el.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+            el.setAttribute('aria-label', label);
+            el.classList.add('word-wrap');
+
+            const wrapTextNodes = (node: Node) => {
+              [...node.childNodes].forEach((child) => {
+                if (child.nodeType === Node.TEXT_NODE) {
+                  const text = child.textContent ?? '';
+                  if (!text.trim()) return;
+                  const frag = document.createDocumentFragment();
+                  text.split(/(\s+)/).forEach((part) => {
+                    // whitespace, and bare punctuation like a comma following a
+                    // styled word, stay as text: an inline-block comma can wrap
+                    // onto its own line.
+                    if (!part.trim() || !/[\p{L}\p{N}]/u.test(part)) {
+                      frag.appendChild(document.createTextNode(part));
+                      return;
+                    }
+                    const s = document.createElement('span');
+                    s.textContent = part;
+                    frag.appendChild(s);
+                  });
+                  child.replaceWith(frag);
+                } else if (child.nodeType === Node.ELEMENT_NODE) {
+                  wrapTextNodes(child);
+                }
+              });
+            };
+
+            wrapTextNodes(el);
+
+            // decorative duplicates: the aria-label carries the real name
+            el.querySelectorAll('span').forEach((s, i) => {
+              s.setAttribute('aria-hidden', 'true');
+              (s as HTMLElement).style.setProperty('--w', `${i * 55}ms`);
+            });
+
+            io.observe(el);
+          });
+        };
+
+        // Count up to the number already in the DOM, preserving its formatting.
+        const counters = () => {
+          document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+            const raw = el.dataset.count ?? '';
+            const m = raw.match(/^([^\d]*)([\d,]+)(.*)$/);
+            if (!m) return;
+            const [, pre, digits, post] = m;
+            const target = parseInt(digits.replace(/,/g, ''), 10);
+            if (!Number.isFinite(target)) return;
+            const pad = digits.replace(/,/g, '').length;
+            const grouped = digits.includes(',');
+
+            const run = () => {
+              const dur = 1100;
+              const t0 = performance.now();
+              const tick = (now: number) => {
+                const p = Math.min((now - t0) / dur, 1);
+                const eased = 1 - Math.pow(1 - p, 3);
+                let v = String(Math.round(target * eased));
+                if (grouped) v = Number(v).toLocaleString('en-US');
+                else if (digits.startsWith('0')) v = v.padStart(pad, '0');
+                el.textContent = `${pre}${v}${post}`;
+                if (p < 1) requestAnimationFrame(tick);
+              };
+              requestAnimationFrame(tick);
+            };
+
+            const o = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((e) => {
+                  if (!e.isIntersecting) return;
+                  run();
+                  o.unobserve(e.target);
+                });
+              },
+              { threshold: 0.6 }
+            );
+            o.observe(el);
+          });
+        };
+
+        const meters = () => {
+          const o = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((e) => {
+                if (!e.isIntersecting) return;
+                e.target.classList.add('is-in');
+                o.unobserve(e.target);
+              });
+            },
+            { threshold: 0.5 }
+          );
+          document.querySelectorAll('[data-meter]').forEach((el) => o.observe(el));
+        };
+
+        // SVG line drawing. Paths are measured here, never in markup, so a
+        // no-JS visitor sees every stroke complete.
+        const drawPaths = () => {
+          const groups = new Map<Element, SVGGeometryElement[]>();
+
+          document.querySelectorAll<SVGGeometryElement>('[data-draw]').forEach((p) => {
+            const len = typeof p.getTotalLength === 'function' ? p.getTotalLength() : 0;
+            if (!len) return;
+            p.style.setProperty('--len', `${Math.ceil(len)}`);
+            p.classList.add('is-armed');
+            const owner = p.closest('svg') ?? p;
+            if (!groups.has(owner)) groups.set(owner, []);
+            groups.get(owner)!.push(p);
+          });
+
+          const o = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((e) => {
+                if (!e.isIntersecting) return;
+                const paths = groups.get(e.target) ?? [];
+                paths.forEach((p, i) => {
+                  p.style.setProperty('--draw-delay', `${Math.min(i, 10) * 110}ms`);
+                  p.classList.add('is-drawn');
+                });
+                e.target.querySelectorAll<SVGElement>('.pipe-node').forEach((n, i) => {
+                  n.style.setProperty('--pulse-delay', `${i * 320}ms`);
+                  n.classList.add('is-drawn');
+                });
+                o.unobserve(e.target);
+              });
+            },
+            { threshold: 0.25 }
+          );
+
+          groups.forEach((_, owner) => o.observe(owner));
+        };
+
+        const boot = () => {
+          register();
+          splitWords();
+          counters();
+          meters();
+          drawPaths();
+        };
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', boot);
+        } else {
+          boot();
+        }
+      } else {
+        // reduced motion: meters jump straight to their final width
+        document.querySelectorAll('[data-meter]').forEach((el) => el.classList.add('is-in'));
+      }
+    </script>
+  </body>
+</html>

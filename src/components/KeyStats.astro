@@ -1,0 +1,43 @@
+---
+/* Every figure appears verbatim in the live spaceotechnologies.com copy.
+   `pct` is set only where the number is genuinely a proportion of 100 — a
+   meter under a count like "1200+" would imply a ceiling that does not exist. */
+const stats = [
+  { value: '16+', label: 'Years in software engineering', note: 'Since 2010', pct: null },
+  { value: '1200+', label: 'Clients served worldwide', note: 'Across 10+ sectors', pct: null },
+  { value: '300+', label: 'Software solutions developed', note: 'Web, mobile, cloud, AI', pct: null },
+  { value: '97%', label: 'Client retention', note: '98% score on Upwork', pct: 97 },
+];
+---
+
+<section class="band-invert border-b border-line bg-bg py-20 lg:py-24">
+  <div class="mx-auto max-w-[1360px] px-5 lg:px-8">
+    <dl
+      class="grid gap-px overflow-hidden rounded-panel border border-line bg-line sm:grid-cols-2 lg:grid-cols-4"
+      data-reveal-group
+    >
+      {
+        stats.map((s) => (
+          <div class="bg-bg p-8 lg:p-10" data-reveal>
+            <dt class="t-metric text-ink" data-count={s.value}>
+              {s.value}
+            </dt>
+
+            {s.pct !== null ? (
+              <div class="meter mt-6" style={`--meter-to:${s.pct}%`} data-meter>
+                <span />
+              </div>
+            ) : (
+              <div class="mt-6 h-px bg-line" aria-hidden="true" />
+            )}
+
+            <dd class="mt-5">
+              <span class="block text-[14px] leading-snug text-muted">{s.label}</span>
+              <span class="t-label mt-3 block text-soft">{s.note}</span>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

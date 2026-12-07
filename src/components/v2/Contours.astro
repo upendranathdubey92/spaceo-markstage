@@ -1,0 +1,74 @@
+---
+/* A topographic contour field, generated rather than hand-drawn so the lines
+   stay evenly spaced. Each band draws itself on load and drifts on scroll. */
+const W = 1200;
+const H = 620;
+const BANDS = 11;
+
+function contour(i: number) {
+  const base = 90 + i * 46;
+  const amp = 26 + i * 3.4;
+  const freq = 1.6 + i * 0.1;
+  const phase = i * 0.55;
+  const pts: string[] = [];
+  for (let x = 0; x <= W; x += 24) {
+    const t = (x / W) * Math.PI * 2 * freq + phase;
+    const y = base + Math.sin(t) * amp + Math.sin(t * 0.47 + i) * (amp * 0.45);
+    pts.push(`${x} ${y.toFixed(1)}`);
+  }
+  return 'M' + pts.join(' L');
+}
+
+const bands = Array.from({ length: BANDS }, (_, i) => contour(i));
+---
+
+<div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+  <svg
+    class="absolute inset-0 h-full w-full"
+    viewBox={`0 0 ${W} ${H}`}
+    preserveAspectRatio="xMidYMid slice"
+    fill="none"
+  >
+    {
+      bands.map((d, i) => (
+        <g class="contour-layer" data-contour style={`--depth:${(i + 1) / BANDS}`}>
+          <path
+            d={d}
+            stroke={i % 4 === 1 ? 'var(--brand-green)' : 'var(--app-line-strong)'}
+            stroke-width={i % 4 === 1 ? 1.4 : 1}
+            opacity={i % 4 === 1 ? 0.55 : 0.4}
+            data-draw
+          />
+        </g>
+      ))
+    }
+  </svg>
+</div>
+
+<script>
+  // Parallax drift: each band moves at a fraction of scroll, deepest moves most.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const layers = [...document.querySelectorAll<HTMLElement>('[data-contour]')];
+    if (layers.length) {
+      let ticking = false;
+      const update = () => {
+        const y = window.scrollY;
+        layers.forEach((l) => {
+          const depth = parseFloat(l.style.getPropertyValue('--depth')) || 0;
+          l.style.setProperty('--drift', `${-y * depth * 0.11}px`);
+        });
+        ticking = false;
+      };
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(update);
+        },
+        { passive: true }
+      );
+      update();
+    }
+  }
+</script>

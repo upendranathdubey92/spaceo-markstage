@@ -1,0 +1,67 @@
+---
+import SectionHead from './SectionHead.astro';
+
+const reviews = [
+  {
+    quote:
+      'Their deep understanding of the medical industry and commitment to tailored solutions has impressed us the most.',
+    body: 'Space-O delivered a system that significantly improved data protection and compliance processes, with outstanding project management and work delivered on schedule.',
+    name: 'Semin Oktay',
+    role: 'Owner, CardioMed Device Consultants',
+    place: 'Edgewater, Maryland',
+    sector: 'Medical',
+  },
+  {
+    quote:
+      'There is a high level of talent, and the company focuses on hiring the right individuals for the job.',
+    body: 'Space-O delivered the MVP and is now moving forward with its second version, managing the project well and addressing issues promptly.',
+    name: 'Anonymous',
+    role: 'Founder, Map-Based Dispatch Solutions Provider',
+    place: 'Toronto, Ontario',
+    sector: 'Logistics',
+  },
+  {
+    quote: 'Their project management was excellent.',
+    body: 'The client reached communities previously excluded from digital education. Every milestone was delivered on time, with open communication and quick adaptation to feedback.',
+    name: 'Soraya Fouladi',
+    role: 'CEO, JARA',
+    place: 'San Francisco, California',
+    sector: 'Education',
+  },
+];
+---
+
+<section id="clients" class="band-invert border-b border-line bg-bg py-24 lg:py-32">
+  <div class="mx-auto max-w-[1360px] px-5 lg:px-8">
+    <SectionHead
+      index="04"
+      eyebrow="Verified on Clutch"
+      title="What the engagements looked like from the other side"
+    />
+
+    <div class="mt-16 grid gap-6 lg:grid-cols-3" data-reveal-group>
+      {
+        reviews.map((r) => (
+          <figure class="panel flex flex-col p-8" data-reveal>
+            <div class="t-label flex items-center justify-between gap-4 text-soft">
+              <span>{r.sector}</span>
+              <span class="text-accent">5.0</span>
+            </div>
+
+            <blockquote class="mt-7 text-pretty font-display text-xl font-medium leading-snug tracking-tight text-ink">
+              {r.quote}
+            </blockquote>
+
+            <p class="mt-5 grow text-pretty text-[14px] leading-relaxed text-muted">{r.body}</p>
+
+            <figcaption class="mt-8 border-t border-line pt-6">
+              <p class="text-[15px] font-medium text-ink">{r.name}</p>
+              <p class="mt-1 text-[13px] text-soft">{r.role}</p>
+              <p class="t-label mt-2 text-soft">{r.place}</p>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

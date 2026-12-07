@@ -1,0 +1,90 @@
+---
+/* An explanatory SVG: how a request moves through a production AI system.
+   Paths draw themselves on scroll; nodes pulse once drawn. No claimed data. */
+const nodes = [
+  { x: 60, label: 'Input', sub: 'PII masked' },
+  { x: 220, label: 'Retrieval', sub: 'Your data' },
+  { x: 380, label: 'Model', sub: 'No training' },
+  { x: 540, label: 'Eval', sub: 'Bias · drift' },
+  { x: 700, label: 'Review', sub: 'Human gate' },
+];
+---
+
+<figure class="panel overflow-hidden p-6 lg:p-8" data-reveal>
+  <figcaption class="t-label flex items-center justify-between gap-4 text-soft">
+    <span>Request path</span>
+    <span class="text-accent">5 checkpoints</span>
+  </figcaption>
+
+  <div class="scrollbar-none mt-7 -mx-2 overflow-x-auto px-2">
+  <svg
+    class="w-full min-w-[640px]"
+    viewBox="0 0 760 190"
+    role="img"
+    aria-label="A request moves through five checkpoints: input with PII masked, retrieval from your data, the model which is never trained on your data, evaluation for bias and drift, and a human review gate."
+  >
+    <!-- baseline rail -->
+    <path
+      d="M60 70 H700"
+      stroke="var(--app-line-strong)"
+      stroke-width="1"
+      fill="none"
+      data-draw
+    ></path>
+
+    <!-- the signal: a topography line riding above the rail -->
+    <path
+      d="M60 70 C120 70 140 34 220 34 C300 34 300 96 380 96 C460 96 460 46 540 46 C620 46 640 70 700 70"
+      stroke="var(--brand-green)"
+      stroke-width="2"
+      fill="none"
+      stroke-linecap="round"
+      data-draw
+    ></path>
+
+    {
+      nodes.map((n, i) => {
+        const y = [70, 34, 96, 46, 70][i];
+        return (
+          <>
+            <path
+              d={`M${n.x} ${y} V130`}
+              stroke="var(--app-line)"
+              stroke-width="1"
+              fill="none"
+              data-draw
+            />
+            <circle
+              class="pipe-node"
+              cx={n.x}
+              cy={y}
+              r="4"
+              fill="var(--brand-green)"
+              style={`--pulse-delay:${i * 320}ms`}
+            />
+            <circle cx={n.x} cy={y} r="9" fill="none" stroke="var(--app-line-strong)" />
+            <text
+              x={n.x}
+              y="152"
+              text-anchor="middle"
+              fill="var(--app-ink)"
+              style="font-family:var(--font-sans);font-size:13px"
+            >
+              {n.label}
+            </text>
+            <text
+              x={n.x}
+              y="172"
+              text-anchor="middle"
+              fill="var(--app-soft)"
+              style="font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase"
+            >
+              {n.sub}
+            </text>
+          </>
+        );
+      })
+    }
+  </svg>
+  </div>
+</figure>

@@ -1,0 +1,8 @@
+{
+  "title": "How do you keep an AI system honest once it is live?",
+  "order": 4,
+  "question": "How do you keep an AI system honest once it is live?",
+  "answer": "Every production model is wrapped in an evaluation suite covering accuracy, hallucination rate, bias checks, latency, and cost, with continuous monitoring. We red-team new releases before they ship and re-evaluate after every meaningful provider upgrade.",
+  "reviewed": false,
+  "note": "Drafted from other on-page copy, not from the live FAQ. Needs review before publishing."
+}

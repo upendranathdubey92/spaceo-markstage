@@ -1,0 +1,123 @@
+---
+/* Every number below appears verbatim in the live spaceotechnologies.com copy.
+   The bar chart compares delivery counts against each other, which is a real
+   relationship; nothing here is modelled, projected or invented. */
+const delivered = [
+  { label: 'Mobile apps', value: 4400, display: '4,400+' },
+  { label: 'SaaS products', value: 500, display: '500+' },
+  { label: 'Web solutions', value: 350, display: '350+' },
+  { label: 'Software solutions', value: 300, display: '300+' },
+];
+const max = Math.max(...delivered.map((d) => d.value));
+
+const people = [
+  { label: 'Engineers on staff', value: '180+' },
+  { label: 'In-house developers', value: '140+' },
+  { label: 'AI engineers', value: '30+' },
+];
+
+/* radial meter geometry for the retention figure */
+const R = 52;
+const C = 2 * Math.PI * R;
+const pct = 97;
+---
+
+<section id="numbers" class="v2-rule bg-bg py-20 lg:py-24">
+  <div class="mx-auto max-w-[1360px] px-5 lg:px-8">
+    <div class="flex items-baseline gap-4" data-reveal>
+      <span class="t-label text-accent">02</span>
+      <h2 class="t-section text-ink">By the numbers</h2>
+    </div>
+
+    <div class="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-16">
+      {/* bar chart — delivery counts */}
+      <div data-reveal>
+        <p class="t-label text-soft">Delivered since 2010</p>
+        <ul class="mt-7 space-y-5" data-reveal-group>
+          {
+            delivered.map((d) => (
+              <li data-reveal>
+                <div class="flex items-baseline justify-between gap-4">
+                  <span class="text-[14px] text-ink">{d.label}</span>
+                  <span class="font-display text-lg font-medium tracking-tight text-accent tabular-nums">
+                    {d.display}
+                  </span>
+                </div>
+                <div class="meter mt-2.5" style={`--meter-to:${(d.value / max) * 100}%`} data-meter>
+                  <span />
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="t-label mt-6 text-soft">Bars are relative to the largest count</p>
+      </div>
+
+      {/* radial retention + headcount */}
+      <div class="flex flex-col gap-10 sm:flex-row lg:flex-col" data-reveal>
+        <div class="flex items-center gap-6">
+          <svg viewBox="0 0 130 130" class="h-[120px] w-[120px] shrink-0 -rotate-90" role="img"
+            aria-label="97 percent client retention">
+            <circle cx="65" cy="65" r={R} fill="none" stroke="var(--app-line)" stroke-width="7" />
+            <circle
+              cx="65"
+              cy="65"
+              r={R}
+              fill="none"
+              stroke="var(--brand-green)"
+              stroke-width="7"
+              stroke-linecap="round"
+              stroke-dasharray={C}
+              stroke-dashoffset={C}
+              style={`--ring:${C}`}
+              data-ring={(pct / 100) * C}
+            />
+          </svg>
+          <div>
+            <p class="t-metric text-ink" data-count="97%">97%</p>
+            <p class="t-label mt-2 text-soft">Client retention</p>
+            <p class="t-label mt-1 text-soft">98% score on Upwork</p>
+          </div>
+        </div>
+
+        <dl class="grid grow grid-cols-3 gap-px bg-line lg:grid-cols-3">
+          {
+            people.map((p) => (
+              <div class="bg-bg py-5 pr-4">
+                <dt class="font-display text-2xl font-medium tracking-tight text-ink">{p.value}</dt>
+                <dd class="t-label mt-2 text-soft">{p.label}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Radial meter: animate to its real value when scrolled into view.
+  const ring = document.querySelector<SVGCircleElement>('[data-ring]');
+  if (ring) {
+    const to = parseFloat(ring.dataset.ring!);
+    const full = parseFloat(ring.style.getPropertyValue('--ring'));
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const apply = () => {
+      ring.style.transition = reduced ? 'none' : 'stroke-dashoffset 1.3s cubic-bezier(.16,1,.3,1)';
+      ring.style.strokeDashoffset = String(full - to);
+    };
+
+    const o = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          apply();
+          o.unobserve(e.target);
+        });
+      },
+      { threshold: 0.5 }
+    );
+    o.observe(ring);
+  }
+</script>

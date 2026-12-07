@@ -1,0 +1,70 @@
+---
+import Button from './Button.astro';
+import HeroBoard from './HeroBoard.astro';
+
+const stats = [
+  { value: '50+', label: 'AI systems in production' },
+  { value: '30+', label: 'AI engineers & prompt specialists' },
+  { value: '05', label: 'Unicorn products built' },
+];
+---
+
+<section class="relative overflow-hidden border-b border-line">
+  <div class="rule-grid absolute inset-0 opacity-40" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-[1360px] px-5 pb-20 pt-14 lg:px-8 lg:pb-24 lg:pt-20">
+    <div class="t-label flex flex-wrap items-center gap-x-6 gap-y-2 text-soft" data-reveal>
+      <span class="flex items-center gap-2">
+        <span class="h-1.5 w-1.5 rounded-full bg-brand"></span>
+        Est. 2010
+      </span>
+      <span>Ahmedabad · Toronto · Austin</span>
+      <span class="hidden sm:inline">1,200+ clients</span>
+      <span class="hidden lg:inline">97% retention</span>
+    </div>
+
+    <div
+      class="mt-10 grid items-start gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16"
+    >
+      <div>
+        <h1 class="t-display max-w-[15ch] text-ink" data-split>
+          Software that <span class="text-accent">ships</span>, not slideware.
+        </h1>
+
+        <p class="mt-8 max-w-xl text-pretty text-[17px] leading-relaxed text-muted" data-reveal>
+          Space-O Technologies builds AI-powered custom software for startups, enterprises, and
+          global brands — systems that streamline operations, sharpen decisions, and hold up under
+          real load. Trusted since 2010 by Nike, McAfee, Toshiba, and HP.
+        </p>
+
+        <div class="mt-9 flex flex-wrap items-center gap-3" data-reveal>
+          <Button href="/contact/">Book a strategy call</Button>
+          <Button href="/our-work/" variant="ghost">See the work</Button>
+        </div>
+
+        <p class="t-label mt-5 text-soft" data-reveal>Typical first response — under 24h</p>
+      </div>
+
+      <HeroBoard />
+    </div>
+
+    <dl
+      class="mt-16 grid divide-y divide-line border-y border-line sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:mt-20"
+      data-reveal-group
+    >
+      {
+        stats.map((s) => (
+          <div
+            class="flex items-baseline gap-5 py-7 sm:flex-col sm:items-start sm:gap-3 sm:px-7 sm:first:pl-0 sm:last:pr-0"
+            data-reveal
+          >
+            <dt class="t-metric text-ink" data-count={s.value}>
+              {s.value}
+            </dt>
+            <dd class="t-label max-w-[22ch] text-soft">{s.label}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

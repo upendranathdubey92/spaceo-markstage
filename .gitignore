@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+
+# Read-only clone of the legacy WordPress site — reference only, 373 MB
+_reference/
+
+# Internal working notes: contains internal infrastructure details
+WORKLOG.md

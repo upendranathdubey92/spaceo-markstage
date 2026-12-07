@@ -1,0 +1,222 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import KeyStats from '../components/KeyStats.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import CaseStudies from '../components/CaseStudies.astro';
+import Testimonials from '../components/Testimonials.astro';
+import CardGrid from '../components/CardGrid.astro';
+import ClientLogos from '../components/ClientLogos.astro';
+import Partners from '../components/Partners.astro';
+import Industries from '../components/Industries.astro';
+import TechStack from '../components/TechStack.astro';
+import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
+import ChapterNav from '../components/ChapterNav.astro';
+import PipelineDiagram from '../components/PipelineDiagram.astro';
+import StickyCta from '../components/StickyCta.astro';
+
+const aiCards = [
+  {
+    icon: 'code',
+    title: 'AI-Powered Software Development',
+    body: 'We integrate AI features into custom applications, including chatbots, recommendation engines, and image or voice recognition. Tools like OpenAI and TensorFlow allow us to build intelligent user interactions.',
+  },
+  {
+    icon: 'chart',
+    title: 'Machine Learning for Smarter Decisions',
+    body: 'We apply machine learning models to detect patterns, predict outcomes, and automate decisions. Use cases include fraud detection, customer segmentation, and sentiment analysis using NLP techniques.',
+  },
+  {
+    icon: 'layers',
+    title: 'Big Data Engineering and Analytics',
+    body: 'We design data pipelines and analytics platforms to process large-scale data using Hadoop, Spark, and cloud tools, helping you uncover insights and make faster decisions.',
+  },
+  {
+    icon: 'target',
+    title: 'Computer Vision Software and Solutions',
+    body: 'We develop systems that analyze images and videos using deep learning and real-time processing for tasks like face recognition, defect detection, or content filtering.',
+  },
+];
+
+const responsibleAiCards = [
+  {
+    icon: 'lock',
+    title: 'Your Data, Your Control',
+    body: 'We do not train foundation models on client data. We work exclusively with model providers under contracts that prohibit training on your inputs and outputs. PII and sensitive fields are masked before reaching any third-party model.',
+  },
+  {
+    icon: 'badge',
+    title: 'Compliance, By Design',
+    body: 'Our compliance posture covers SOC 2 certification, ISO 27001 alignment, and HIPAA-ready frameworks for healthcare AI engagements. All data handling follows GDPR requirements by default, with region-specific residency options.',
+  },
+  {
+    icon: 'gauge',
+    title: 'Evaluation and Observability',
+    body: 'Every model we put into production is wrapped in an evaluation suite covering accuracy, hallucination rate, bias checks, latency, and cost, with continuous monitoring. We red-team new releases before they ship.',
+  },
+  {
+    icon: 'userCheck',
+    title: 'Human in the Loop',
+    body: 'For consequential decisions in hiring, lending, clinical, and legal workflows, we design human-review checkpoints into the process by default. A qualified human reviews and approves before any output influences a final decision.',
+  },
+];
+
+const processCards = [
+  {
+    icon: 'search',
+    step: '01',
+    title: 'Requirement Analysis',
+    body: 'Collaborate with stakeholders to define business goals, user journeys, and technical requirements. We conduct feasibility analysis and document functional and non-functional requirements.',
+  },
+  {
+    icon: 'layout',
+    step: '02',
+    title: 'Planning and UI/UX Design',
+    body: 'Create detailed system architecture, database schemas, and API contracts. Our design team develops wireframes and interactive prototypes focused on usability and accessibility.',
+  },
+  {
+    icon: 'branch',
+    step: '03',
+    title: 'Agile Development',
+    body: 'Build modular, scalable applications using Agile sprints. We follow clean code practices, version control, and CI/CD pipelines while developing REST or GraphQL APIs and backend services.',
+  },
+  {
+    icon: 'shield',
+    step: '04',
+    title: 'QA Testing and Bug Fixing',
+    body: 'Ensure quality through automated and manual testing, including unit, integration, regression, and performance testing. We identify bottlenecks, security vulnerabilities, and edge cases.',
+  },
+  {
+    icon: 'rocket',
+    step: '05',
+    title: 'Deployment and Go-Live',
+    body: 'Deploy applications using secure, scalable cloud environments with CI/CD pipelines. We handle environment configuration, containerization, and release management with minimal downtime.',
+  },
+  {
+    icon: 'refresh',
+    step: '06',
+    title: 'Maintenance and Support',
+    body: 'Provide ongoing monitoring, performance optimization, and issue resolution. We manage updates, scalability enhancements, and security patches as your business needs evolve.',
+  },
+];
+
+const engagementCards = [
+  {
+    icon: 'users',
+    title: 'Dedicated Team',
+    body: 'Get full-time developers working only on your project, managed directly by you or with our support. Ideal for long-term builds or scaling an existing product without hiring in-house.',
+  },
+  {
+    icon: 'clock',
+    title: 'Time and Material Model',
+    body: 'Flexible and best for projects with changing requirements. You pay for the actual time and resources used, making it easier to adapt the scope as the product evolves.',
+  },
+  {
+    icon: 'wallet',
+    title: 'Fixed Cost Model',
+    body: 'Set a clear scope, timeline, and budget from the start. This model works well for MVPs or projects with well-defined deliverables and limited variation.',
+  },
+  {
+    icon: 'userCheck',
+    title: 'Staff Augmentation',
+    body: 'Quickly add experienced developers to your in-house team without the overhead of hiring. We handle vetting, onboarding, and support so you can move faster.',
+  },
+];
+
+const chapters = [
+  { id: 'services', label: 'Capabilities' },
+  { id: 'applied-ai', label: 'Applied AI' },
+  { id: 'work', label: 'Work' },
+  { id: 'clients', label: 'Clients' },
+  { id: 'partners', label: 'Partners' },
+  { id: 'responsible-ai', label: 'Responsible AI' },
+  { id: 'process', label: 'Process' },
+  { id: 'sectors', label: 'Sectors' },
+  { id: 'stack', label: 'Stack' },
+  { id: 'engagement', label: 'Engagement' },
+  { id: 'faq', label: 'FAQ' },
+];
+
+const title = 'AI-Powered Software Development Company | Space-O';
+const description =
+  'Partner with a software development company trusted since 2010. 300+ software solutions, 4,400+ mobile apps, 350+ web apps, and 500+ SaaS solutions delivered.';
+---
+
+<Base title={title} description={description}>
+  <Header />
+  <ChapterNav chapters={chapters} />
+  <main>
+    <Hero />
+    <ClientLogos />
+    <Services />
+    <KeyStats />
+
+    <CardGrid
+      id="applied-ai"
+      index="02"
+      eyebrow="Applied AI"
+      title="Where AI actually earns its place in the build"
+      lede="Custom AI-driven solutions aimed at real business problems — automating workflows, analysing data, and improving decisions."
+      cards={aiCards}
+      columns={2}
+    />
+
+    <section class="border-b border-line bg-bg py-16 lg:py-20">
+      <div class="mx-auto max-w-[1360px] px-5 lg:px-8">
+        <PipelineDiagram />
+      </div>
+    </section>
+
+    <CaseStudies />
+    <Testimonials />
+    <Partners />
+
+    <CardGrid
+      id="responsible-ai"
+      invert
+      index="06"
+      eyebrow="Responsible AI"
+      title="Built for the scrutiny your enterprise buyers will apply"
+      lede="Production AI demands more than a working model. Every system we ship is engineered for data privacy, regulatory compliance, and ongoing safety by default."
+      cards={responsibleAiCards}
+      columns={2}
+    />
+
+    <CardGrid
+      id="process"
+      timeline
+      index="07"
+      eyebrow="Process"
+      title="Six stages, each with something you can inspect"
+      lede="Product discovery, technical architecture, development, testing, and deployment — aligned to your requirements and long-term growth plans."
+      cards={processCards}
+    />
+
+    <Industries />
+    <TechStack />
+
+    <CardGrid
+      id="engagement"
+      index="10"
+      eyebrow="Engagement"
+      title="Four ways to work with us"
+      lede="A dedicated team, extra developers, or a fixed-cost build against settled scope — chosen after requirement analysis, not before."
+      cards={engagementCards}
+      columns={2}
+    />
+
+    <CtaBanner
+      eyebrow="Start here"
+      title="Tell us what is breaking, or what is not built yet"
+      body="A short call with an engineer, not a salesperson. We will tell you whether this is a project worth running, and what it would realistically take."
+      cta="Book a strategy call"
+    />
+
+    <Faq />
+  </main>
+  <StickyCta />
+  <Footer />
+</Base>

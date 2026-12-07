@@ -1,0 +1,113 @@
+---
+import Button from './Button.astro';
+import Logo from './Logo.astro';
+import ThemeSwitcher from './ThemeSwitcher.astro';
+import VariantLink from './VariantLink.astro';
+import { navigation } from '../lib/content';
+
+const onV2 = Astro.url.pathname.startsWith('/v2');
+
+const nav = navigation.primary;
+---
+
+<header class="sticky top-0 z-50 border-b border-line bg-bg/80 backdrop-blur-xl">
+  <div class="mx-auto flex h-[72px] max-w-[1360px] items-center justify-between px-5 lg:px-8">
+    <a href="/" aria-label="Space-O Technologies home" class="shrink-0">
+      <Logo />
+    </a>
+
+    <nav class="hidden items-center gap-8 lg:flex" aria-label="Primary">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            class="t-label text-muted transition-colors hover:text-ink"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <VariantLink to={onV2 ? "v1" : "v2"} />
+      <ThemeSwitcher />
+      <span class="hidden lg:block">
+        <Button href="/contact/" size="md">Start a project</Button>
+      </span>
+
+      <button
+        type="button"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Open menu"
+        class="flex h-10 w-10 items-center justify-center rounded-full border border-line-strong lg:hidden"
+      >
+        <span class="relative block h-3.5 w-5" aria-hidden="true">
+          <span
+            data-bar="top"
+            class="absolute left-0 top-0 h-px w-5 bg-ink transition-transform duration-200"></span>
+          <span
+            data-bar="mid"
+            class="absolute left-0 top-[6px] h-px w-5 bg-ink transition-opacity duration-200"></span>
+          <span
+            data-bar="bot"
+            class="absolute bottom-0 left-0 h-px w-5 bg-ink transition-transform duration-200"
+          ></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-nav" hidden class="border-t border-line bg-bg lg:hidden">
+    <nav class="mx-auto max-w-[1360px] px-5 py-3" aria-label="Mobile">
+      <ul class="divide-y divide-line">
+        {
+          nav.map((item, i) => (
+            <li>
+              <a
+                href={item.href}
+                class="flex items-baseline gap-4 py-4 font-display text-2xl tracking-tight text-ink"
+              >
+                <span class="t-label text-accent">{String(i + 1).padStart(2, '0')}</span>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <Button href="/contact/" class="mt-5 w-full">Start a project</Button>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const panel = document.getElementById('mobile-nav');
+
+  if (toggle && panel) {
+    const top = toggle.querySelector<HTMLElement>('[data-bar="top"]');
+    const mid = toggle.querySelector<HTMLElement>('[data-bar="mid"]');
+    const bot = toggle.querySelector<HTMLElement>('[data-bar="bot"]');
+
+    const setOpen = (open: boolean) => {
+      panel.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      top?.classList.toggle('translate-y-[6px]', open);
+      top?.classList.toggle('rotate-45', open);
+      mid?.classList.toggle('opacity-0', open);
+      bot?.classList.toggle('-translate-y-[6px]', open);
+      bot?.classList.toggle('-rotate-45', open);
+    };
+
+    toggle.addEventListener('click', () => setOpen(panel.hidden));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !panel.hidden) setOpen(false);
+    });
+    matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
+      if (e.matches) setOpen(false);
+    });
+  }
+</script>

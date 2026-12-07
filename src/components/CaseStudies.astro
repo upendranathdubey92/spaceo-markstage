@@ -1,0 +1,60 @@
+---
+import SectionHead from './SectionHead.astro';
+import Button from './Button.astro';
+import { caseStudies as projects } from '../lib/content';
+---
+
+<section id="work" class="border-b border-line bg-bg py-24 lg:py-32">
+  <div class="mx-auto max-w-[1360px] px-5 lg:px-8">
+    <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+      <SectionHead
+        index="03"
+        eyebrow="Selected work"
+        title="Products that went to market"
+        lede="From new product launches to automated operations and AI in production."
+      />
+      <div class="shrink-0" data-reveal>
+        <Button href="/our-work/" variant="ghost">All case studies</Button>
+      </div>
+    </div>
+
+    <div class="mt-16 grid gap-px overflow-hidden rounded-panel border border-line bg-line lg:grid-cols-2" data-reveal-group>
+      {
+        projects.map((p) => (
+          <article class="lift group relative flex flex-col bg-bg p-8 hover:bg-bg-raised lg:p-10" data-reveal>
+            <div class="t-label flex items-center justify-between gap-4 text-soft">
+              <span class="text-accent">{p.code}</span>
+              <span>{p.sector}</span>
+            </div>
+
+            <h3 class="mt-8 font-display text-3xl font-medium tracking-tight text-ink">
+              {p.title}
+            </h3>
+            <p class="mt-1.5 text-[13px] text-soft">{p.sub}</p>
+
+            <p class="mt-5 grow text-pretty text-[15px] leading-relaxed text-muted">{p.body}</p>
+
+            <div class="mt-8 flex items-center justify-between gap-4 border-t border-line pt-6">
+              {p.figure ? (
+                <span class="font-display text-xl font-medium tracking-tight text-accent">
+                  {p.figure}
+                </span>
+              ) : (
+                <span class="t-label text-soft">Case study</span>
+              )}
+              <a
+                href="/our-work/"
+                class="t-label flex items-center gap-2 text-muted transition-colors group-hover:text-ink"
+              >
+                Details
+                <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">
+                  &rarr;
+                </span>
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

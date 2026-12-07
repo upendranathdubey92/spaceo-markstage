@@ -1,0 +1,35 @@
+---
+import SectionHead from './SectionHead.astro';
+
+/* Named in the live copy: "Our expertise across AWS, OpenAI, and Claude".
+   No award badges are listed here — the specific Clutch badge titles were not
+   recoverable from the live page, and inventing them would be fake proof. */
+const partners = ['AWS', 'OpenAI', 'Anthropic Claude'];
+---
+
+<section id="partners" class="border-b border-line bg-bg py-24 lg:py-32">
+  <div class="mx-auto max-w-[1360px] px-5 lg:px-8">
+    <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
+      <SectionHead
+        index="05"
+        eyebrow="Platform partnerships"
+        title="Built on the platforms your security team already approved"
+        lede="Expertise across AWS, OpenAI, and Claude backs the custom software, mobile, web, and AI work we deliver — for performance, security, and scale."
+      />
+
+      <ul class="grid content-start gap-px self-center overflow-hidden rounded-panel border border-line bg-line" data-reveal-group>
+        {
+          partners.map((p, i) => (
+            <li class="flex items-center justify-between gap-6 bg-bg px-8 py-7" data-reveal>
+              <span class="t-label text-soft">{String(i + 1).padStart(2, '0')}</span>
+              <span class="grow font-display text-2xl font-medium tracking-tight text-ink">
+                {p}
+              </span>
+              <span class="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

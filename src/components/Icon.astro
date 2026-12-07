@@ -1,0 +1,27 @@
+---
+import { ICONS, type IconName } from '../lib/icons';
+
+interface Props {
+  name: IconName;
+  class?: string;
+  /** animate the stroke drawing itself when scrolled into view */
+  draw?: boolean;
+}
+
+const { name, class: cls = 'h-5 w-5', draw = false } = Astro.props;
+const paths = ICONS[name] ?? ICONS.target;
+---
+
+<svg
+  class={cls}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  {paths.map((d) => <path d={d} data-draw={draw ? '' : undefined} />)}
+</svg>

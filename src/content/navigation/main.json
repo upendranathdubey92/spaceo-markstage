@@ -1,0 +1,127 @@
+{
+  "title": "Site menus",
+  "primary": [
+    {
+      "label": "Work",
+      "href": "/our-work/"
+    },
+    {
+      "label": "Services",
+      "href": "/services/"
+    },
+    {
+      "label": "Resources",
+      "href": "/resources/"
+    },
+    {
+      "label": "Company",
+      "href": "/company/"
+    }
+  ],
+  "footer": {
+    "services": [
+      {
+        "label": "Software Development",
+        "href": "#"
+      },
+      {
+        "label": "Mobile App Development",
+        "href": "#"
+      },
+      {
+        "label": "Web Development",
+        "href": "#"
+      },
+      {
+        "label": "AI Development",
+        "href": "#"
+      },
+      {
+        "label": "ServiceNow",
+        "href": "#"
+      },
+      {
+        "label": "IT Consulting",
+        "href": "#"
+      }
+    ],
+    "hire": [
+      {
+        "label": "Software Developers",
+        "href": "#"
+      },
+      {
+        "label": "AI Developers",
+        "href": "#"
+      },
+      {
+        "label": "Mobile Developers",
+        "href": "#"
+      },
+      {
+        "label": "Web Developers",
+        "href": "#"
+      },
+      {
+        "label": "Full Stack Developers",
+        "href": "#"
+      },
+      {
+        "label": "Dedicated Teams",
+        "href": "#"
+      }
+    ],
+    "company": [
+      {
+        "label": "About Space-O",
+        "href": "#"
+      },
+      {
+        "label": "Leadership",
+        "href": "#"
+      },
+      {
+        "label": "Awards & Certifications",
+        "href": "#"
+      },
+      {
+        "label": "Testimonials",
+        "href": "#"
+      },
+      {
+        "label": "Engagement Models",
+        "href": "#"
+      },
+      {
+        "label": "Careers",
+        "href": "#"
+      }
+    ],
+    "resources": [
+      {
+        "label": "Blog",
+        "href": "#"
+      },
+      {
+        "label": "Case Studies",
+        "href": "#"
+      },
+      {
+        "label": "Portfolio",
+        "href": "#"
+      },
+      {
+        "label": "Templates",
+        "href": "#"
+      },
+      {
+        "label": "Glossary",
+        "href": "#"
+      },
+      {
+        "label": "Sitemap",
+        "href": "/sitemap/"
+      }
+    ]
+  }
+}

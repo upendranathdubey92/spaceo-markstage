@@ -1,0 +1,14 @@
+{
+  "title": "Fyule Video Lab",
+  "order": 2,
+  "code": "FYULE",
+  "sector": "EdTech",
+  "sub": "eLearning platform",
+  "figure": "$1.4M raised",
+  "body": "A video learning platform for student engagement. Raised through an Angel syndicate backed by senior leaders from Google, Deloitte, Tata 1mg and Axis Capital.",
+  "stack": [
+    "Video",
+    "Web",
+    "Mobile"
+  ]
+}

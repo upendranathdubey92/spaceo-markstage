@@ -1,0 +1,76 @@
+---
+import Button from './Button.astro';
+---
+
+{/* Slides up near the end of the page; dismissible, and it stays dismissed. */}
+<div
+  id="sticky-cta"
+  hidden
+  class="fixed inset-x-0 bottom-0 z-40 translate-y-full border-t border-line bg-bg/95 backdrop-blur-xl transition-transform duration-500"
+  style="transition-timing-function: cubic-bezier(0.16,1,0.3,1)"
+>
+  <div
+    class="mx-auto flex max-w-[1360px] items-center gap-4 px-5 py-3.5 lg:px-8"
+  >
+    <p class="min-w-0 grow text-[14px] text-ink">
+      <span class="font-medium">Tell us what is breaking.</span>
+      <span class="hidden text-muted sm:inline"> A call with an engineer, not a salesperson.</span>
+    </p>
+
+    <div class="hidden items-center gap-5 lg:flex">
+      <span class="t-label text-soft">Reply under 24h</span>
+      <span class="t-label text-soft">NDA on request</span>
+    </div>
+
+    <Button href="/contact/" size="md" class="shrink-0">Book a call</Button>
+
+    <button
+      type="button"
+      id="sticky-cta-close"
+      aria-label="Dismiss"
+      class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line text-soft transition-colors hover:text-ink"
+    >
+      <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18"></path>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  const KEY = 'soi-cta-dismissed';
+  const bar = document.getElementById('sticky-cta');
+  const close = document.getElementById('sticky-cta-close');
+
+  let dismissed = false;
+  try {
+    dismissed = sessionStorage.getItem(KEY) === '1';
+  } catch {}
+
+  if (bar && !dismissed) {
+    bar.hidden = false;
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      const max = document.body.scrollHeight - window.innerHeight;
+      // show from a quarter down, hide again over the footer
+      const show = y > window.innerHeight * 1.2 && y < max - 600;
+      bar.classList.toggle('translate-y-full', !show);
+    };
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    close?.addEventListener('click', () => {
+      bar.classList.add('translate-y-full');
+      window.removeEventListener('scroll', onScroll);
+      try {
+        sessionStorage.setItem(KEY, '1');
+      } catch {}
+      setTimeout(() => {
+        bar.hidden = true;
+      }, 500);
+    });
+  }
+</script>
