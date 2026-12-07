@@ -57,7 +57,17 @@ const { title, description } = Astro.props;
     </div>
 
     <script>
-      const allowsMotion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // Embedded in a CMS canvas or any other iframe: that frame has its own
+      // scroll container, so scroll-triggered reveals never fire and the page
+      // would render with its words missing. Show everything instead.
+      let embedded = false;
+      try {
+        embedded = window.self !== window.top;
+      } catch {
+        embedded = true; // cross-origin frame
+      }
+
+      const allowsMotion = !matchMedia('(prefers-reduced-motion: reduce)').matches && !embedded;
 
       if (allowsMotion) {
         document.documentElement.classList.add('js-reveal');
@@ -222,12 +232,34 @@ const { title, description } = Astro.props;
           groups.forEach((_, owner) => o.observe(owner));
         };
 
+        // Failsafe. Every reveal above waits on an IntersectionObserver, and
+        // there are contexts where one never fires — a CMS canvas or any other
+        // iframe with its own scroll container, a hidden-then-shown panel,
+        // printing. Content must never be left permanently invisible, so after
+        // a short grace period show anything still waiting.
+        const revealEverything = () => {
+          document.querySelectorAll('[data-reveal]:not(.is-in)').forEach((el) => el.classList.add('is-in'));
+          document.querySelectorAll('.word-wrap:not(.is-in)').forEach((el) => el.classList.add('is-in'));
+          document.querySelectorAll('[data-meter]:not(.is-in)').forEach((el) => el.classList.add('is-in'));
+          document.querySelectorAll('[data-draw].is-armed:not(.is-drawn)').forEach((el) => el.classList.add('is-drawn'));
+          document.querySelectorAll('.pipe-node:not(.is-drawn)').forEach((el) => el.classList.add('is-drawn'));
+          document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+            if (el.dataset.count) el.textContent = el.dataset.count;
+          });
+        };
+
         const boot = () => {
           register();
           splitWords();
           counters();
           meters();
           drawPaths();
+          // Only rescue if the observer is demonstrably not firing: on a normal
+          // page the hero reveals at once, so this finds something revealed and
+          // leaves the scroll animation alone.
+          window.setTimeout(() => {
+            if (!document.querySelector('[data-reveal].is-in, .word-wrap.is-in')) revealEverything();
+          }, 2500);
         };
 
         if (document.readyState === 'loading') {
