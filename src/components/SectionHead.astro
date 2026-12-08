@@ -8,38 +8,35 @@ interface Props {
 }
 const { index, eyebrow, title, lede, align = 'left' } = Astro.props;
 const centered = align === 'center';
+
+/* Live puts every h2 at the container's own left edge, 40/600 in #1A1818,
+   with the numeral and eyebrow stacked above it, not beside it. The heading
+   column is ~740px wide, not the full row. */
 ---
 
-<div class={centered ? 'mx-auto max-w-3xl text-center' : 'max-w-4xl'}>
-  <div class={`flex items-start gap-4 ${centered ? 'flex-col items-center gap-3' : ''}`}>
-    {index && <span class="numeral shrink-0 select-none" data-reveal aria-hidden="true">{index}</span>}
+<div class={centered ? 'mx-auto max-w-[740px] text-center' : 'max-w-[740px]'}>
+  {
+    (index || eyebrow) && (
+      <div class={`flex items-center gap-3 ${centered ? 'justify-center' : ''}`} data-reveal>
+        {index && (
+          <span class="numeral select-none" aria-hidden="true">
+            {index}
+          </span>
+        )}
+        {eyebrow && <span class="t-label">{eyebrow}</span>}
+      </div>
+    )
+  }
 
-    <div class={index && !centered ? 'pt-2' : ''}>
-      {
-        eyebrow && (
-          <div
-            class={`t-label flex items-center gap-3 ${centered ? 'justify-center' : ''}`}
-            data-reveal
-          >
-            <span>{eyebrow}</span>
-          </div>
-        )
-      }
+  <h2 class="t-section text-ink" data-reveal>
+    <Fragment set:html={title} />
+  </h2>
 
-      <h2 class="t-section mt-2 text-ink" data-reveal>
-        <Fragment set:html={title} />
-      </h2>
-
-      {
-        lede && (
-          <p
-            class={`mt-4 max-w-3xl text-[16px] leading-[1.6] text-muted ${centered ? 'mx-auto' : ''}`}
-            data-reveal
-          >
-            {lede}
-          </p>
-        )
-      }
-    </div>
-  </div>
+  {
+    lede && (
+      <p class={`mt-4 text-[16px] leading-[1.6] text-muted ${centered ? 'mx-auto' : ''}`} data-reveal>
+        {lede}
+      </p>
+    )
+  }
 </div>

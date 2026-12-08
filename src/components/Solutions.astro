@@ -6,7 +6,7 @@ import { solutions } from '../lib/content';
 ---
 
 <section id="solutions" class="border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]">
-  <div class="mx-auto max-w-[1320px] px-4">
+  <div class="mx-auto max-w-[1320px] px-[15px]">
     <SectionHead
       index="07"
       eyebrow="Custom Solutions"
@@ -15,19 +15,19 @@ import { solutions } from '../lib/content';
     />
 
     <div
-      class="mt-16 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3"
+      class="mt-10 grid gap-y-10 sm:grid-cols-2 lg:grid-cols-3"
       data-reveal-group
     >
       {
         solutions.map((c) => (
-          <div class="lift group flex flex-col bg-bg p-8 hover:bg-bg-raised lg:p-10" data-reveal>
+          <div class="group flex flex-col px-[15px]" data-reveal>
             <span class="icon-chip">
               <Icon name={c.icon as IconName} class="h-6 w-6" draw />
             </span>
             <h3 class="mt-6 font-display text-lg font-medium leading-snug tracking-tight text-ink">
               {c.title}
             </h3>
-            <p class="mt-4 text-pretty text-[14px] leading-relaxed text-muted">{c.body}</p>
+            <p class="mt-4 text-[16px] leading-[1.6] text-muted">{c.body}</p>
           </div>
         ))
       }

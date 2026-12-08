@@ -41,7 +41,7 @@ const cols = columns === 2 ? 'lg:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3';
   id={id}
   class={`${invert ? 'band-invert ' : ''}border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]`}
 >
-  <div class="mx-auto max-w-[1320px] px-4">
+  <div class="mx-auto max-w-[1320px] px-[15px]">
     <SectionHead index={index} eyebrow={eyebrow} title={title} lede={lede} />
 
     {
@@ -92,10 +92,10 @@ const cols = columns === 2 ? 'lg:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3';
                 </span>
               </div>
 
-              <h3 class="mt-7 font-display text-xl font-medium tracking-tight text-ink">
+              <h3 class="mt-7 text-[20px] font-semibold leading-[1.4] text-ink">
                 {c.title}
               </h3>
-              <p class="mt-4 text-pretty text-[14px] leading-relaxed text-muted">{c.body}</p>
+              <p class="mt-4 text-[16px] leading-[1.6] text-muted">{c.body}</p>
             </div>
           ))}
         </div>

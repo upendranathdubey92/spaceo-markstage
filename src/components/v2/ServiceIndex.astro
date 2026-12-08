@@ -1,53 +1,176 @@
 ---
-import Icon from '../Icon.astro';
-import type { IconName } from '../../lib/icons';
-import { services } from '../../lib/content';
+import Button from '../Button.astro';
 
-const groups = services;
+/* Live section 02. A vertical tab list on the left and the chosen service's
+   panel on the right, both on white inside a #F6F8FB band. Measured on live:
+   panel title 28/600 #1A1818, body and links 16/400, links in two columns. */
+const services = [
+  {
+    id: 'software',
+    icon: 'code',
+    tab: 'Software Development Services',
+    title: 'AI-Powered Software Development Services',
+    body: 'An AI-powered software development company delivering results since 2010, we build reliable, scalable solutions across healthcare, fintech, retail, and enterprise systems. With 300+ solutions and 500+ SaaS products delivered, we specialize in custom software, SaaS platforms, and MVP development, using modern architectures, QA, and DevOps to ensure faster time to market and outcomes aligned with business needs.',
+    metric: '300+',
+    metricLabel: 'solutions delivered',
+    links: ['Enterprise Software Development Services', 'Software Development Outsourcing', 'Healthcare Software Development Services', 'Fintech Software Development Services', 'ERP Software Development Services', 'Software Maintenance Services', 'SaaS Development Services', 'MVP Development Services', 'CMS Development Services', 'CRM Development Service', 'Full-Stack Development Services', 'API Development Services'],
+  },
+  {
+    id: 'mobile',
+    icon: 'mobile',
+    tab: 'Mobile Development Services',
+    title: 'Mobile Development Services',
+    body: 'We design, develop, and deploy native and cross-platform mobile applications for iOS, Android, iPadOS, and hybrid environments, serving startups and enterprises. With 4,400+ apps delivered across B2B, B2C, and on-demand use cases, our team leverages modern frameworks, scalable architectures, and secure backend integrations, along with automated testing and CI/CD pipelines, to deliver high-performance, store-compliant mobile applications.',
+    metric: '4,400+',
+    metricLabel: 'apps delivered',
+    links: ['Mobile App Development Services', 'Enterprise Mobile App Development', 'B2B Mobile App Development', 'Android App Development Services', 'iOS App Development Services', 'iPad App Development Services', 'Cross-Platform App Development Services', 'React Native App Development', 'On-Demand App Development Services'],
+  },
+  {
+    id: 'web',
+    icon: 'globe',
+    tab: 'Web Development Services',
+    title: 'Web Development Services',
+    body: 'We design and develop high-performance websites, web apps, and enterprise portals using modern stacks like PHP, Laravel, Node.js, Angular, and Ruby on Rails. With 350+ solutions delivered, we build PWAs, B2B platforms, and full-stack apps using scalable architectures and secure APIs to ensure fast, SEO-ready experiences with long-term scalability.',
+    metric: '350+',
+    metricLabel: 'web solutions',
+    links: ['Web Development Services', 'Enterprise Web Application Development Services', 'Web Application Development Services', 'PWA Development Services', 'Web Portal Development Services', 'B2B Web Portal Development Services', 'Backend Development Services', 'Frontend Development Services', 'PHP Development Services', 'Laravel Development Services', 'Node.js Development Services', 'Angular Development', 'RoR Development Services'],
+  },
+  {
+    id: 'ai',
+    icon: 'spark',
+    tab: 'AI Development Services',
+    title: 'AI Development Services',
+    body: 'We engineer AI solutions that move beyond experimentation into production workflows. From generative AI and conversational systems to custom agents, computer vision, and machine learning models, we build scalable solutions with robust data pipelines and deployment frameworks. Our approach ensures seamless integration, strong governance, and reliable performance at scale.',
+    metric: '50+',
+    metricLabel: 'AI systems in production',
+    links: ['AI Development Services', 'Gen AI Development Services', 'GenAI Integration Services', 'AI Chatbot Development Services', 'AI Agent Development Services', 'Computer Vision Dev Services', 'ML Development Services', 'LLM Development Services', 'AI App Development Services', 'Predictive Analytics Development', 'AI Deployment Services', 'AI Maintenance and Support'],
+  },
+  {
+    id: 'servicenow',
+    icon: 'layers',
+    tab: 'ServiceNow Development Services',
+    title: 'ServiceNow Development Services',
+    body: 'As a ServiceNow development partner, we manage the full platform lifecycle, including implementation, integration, migration, managed services, and support. Our certified team designs scalable workflows, integrates systems via APIs, and optimizes the Now Platform across ITSM, ITOM, and custom modules. We focus on automation, data consistency, and governance to improve efficiency and ensure reliable, enterprise-grade performance.',
+    metric: null,
+    metricLabel: null,
+    links: ['ServiceNow Development Services', 'ServiceNow Implementation Services', 'ServiceNow Integration Services', 'ServiceNow Migration Services', 'ServiceNow Managed Services', 'ServiceNow Support Services'],
+  },
+  {
+    id: 'hire',
+    icon: 'users',
+    tab: 'Hire Dedicated Developers',
+    title: 'Hire Dedicated Developers',
+    body: 'Scale your engineering capacity with vetted, dedicated developers across AI, mobile, web, backend, and full-stack roles. With 180+ engineers and delivery expertise since 2010, our team integrates seamlessly with your in-house processes, aligning with your tools, sprint cycles, and governance models. We follow structured onboarding, secure development practices, and agile execution to ensure consistent velocity, code quality, and long-term maintainability.',
+    metric: '180+',
+    metricLabel: 'engineers on staff',
+    links: ['Hire Software Developers', 'Hire Prompt Engineers', 'Hire AI Developers', 'Hire Mobile App Developers', 'Hire Android Developers', 'Hire iOS App Developers', 'Hire MVP Developers', 'Hire API Developers', 'Hire Backend Developers', 'Hire Web Developers', 'Hire Full Stack Developers', 'Hire RoR Developers', 'Hire Fintech Software Developers', 'Hire Generative AI Developers', 'Hire Chatbot Developers', 'Hire AI Agent Developers', 'Hire LLM Developers'],
+  },
+  {
+    id: 'consulting',
+    icon: 'compass',
+    tab: 'IT Consulting Services',
+    title: 'IT Consulting Services',
+    body: 'Our consultants partner with you to architect and execute a results-driven IT strategy, covering AI/ML adoption, ERP selection, and platform modernization. Leveraging proven expertise since 2010, we assess your current architecture, define a scalable target state, and deliver a structured roadmap with clear milestones, risk mitigation, and governance.',
+    metric: '16 yrs',
+    metricLabel: 'of delivery experience',
+    links: ['IT Consulting Services', 'AI Consulting Services', 'Generative AI Consulting Services', 'Computer Vision Consulting', 'ML Consulting Services', 'Software Development Consulting', 'App Development Consulting', 'ERP Consulting Services', 'Odoo Consulting Services', 'ServiceNow Consulting Services', 'Web Development Consulting Services', 'ReactJS Consulting Services', 'Node.js Consulting Services', 'Laravel Consulting Services', 'Ruby on Rails Consulting Services'],
+  },
+];
 ---
 
-<section id="capabilities" class="v2-rule bg-bg py-10 lg:pb-[50px] lg:pt-[60px]">
-  <div class="mx-auto max-w-[1320px] px-4">
-    <div class="flex items-baseline gap-4" data-reveal>
-      <span class="t-label text-accent">02</span>
-      <h2 class="t-section text-ink">Services We Offer to Power Your Business Growth</h2>
+<section id="capabilities" class="band border-b border-line py-10 lg:pb-[50px] lg:pt-[60px]">
+  <div class="mx-auto max-w-[1320px] px-[15px]">
+    <div class="grid gap-8 lg:grid-cols-2" data-reveal>
+      <div>
+        <span class="numeral block select-none" aria-hidden="true">02</span>
+        <h2 class="t-section text-ink">Services We Offer to Power Your Business Growth</h2>
+      </div>
+      <div class="flex flex-col items-start justify-end gap-6">
+        <p class="text-[16px] leading-[1.6] text-muted">
+          Your software development partner for building new solutions, transforming legacy
+          systems, automating business processes, and integrating APIs and AI around your unique
+          business requirements.
+        </p>
+        <Button href="/contact-us/" variant="ghost">Start Your Project Today</Button>
+      </div>
     </div>
-    <p class="mt-6 max-w-xl text-[15px] leading-relaxed text-muted" data-reveal>
-      Your software development partner for building new solutions, transforming legacy systems,
-    automating business processes, and integrating APIs and AI around your unique business
-    requirements.
-    </p>
 
-    <div class="mt-12 grid gap-x-16 gap-y-12 lg:grid-cols-2" data-reveal-group>
-      {
-        groups.map((g, i) => (
-          <div data-reveal>
-            <div class="flex items-center gap-3.5 border-b border-line-strong pb-4">
-              <span class="icon-chip h-9 w-9 shrink-0">
-                <Icon name={g.icon as IconName} class="h-5 w-5" draw />
-              </span>
-              <h3 class="font-display text-xl font-medium tracking-tight text-ink">{g.name}</h3>
-              <span class="t-label ml-auto text-accent">{g.count}</span>
+    <div class="mt-10 grid border border-[#e6e6e6] bg-white lg:grid-cols-[515px_minmax(0,1fr)]">
+      <div
+        class="flex overflow-x-auto border-b border-[#e6e6e6] lg:block lg:overflow-visible lg:border-b-0 lg:border-r"
+        role="tablist"
+        aria-label="Services"
+      >
+        {
+          services.map((s, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${s.id}`}
+              aria-controls={`panel-${s.id}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              data-tab={s.id}
+              class="shrink-0 cursor-pointer whitespace-nowrap border-b border-[#e6e6e6] px-6 py-6 text-left text-[16px] leading-[1.4] text-muted transition-colors last:border-b-0 hover:text-ink aria-selected:font-medium aria-selected:text-ink lg:w-full lg:whitespace-normal"
+            >
+              {s.tab}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="p-8 lg:p-10">
+        {
+          services.map((s, i) => (
+            <div
+              id={`panel-${s.id}`}
+              role="tabpanel"
+              aria-labelledby={`tab-${s.id}`}
+              data-panel={s.id}
+              hidden={i !== 0}
+            >
+              <h3 class="text-[28px] font-semibold leading-[1.3] text-ink">{s.title}</h3>
+              <p class="mt-4 text-[16px] leading-[1.6] text-muted">{s.body}</p>
+
+              <ul class="mt-7 grid gap-y-4 sm:grid-cols-2">
+                {s.links.map((l) => (
+                  <li>
+                    <a
+                      href="/services/"
+                      class="inline-flex items-center gap-1.5 text-[16px] leading-[1.4] text-black hover:text-[#e23c3c]"
+                    >
+                      {l}
+                      <span class="text-[0.8em]" aria-hidden="true">&#8599;</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
-
-            <ul>
-              {g.items.map((it, j) => (
-                <li>
-                  <a href={it.href} class="v2-row t-label text-muted">
-                    <span class="text-soft tabular-nums">
-                      {String(i + 1)}.{String(j + 1).padStart(2, '0')}
-                    </span>
-                    <span class="truncate normal-case tracking-normal text-[14px] font-sans">
-                      {it.label}
-                    </span>
-                    <span class="text-accent">&rarr;</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
+          ))
+        }
+      </div>
     </div>
   </div>
 </section>
+
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+  const panels = [...document.querySelectorAll<HTMLElement>('[data-panel]')];
+
+  const show = (id: string) => {
+    tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === id)));
+    panels.forEach((p) => { p.hidden = p.dataset.panel !== id; });
+  };
+
+  tabs.forEach((t) => t.addEventListener('click', () => show(t.dataset.tab!)));
+
+  // left and right move between tabs, as a tablist should
+  tabs.forEach((t, i) => t.addEventListener('keydown', (e) => {
+    const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1
+      : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    const next = tabs[(i + step + tabs.length) % tabs.length];
+    next.focus();
+    show(next.dataset.tab!);
+  }));
+</script>

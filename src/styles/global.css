@@ -427,7 +427,7 @@ a:hover .icon-chip {
 .h-scroll {
   display: flex;
   cursor: grab;
-  gap: 1px;
+  gap: 44px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   background: var(--app-line);

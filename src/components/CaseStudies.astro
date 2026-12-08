@@ -5,7 +5,7 @@ import { caseStudies as projects } from '../lib/content';
 ---
 
 <section id="work" class="border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]">
-  <div class="mx-auto max-w-[1320px] px-4">
+  <div class="mx-auto max-w-[1320px] px-[15px]">
     <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
       <SectionHead
         index="03"
@@ -32,11 +32,11 @@ import { caseStudies as projects } from '../lib/content';
             </h3>
             <p class="mt-1.5 text-[13px] text-soft">{p.sub}</p>
 
-            <p class="mt-5 grow text-pretty text-[15px] leading-relaxed text-muted">{p.body}</p>
+            <p class="mt-5 grow text-[16px] leading-[1.6] text-muted">{p.body}</p>
 
             <div class="mt-8 flex items-center justify-between gap-4 border-t border-line pt-6">
               {p.figure ? (
-                <span class="font-display text-xl font-medium tracking-tight text-accent">
+                <span class="text-[20px] font-semibold leading-[1.4] text-accent">
                   {p.figure}
                 </span>
               ) : (

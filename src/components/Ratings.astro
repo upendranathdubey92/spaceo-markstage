@@ -7,29 +7,29 @@ import { ratings } from '../lib/content';
 ---
 
 <section id="ratings" class="border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]">
-  <div class="mx-auto max-w-[1320px] px-4">
+  <div class="mx-auto max-w-[1320px] px-[15px]">
     <SectionHead
       index="01"
       eyebrow="Industry Trust"
-      title="Recognized Across <span class='font-medium text-accent'>Top Platforms</span>"
+      title="Recognized Across Top Platforms"
       lede="Consistently top-rated by the clients we serve and the platforms that evaluate us — our ratings reflect 16+ years of delivering results."
     />
 
-    <ul class="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-3" data-reveal-group>
+    <ul class="mt-10 grid gap-y-10 sm:grid-cols-3" data-reveal-group>
       {
         ratings.map((r) => (
-          <li class="flex flex-col items-center gap-4 bg-bg-raised p-8 text-center lg:p-10" data-reveal>
+          <li class="flex flex-col items-center gap-4 px-4 text-center" data-reveal>
             {/* the score and wordmark are baked into the SVG in dark ink, so it needs a light plate */}
-            <span class="flex w-full items-center justify-center rounded-xl bg-white px-6 py-4">
+            <span class="flex w-full items-center justify-center">
               <img
                 src={r.badge}
                 alt={`${r.name} rating`}
-                height="88"
+                height="68"
                 decoding="async"
-                class="h-[88px] w-auto"
+                class="h-[68px] w-auto"
               />
             </span>
-            <span class="t-label mt-1 max-w-[26ch] text-soft">{r.note}</span>
+            <span class="mt-1 max-w-[30ch] text-[14px] leading-[1.6] text-[#707070]">{r.note}</span>
           </li>
         ))
       }
