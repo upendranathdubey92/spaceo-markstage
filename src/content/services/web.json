@@ -9,39 +9,39 @@
   "items": [
     {
       "label": "Web applications",
-      "href": "/services/web-applications/"
+      "href": "/services/web/#web-applications"
     },
     {
       "label": "Enterprise portals",
-      "href": "/services/enterprise-portals/"
+      "href": "/services/web/#enterprise-portals"
     },
     {
       "label": "B2B portals",
-      "href": "/services/b2b-portals/"
+      "href": "/services/web/#b2b-portals"
     },
     {
       "label": "PWAs",
-      "href": "/services/pwas/"
+      "href": "/services/web/#pwas"
     },
     {
       "label": "Laravel",
-      "href": "/services/laravel/"
+      "href": "/services/web/#laravel"
     },
     {
       "label": "Node.js",
-      "href": "/services/node-js/"
+      "href": "/services/web/#node-js"
     },
     {
       "label": "Angular",
-      "href": "/services/angular/"
+      "href": "/services/web/#angular"
     },
     {
       "label": "Ruby on Rails",
-      "href": "/services/ruby-on-rails/"
+      "href": "/services/web/#ruby-on-rails"
     },
     {
       "label": "Front & back end",
-      "href": "/services/front-and-back-end/"
+      "href": "/services/web/#front-and-back-end"
     }
   ]
 }

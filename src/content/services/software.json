@@ -9,39 +9,39 @@
   "items": [
     {
       "label": "Enterprise software",
-      "href": "/services/enterprise-software/"
+      "href": "/services/software/#enterprise-software"
     },
     {
       "label": "SaaS platforms",
-      "href": "/services/saas-platforms/"
+      "href": "/services/software/#saas-platforms"
     },
     {
       "label": "MVP development",
-      "href": "/services/mvp-development/"
+      "href": "/services/software/#mvp-development"
     },
     {
       "label": "Healthcare systems",
-      "href": "/services/healthcare-systems/"
+      "href": "/services/software/#healthcare-systems"
     },
     {
       "label": "Fintech systems",
-      "href": "/services/fintech-systems/"
+      "href": "/services/software/#fintech-systems"
     },
     {
       "label": "ERP",
-      "href": "/services/erp/"
+      "href": "/services/software/#erp"
     },
     {
       "label": "CRM",
-      "href": "/services/crm/"
+      "href": "/services/software/#crm"
     },
     {
       "label": "API development",
-      "href": "/services/api-development/"
+      "href": "/services/software/#api-development"
     },
     {
       "label": "Maintenance",
-      "href": "/services/maintenance/"
+      "href": "/services/software/#maintenance"
     }
   ]
 }

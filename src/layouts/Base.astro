@@ -6,6 +6,50 @@ interface Props {
   description: string;
 }
 const { title, description } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://www.spaceotechnologies.com').href;
+const ogImage = new URL('/logos/spaceo-logo.svg', Astro.site ?? 'https://www.spaceotechnologies.com').href;
+
+/* Organization schema. Only facts carried on the live site go in here. */
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Space-O Technologies',
+  url: 'https://www.spaceotechnologies.com/',
+  logo: ogImage,
+  foundingDate: '2010',
+  address: [
+    {
+      '@type': 'PostalAddress',
+      streetAddress: '1005, 10th Floor, Abhishree Adroit, Mansi Circle',
+      addressLocality: 'Ahmedabad',
+      addressRegion: 'Gujarat',
+      postalCode: '380015',
+      addressCountry: 'IN',
+    },
+    {
+      '@type': 'PostalAddress',
+      streetAddress: '21 E. 6th Street, Unit 417',
+      addressLocality: 'Tempe',
+      addressRegion: 'AZ',
+      postalCode: '85281',
+      addressCountry: 'US',
+    },
+    {
+      '@type': 'PostalAddress',
+      streetAddress: '2 County Court Blvd., Suite 400',
+      addressLocality: 'Brampton',
+      addressRegion: 'ON',
+      postalCode: 'L6W 3W8',
+      addressCountry: 'CA',
+    },
+  ],
+  contactPoint: [
+    { '@type': 'ContactPoint', telephone: '+91-9023468615', contactType: 'sales', areaServed: 'IN' },
+    { '@type': 'ContactPoint', telephone: '+1-623-335-2152', contactType: 'sales', areaServed: 'US' },
+    { '@type': 'ContactPoint', telephone: '+1-902-388-4599', contactType: 'sales', areaServed: 'CA' },
+  ],
+};
 ---
 
 <!doctype html>
@@ -15,7 +59,20 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={Astro.site?.href} />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Space-O Technologies" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     {/* Runs before first paint so a stored theme never flashes the default. */}

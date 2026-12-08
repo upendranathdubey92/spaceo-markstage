@@ -7,3 +7,6 @@ _reference/
 
 # Internal working notes: contains internal infrastructure details
 WORKLOG.md
+
+# Local archive of the live site's media — large, and the repo is public
+_media-archive/

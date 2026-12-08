@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import Button from './Button.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  body: string;
+}
+const { title, description, heading, body } = Astro.props;
+---
+
+{/* A real route so nothing on the site 404s, honestly marked as not written yet
+    rather than filled with placeholder prose that reads like finished copy. */}
+<Base title={title} description={description}>
+  <Header />
+  <main>
+    <section class="relative overflow-hidden border-b border-line bg-bg py-28 lg:py-36">
+      <div class="rule-grid absolute inset-0 opacity-40" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-[1360px] px-5 lg:px-8">
+        <p class="t-label text-soft" data-reveal>Space-O Technologies</p>
+        <h1 class="t-display mt-6 max-w-[16ch] text-ink" data-reveal>{heading}</h1>
+        <p class="mt-7 max-w-xl text-pretty text-[17px] leading-relaxed text-muted" data-reveal>
+          {body}
+        </p>
+        <p
+          class="t-label mt-10 inline-block rounded-full border border-dashed border-line-strong px-5 py-3 text-soft"
+          data-reveal
+        >
+          This page is not written yet
+        </p>
+        <div class="mt-10 flex flex-wrap gap-3" data-reveal>
+          <Button href="/">Back to the homepage</Button>
+          <Button href="/contact/" variant="ghost">Talk to us</Button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>

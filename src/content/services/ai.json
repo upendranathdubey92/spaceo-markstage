@@ -9,39 +9,39 @@
   "items": [
     {
       "label": "Generative AI",
-      "href": "/services/generative-ai/"
+      "href": "/services/ai/#generative-ai"
     },
     {
       "label": "AI agents",
-      "href": "/services/ai-agents/"
+      "href": "/services/ai/#ai-agents"
     },
     {
       "label": "LLM development",
-      "href": "/services/llm-development/"
+      "href": "/services/ai/#llm-development"
     },
     {
       "label": "Chatbots",
-      "href": "/services/chatbots/"
+      "href": "/services/ai/#chatbots"
     },
     {
       "label": "Computer vision",
-      "href": "/services/computer-vision/"
+      "href": "/services/ai/#computer-vision"
     },
     {
       "label": "ML models",
-      "href": "/services/ml-models/"
+      "href": "/services/ai/#ml-models"
     },
     {
       "label": "Predictive analytics",
-      "href": "/services/predictive-analytics/"
+      "href": "/services/ai/#predictive-analytics"
     },
     {
       "label": "AI deployment",
-      "href": "/services/ai-deployment/"
+      "href": "/services/ai/#ai-deployment"
     },
     {
       "label": "Model maintenance",
-      "href": "/services/model-maintenance/"
+      "href": "/services/ai/#model-maintenance"
     }
   ]
 }

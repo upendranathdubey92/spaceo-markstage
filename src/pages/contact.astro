@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Offices from '../components/Offices.astro';
+---
+
+<Base
+  title="Contact Space-O Technologies | Talk to an engineer"
+  description="Tell us what you are building. A 30-minute consultation with an engineer, not a salesperson. All projects secured by NDA."
+>
+  <Header />
+
+  <main>
+    <section class="relative overflow-hidden border-b border-line bg-bg py-20 lg:py-24">
+      <div class="rule-grid absolute inset-0 opacity-40" aria-hidden="true"></div>
+
+      <div class="relative mx-auto max-w-[1360px] px-5 lg:px-8">
+        <div class="grid gap-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20">
+          <div>
+            <p class="t-label text-soft" data-reveal>Contact</p>
+            <h1 class="t-display mt-6 max-w-[14ch] text-ink" data-reveal>
+              Talk to us and get your project moving
+            </h1>
+            <p class="mt-7 max-w-lg text-pretty text-[17px] leading-relaxed text-muted" data-reveal>
+              Get a 30-minute free consultation from the field expert. Validate your idea for free
+              and get a detailed quote once you fill this form.
+            </p>
+
+            <dl class="mt-10 grid gap-px overflow-hidden rounded-panel border border-line bg-line sm:grid-cols-2" data-reveal-group>
+              {
+                [
+                  ['Reply time', 'Within 2 business days'],
+                  ['NDA', 'Signed before we see anything'],
+                  ['First call', 'With an engineer'],
+                  ['Cost', 'Free, no obligation'],
+                ].map(([k, v]) => (
+                  <div class="bg-bg p-5" data-reveal>
+                    <dt class="t-label text-soft">{k}</dt>
+                    <dd class="mt-2 text-[14px] text-ink">{v}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+          </div>
+
+          <div data-reveal>
+            <ContactForm />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="offices" class="border-b border-line bg-bg py-20 lg:py-24">
+      <div class="mx-auto max-w-[1360px] px-5 lg:px-8">
+        <div class="flex items-baseline gap-4" data-reveal>
+          <span class="t-label text-accent">01</span>
+          <h2 class="t-section text-ink">Our Offices</h2>
+        </div>
+        <div class="mt-12">
+          <Offices />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Base>

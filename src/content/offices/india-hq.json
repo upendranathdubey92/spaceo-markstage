@@ -1,0 +1,21 @@
+{
+  "title": "India (Headquarters) — Service Division",
+  "order": 1,
+  "country": "India",
+  "flag": "🇮🇳",
+  "city": "Ahmedabad",
+  "landmark": "Sabarmati Riverfront",
+  "landmarkImage": "/offices/india.svg",
+  "address": "1005, 10th Floor, Abhishree Adroit, Mansi Circle, Ahmedabad, Gujarat 380015",
+  "phones": [
+    {
+      "label": "Sales",
+      "number": "+91 9023468615"
+    },
+    {
+      "label": "HR",
+      "number": "+91 99250 27023"
+    }
+  ],
+  "source": "live site, verbatim"
+}

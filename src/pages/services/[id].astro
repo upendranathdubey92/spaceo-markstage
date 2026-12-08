@@ -1,0 +1,102 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Button from '../../components/Button.astro';
+import Icon from '../../components/Icon.astro';
+import type { IconName } from '../../lib/icons';
+import { services } from '../../lib/content';
+
+export function getStaticPaths() {
+  return services.map((g) => ({ params: { id: g.id }, props: { group: g } }));
+}
+
+const { group } = Astro.props;
+const others = services.filter((g) => g.id !== group.id);
+const anchor = (label: string) =>
+  label.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+---
+
+<Base
+  title={`${group.name} Development Services | Space-O Technologies`}
+  description={group.blurb}
+>
+  <Header />
+
+  <main>
+    <section class="relative overflow-hidden border-b border-line bg-bg py-20 lg:py-24">
+      <div class="rule-grid absolute inset-0 opacity-40" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-[1360px] px-5 lg:px-8">
+        <nav class="t-label flex items-center gap-2 text-soft" aria-label="Breadcrumb" data-reveal>
+          <a href="/" class="transition-colors hover:text-ink">Home</a>
+          <span aria-hidden="true">/</span>
+          <span class="text-ink">{group.name}</span>
+        </nav>
+
+        <div class="mt-8 flex items-center gap-4" data-reveal>
+          <span class="icon-chip h-12 w-12">
+            <Icon name={group.icon as IconName} class="h-5 w-5" draw />
+          </span>
+          <span class="t-label text-accent">{group.count}</span>
+        </div>
+
+        <h1 class="t-display mt-6 max-w-[16ch] text-ink" data-reveal>{group.name}</h1>
+        <p class="mt-7 max-w-xl text-pretty text-[17px] leading-relaxed text-muted" data-reveal>
+          {group.blurb}
+        </p>
+        <div class="mt-9" data-reveal>
+          <Button href="/contact/">Scope this with us</Button>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-b border-line bg-bg py-20 lg:py-24">
+      <div class="mx-auto max-w-[1360px] px-5 lg:px-8">
+        <h2 class="t-section text-ink" data-reveal>What this covers</h2>
+        <ul
+          class="mt-12 grid gap-px overflow-hidden rounded-panel border border-line bg-line sm:grid-cols-2 lg:grid-cols-3"
+          data-reveal-group
+        >
+          {
+            group.items.map((it, i) => (
+              <li id={anchor(it.label)} class="scroll-mt-32 bg-bg p-7" data-reveal>
+                <span class="t-label text-accent">{String(i + 1).padStart(2, '0')}</span>
+                <span class="mt-4 block font-display text-lg font-medium tracking-tight text-ink">
+                  {it.label}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="t-label mt-6 text-soft" data-reveal>
+          Detail pages for each of these are still to be written
+        </p>
+      </div>
+    </section>
+
+    <section class="band-invert border-b border-line bg-bg py-20 lg:py-24">
+      <div class="mx-auto max-w-[1360px] px-5 lg:px-8">
+        <h2 class="t-section text-ink" data-reveal>Other practices</h2>
+        <ul class="mt-12 grid gap-px overflow-hidden rounded-panel border border-line bg-line sm:grid-cols-2 lg:grid-cols-5" data-reveal-group>
+          {
+            others.map((g) => (
+              <li data-reveal>
+                <a href={g.href} class="group flex h-full flex-col bg-bg p-6 transition-colors hover:bg-bg-raised">
+                  <span class="icon-chip h-9 w-9">
+                    <Icon name={g.icon as IconName} class="h-4 w-4" />
+                  </span>
+                  <span class="mt-5 font-display text-lg font-medium tracking-tight text-ink">
+                    {g.name}
+                  </span>
+                  <span class="t-label mt-2 text-soft">{g.count}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Base>

@@ -9,31 +9,31 @@
   "items": [
     {
       "label": "Software developers",
-      "href": "/services/software-developers/"
+      "href": "/services/teams/#software-developers"
     },
     {
       "label": "AI developers",
-      "href": "/services/ai-developers/"
+      "href": "/services/teams/#ai-developers"
     },
     {
       "label": "Prompt engineers",
-      "href": "/services/prompt-engineers/"
+      "href": "/services/teams/#prompt-engineers"
     },
     {
       "label": "Mobile developers",
-      "href": "/services/mobile-developers/"
+      "href": "/services/teams/#mobile-developers"
     },
     {
       "label": "Full-stack",
-      "href": "/services/full-stack/"
+      "href": "/services/teams/#full-stack"
     },
     {
       "label": "Backend",
-      "href": "/services/backend/"
+      "href": "/services/teams/#backend"
     },
     {
       "label": "Staff augmentation",
-      "href": "/services/staff-augmentation/"
+      "href": "/services/teams/#staff-augmentation"
     }
   ]
 }

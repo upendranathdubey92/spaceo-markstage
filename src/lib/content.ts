@@ -51,6 +51,10 @@ export const ratings = load(
   import.meta.glob('../content/ratings/*.json', { eager: true }) as Record<string, Entry>
 );
 
+export const offices = load(
+  import.meta.glob('../content/offices/*.json', { eager: true }) as Record<string, Entry>
+);
+
 const navEntries = import.meta.glob('../content/navigation/main.json', {
   eager: true,
 }) as Record<string, Entry>;

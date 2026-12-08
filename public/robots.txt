@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# the Markstage editor is dev-only and never built, but keep crawlers out regardless
+Disallow: /markstage/
+
+Sitemap: https://www.spaceotechnologies.com/sitemap.xml

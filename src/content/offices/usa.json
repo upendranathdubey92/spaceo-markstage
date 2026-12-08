@@ -1,0 +1,17 @@
+{
+  "title": "USA",
+  "order": 3,
+  "country": "USA",
+  "flag": "🇺🇸",
+  "city": "Tempe, Arizona",
+  "landmark": "Tempe Town Lake",
+  "landmarkImage": "/offices/usa.svg",
+  "address": "21 E. 6th Street, Unit 417, Tempe, AZ 85281",
+  "phones": [
+    {
+      "label": "Sales",
+      "number": "+1 (623) 335-2152"
+    }
+  ],
+  "source": "live site, verbatim"
+}

@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Button from '../components/Button.astro';
+---
+
+<Base
+  title="Thank you | Space-O Technologies"
+  description="Your brief has reached us. We reply within two business days."
+>
+  <Header />
+
+  <main>
+    <section class="relative overflow-hidden border-b border-line bg-bg py-28 lg:py-36">
+      <div class="rule-grid absolute inset-0 opacity-40" aria-hidden="true"></div>
+
+      <div class="relative mx-auto max-w-[1360px] px-5 text-center lg:px-8">
+        <p class="t-label text-accent" data-reveal>Received</p>
+        <h1 class="t-display mx-auto mt-6 max-w-[16ch] text-ink" data-reveal>
+          Your brief has reached us
+        </h1>
+        <p class="mx-auto mt-7 max-w-xl text-pretty text-[17px] leading-relaxed text-muted" data-reveal>
+          An engineer reads it, not a sales queue. You will hear back within two business days,
+          and we will say plainly whether this is a project worth running.
+        </p>
+        <div class="mt-10 flex justify-center" data-reveal>
+          <Button href="/">Back to the homepage</Button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Base>

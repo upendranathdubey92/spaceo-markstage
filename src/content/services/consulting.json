@@ -9,31 +9,31 @@
   "items": [
     {
       "label": "IT strategy",
-      "href": "/services/it-strategy/"
+      "href": "/services/consulting/#it-strategy"
     },
     {
       "label": "AI consulting",
-      "href": "/services/ai-consulting/"
+      "href": "/services/consulting/#ai-consulting"
     },
     {
       "label": "ERP selection",
-      "href": "/services/erp-selection/"
+      "href": "/services/consulting/#erp-selection"
     },
     {
       "label": "Platform modernisation",
-      "href": "/services/platform-modernisation/"
+      "href": "/services/consulting/#platform-modernisation"
     },
     {
       "label": "ServiceNow",
-      "href": "/services/servicenow/"
+      "href": "/services/consulting/#servicenow"
     },
     {
       "label": "Odoo",
-      "href": "/services/odoo/"
+      "href": "/services/consulting/#odoo"
     },
     {
       "label": "Architecture review",
-      "href": "/services/architecture-review/"
+      "href": "/services/consulting/#architecture-review"
     }
   ]
 }

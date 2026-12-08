@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { services } from '../lib/content';
+
+const pages = [
+  { href: '/', label: 'Home' },
+  { href: '/contact/', label: 'Contact' },
+  { href: '/our-work/', label: 'Our work' },
+  { href: '/privacy-policy/', label: 'Privacy policy' },
+  { href: '/company/terms-of-use/', label: 'Terms of use' },
+];
+---
+
+<Base
+  title="Sitemap | Space-O Technologies"
+  description="Every page on the Space-O Technologies site."
+>
+  <Header />
+  <main>
+    <section class="border-b border-line bg-bg py-24 lg:py-32">
+      <div class="mx-auto max-w-[1360px] px-5 lg:px-8">
+        <h1 class="t-section text-ink" data-reveal>Sitemap</h1>
+
+        <div class="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+          <div data-reveal>
+            <h2 class="t-label border-b border-line-strong pb-3 text-ink">Pages</h2>
+            <ul class="mt-4">
+              {
+                pages.map((p) => (
+                  <li class="border-b border-line">
+                    <a
+                      href={p.href}
+                      class="block py-3 text-[14px] text-muted transition-colors hover:text-accent"
+                    >
+                      {p.label}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div data-reveal-group>
+            <h2 class="t-label border-b border-line-strong pb-3 text-ink" data-reveal>Services</h2>
+            <div class="mt-4 grid gap-x-10 sm:grid-cols-2">
+              {
+                services.map((g) => (
+                  <div class="mb-6" data-reveal>
+                    <a
+                      href={g.href}
+                      class="t-label text-accent transition-colors hover:text-ink"
+                    >
+                      {g.name}
+                    </a>
+                    <ul class="mt-2">
+                      {g.items.map((it) => (
+                        <li>
+                          <a
+                            href={it.href}
+                            class="block py-1 text-[13px] text-muted transition-colors hover:text-ink"
+                          >
+                            {it.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>

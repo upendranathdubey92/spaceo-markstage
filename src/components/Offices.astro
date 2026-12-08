@@ -1,0 +1,61 @@
+---
+import { offices } from '../lib/content';
+
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+
+<ul
+  class={`grid gap-px overflow-hidden rounded-panel border border-line bg-line ${
+    compact ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-2'
+  }`}
+  data-reveal-group
+>
+  {
+    offices.map((o) => (
+      <li class="flex flex-col bg-bg p-6 lg:p-7" data-reveal>
+        {/* an authored line drawing of the city, so the country reads at a glance */}
+        <img
+          src={o.landmarkImage}
+          alt={`${o.landmark}, ${o.city}`}
+          width="160"
+          height="72"
+          loading="lazy"
+          decoding="async"
+          class="logo-adaptive h-14 w-auto opacity-70"
+        />
+
+        <div class="t-label mt-5 flex items-center gap-2 text-soft">
+          <span aria-hidden="true">{o.flag}</span>
+          {o.country}
+        </div>
+
+        <h3 class="mt-2 font-display text-lg font-medium leading-snug tracking-tight text-ink">
+          {o.title}
+        </h3>
+
+        <address class="mt-3 grow text-[13px] not-italic leading-relaxed text-muted">
+          {o.address}
+        </address>
+
+        {o.phones.length > 0 && (
+          <div class="mt-4 space-y-1.5 border-t border-line pt-4">
+            {o.phones.map((p) => (
+              <p class="flex items-baseline gap-2 text-[13px]">
+                <span class="t-label text-soft">{p.label}</span>
+                <a
+                  href={`tel:${p.number.replace(/[^+\d]/g, '')}`}
+                  class="text-ink transition-colors hover:text-accent"
+                >
+                  {p.number}
+                </a>
+              </p>
+            ))}
+          </div>
+        )}
+      </li>
+    ))
+  }
+</ul>

@@ -9,39 +9,39 @@
   "items": [
     {
       "label": "iOS",
-      "href": "/services/ios/"
+      "href": "/services/mobile/#ios"
     },
     {
       "label": "Android",
-      "href": "/services/android/"
+      "href": "/services/mobile/#android"
     },
     {
       "label": "iPadOS",
-      "href": "/services/ipados/"
+      "href": "/services/mobile/#ipados"
     },
     {
       "label": "React Native",
-      "href": "/services/react-native/"
+      "href": "/services/mobile/#react-native"
     },
     {
       "label": "Cross-platform",
-      "href": "/services/cross-platform/"
+      "href": "/services/mobile/#cross-platform"
     },
     {
       "label": "Enterprise mobility",
-      "href": "/services/enterprise-mobility/"
+      "href": "/services/mobile/#enterprise-mobility"
     },
     {
       "label": "B2B apps",
-      "href": "/services/b2b-apps/"
+      "href": "/services/mobile/#b2b-apps"
     },
     {
       "label": "On-demand apps",
-      "href": "/services/on-demand-apps/"
+      "href": "/services/mobile/#on-demand-apps"
     },
     {
       "label": "App modernisation",
-      "href": "/services/app-modernisation/"
+      "href": "/services/mobile/#app-modernisation"
     }
   ]
 }
