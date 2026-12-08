@@ -1,35 +1,39 @@
 ---
 import SectionHead from './SectionHead.astro';
 
-/* Named in the live copy: "Our expertise across AWS, OpenAI, and Claude".
-   No award badges are listed here — the specific Clutch badge titles were not
-   recoverable from the live page, and inventing them would be fake proof. */
-const partners = ['AWS', 'OpenAI', 'Anthropic Claude'];
+/* The live page shows three 160x160 partner badges, its own artwork. */
+const partners = [
+  { name: 'OpenAI Select Partner', src: '/live/partners/OpenAI-Select-Partner-Badge.svg' },
+  { name: 'AWS Partner', src: '/live/partners/aws-partner.svg' },
+  { name: 'Claude Certified Architect', src: '/live/partners/Claude-Certified-Architect.svg' },
+];
 ---
 
 <section id="partners" class="border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]">
   <div class="mx-auto max-w-[1360px] px-5 lg:px-8">
-    <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
-      <SectionHead
-        index="04"
-        eyebrow="Our Partnerships"
-        title="Trusted by Leading AI &amp; Cloud Technology Platforms"
-        lede="Our expertise across AWS, OpenAI, and Claude strengthens our ability to deliver custom software, mobile, web, and AI solutions built for performance, security, and scale."
-      />
+    <SectionHead
+      index="04"
+      eyebrow="Our Partnerships"
+      title="Trusted by Leading AI &amp; Cloud Technology Platforms"
+      lede="Our expertise across AWS, OpenAI, and Claude strengthens our ability to deliver custom software, mobile, web, and AI solutions built for performance, security, and scale."
+    />
 
-      <ul class="grid content-start gap-px self-center overflow-hidden rounded-panel border border-line bg-line" data-reveal-group>
-        {
-          partners.map((p, i) => (
-            <li class="flex items-center justify-between gap-6 bg-bg px-8 py-7" data-reveal>
-              <span class="t-label text-soft">{String(i + 1).padStart(2, '0')}</span>
-              <span class="grow font-display text-2xl font-medium tracking-tight text-ink">
-                {p}
-              </span>
-              <span class="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
-            </li>
-          ))
-        }
-      </ul>
-    </div>
+    <ul class="mt-10 flex flex-wrap items-center justify-center gap-12 lg:gap-20" data-reveal-group>
+      {
+        partners.map((p) => (
+          <li data-reveal>
+            <img
+              src={p.src}
+              alt={p.name}
+              width="160"
+              height="160"
+              loading="lazy"
+              decoding="async"
+              class="h-40 w-40"
+            />
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>

@@ -3,6 +3,8 @@
   "order": 3,
   "name": "GoodFirms",
   "note": "Recognized for quality and delivery",
-  "badge": "/logos/rating-goodfirms.svg",
-  "source": "live site; the score itself is drawn inside the badge SVG, so none is written here"
+  "badge": "/live/ratings/GoodFirms.svg",
+  "source": "live site; the score itself is drawn inside the badge SVG, so none is written here",
+  "badgeWidth": 192,
+  "badgeHeight": 68
 }

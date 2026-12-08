@@ -1,0 +1,684 @@
+{
+ "brand": [
+  {
+   "file": "/live/brand/Spaceo-Logo-Dark-Green.svg",
+   "alt": "Space-O Technologies Logo",
+   "w": 139,
+   "h": 40,
+   "band": "(no heading)",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2023/07/Spaceo-Logo-Dark-Green.svg"
+  }
+ ],
+ "clients": [
+  {
+   "file": "/live/clients/client-logo-01.svg",
+   "alt": "Nike",
+   "w": 74,
+   "h": 40,
+   "band": "Businesses That Scaled With Us",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2023/08/client-logo-01.svg"
+  },
+  {
+   "file": "/live/clients/client-logo-02.svg",
+   "alt": "McAfee",
+   "w": 114,
+   "h": 40,
+   "band": "Businesses That Scaled With Us",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2023/08/client-logo-02.svg"
+  },
+  {
+   "file": "/live/clients/client-logo-03.svg",
+   "alt": "Naqel",
+   "w": 75,
+   "h": 40,
+   "band": "Businesses That Scaled With Us",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2023/08/client-logo-03.svg"
+  },
+  {
+   "file": "/live/clients/client-logo-04.svg",
+   "alt": "Saint Gobain",
+   "w": 96,
+   "h": 40,
+   "band": "Businesses That Scaled With Us",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2023/08/client-logo-04.svg"
+  },
+  {
+   "file": "/live/clients/Toshiba.svg",
+   "alt": "Toshiba",
+   "w": 117,
+   "h": 40,
+   "band": "Businesses That Scaled With Us",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2025/02/Toshiba.svg"
+  },
+  {
+   "file": "/live/clients/hp.svg",
+   "alt": "HP",
+   "w": 41,
+   "h": 40,
+   "band": "Businesses That Scaled With Us",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2025/02/hp.svg"
+  },
+  {
+   "file": "/live/clients/PHP.svg",
+   "alt": "PHP",
+   "w": 41,
+   "h": 24,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2023/08/PHP.svg"
+  }
+ ],
+ "ratings": [
+  {
+   "file": "/live/ratings/Google-rating.svg",
+   "alt": "Google",
+   "w": 122,
+   "h": 68,
+   "band": "Recognized AcrossTop Platforms",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2026/04/Google-rating.svg"
+  },
+  {
+   "file": "/live/ratings/Clutch-rating-1.svg",
+   "alt": "Clutch",
+   "w": 116,
+   "h": 68,
+   "band": "Recognized AcrossTop Platforms",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2026/04/Clutch-rating-1.svg"
+  },
+  {
+   "file": "/live/ratings/GoodFirms.svg",
+   "alt": "GoodFirms",
+   "w": 192,
+   "h": 68,
+   "band": "Recognized AcrossTop Platforms",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2026/04/GoodFirms.svg"
+  }
+ ],
+ "partners": [
+  {
+   "file": "/live/partners/OpenAI-Select-Partner-Badge.svg",
+   "alt": "OpenAI Select Partner",
+   "w": 160,
+   "h": 160,
+   "band": "Trusted by Leading AI & Cloud Technology Pla",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2026/09/OpenAI-Select-Partner-Badge.svg"
+  },
+  {
+   "file": "/live/partners/aws-partner.svg",
+   "alt": "AWS Partner",
+   "w": 160,
+   "h": 160,
+   "band": "Trusted by Leading AI & Cloud Technology Pla",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2026/09/aws-partner.svg"
+  },
+  {
+   "file": "/live/partners/Claude-Certified-Architect.svg",
+   "alt": "Claude Certified Architect",
+   "w": 160,
+   "h": 160,
+   "band": "Trusted by Leading AI & Cloud Technology Pla",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2026/09/Claude-Certified-Architect.svg"
+  },
+  {
+   "file": "/live/partners/AWS.svg",
+   "alt": "AWS",
+   "w": 40,
+   "h": 24,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2023/08/AWS.svg"
+  },
+  {
+   "file": "/live/partners/OpenAI.svg",
+   "alt": "OpenAI",
+   "w": 24,
+   "h": 24,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2026/04/OpenAI.svg"
+  },
+  {
+   "file": "/live/partners/AWS.svg",
+   "alt": "AWS Bedrock",
+   "w": 24,
+   "h": 24,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2026/04/AWS.svg"
+  }
+ ],
+ "work": [
+  {
+   "file": "/live/work/GPT-Vix-AI-Recruitment-Software.jpg",
+   "alt": "GPT Vix",
+   "w": 629,
+   "h": 471,
+   "band": "Our Software Development Projects & Case Stu",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2024/02/GPT-Vix-AI-Recruitment-Software.jpg"
+  },
+  {
+   "file": "/live/work/eLearning-Platform-Fyule.jpg",
+   "alt": "Fyule",
+   "w": 629,
+   "h": 478,
+   "band": "Our Software Development Projects & Case Stu",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2024/02/eLearning-Platform-Fyule.jpg"
+  },
+  {
+   "file": "/live/work/ReadGenie.jpg",
+   "alt": "ReadGenie",
+   "w": 629,
+   "h": 478,
+   "band": "Our Software Development Projects & Case Stu",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2023/09/ReadGenie.jpg"
+  },
+  {
+   "file": "/live/work/Glovo-Android-App.jpg",
+   "alt": "Fyule",
+   "w": 629,
+   "h": 478,
+   "band": "Our Software Development Projects & Case Stu",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2023/08/Glovo-Android-App.jpg"
+  }
+ ],
+ "testimonials": [
+  {
+   "file": "/live/testimonials/clutch-1.svg",
+   "alt": "clutch",
+   "w": 120,
+   "h": 34,
+   "band": "Clients Love Space-O Technologies",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2023/10/clutch-1.svg"
+  }
+ ],
+ "awards": [
+  {
+   "file": "/live/awards/clutch-top-company-development.svg",
+   "alt": "Clutch Top Company Development",
+   "w": 178,
+   "h": 187,
+   "band": "Awards & Recognition for Software Developmen",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2025/09/clutch-top-company-development.svg"
+  },
+  {
+   "file": "/live/awards/clutch-top-company-design-production.svg",
+   "alt": "Clutch Top Company Design",
+   "w": 178,
+   "h": 187,
+   "band": "Awards & Recognition for Software Developmen",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2025/09/clutch-top-company-design-production.svg"
+  },
+  {
+   "file": "/live/awards/clutch-review1.png",
+   "alt": "Clutch Leader 2024",
+   "w": 178,
+   "h": 192,
+   "band": "Awards & Recognition for Software Developmen",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2025/09/clutch-review1.png"
+  },
+  {
+   "file": "/live/awards/clutch-review2.png",
+   "alt": "Clutch Global Leader",
+   "w": 178,
+   "h": 192,
+   "band": "Awards & Recognition for Software Developmen",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2025/09/clutch-review2.png"
+  },
+  {
+   "file": "/live/awards/clutch-review3.png",
+   "alt": "Clutch Champion",
+   "w": 178,
+   "h": 192,
+   "band": "Awards & Recognition for Software Developmen",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2025/09/clutch-review3.png"
+  }
+ ],
+ "industries": [
+  {
+   "file": "/live/industries/Healthcare-Fitness.svg",
+   "alt": "Healthcare",
+   "w": 44,
+   "h": 44,
+   "band": "Industries We Serve",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2026/04/Healthcare-Fitness.svg"
+  },
+  {
+   "file": "/live/industries/Retail.svg",
+   "alt": "Retail",
+   "w": 44,
+   "h": 44,
+   "band": "Industries We Serve",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2026/04/Retail.svg"
+  },
+  {
+   "file": "/live/industries/Real-Estate.svg",
+   "alt": "Real-estate",
+   "w": 44,
+   "h": 44,
+   "band": "Industries We Serve",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2026/04/Real-Estate.svg"
+  },
+  {
+   "file": "/live/industries/Education.svg",
+   "alt": "Education",
+   "w": 44,
+   "h": 44,
+   "band": "Industries We Serve",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2026/04/Education.svg"
+  },
+  {
+   "file": "/live/industries/Transportation.svg",
+   "alt": "Transportation",
+   "w": 44,
+   "h": 44,
+   "band": "Industries We Serve",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2026/04/Transportation.svg"
+  },
+  {
+   "file": "/live/industries/Entertainment.svg",
+   "alt": "Entertainment",
+   "w": 44,
+   "h": 44,
+   "band": "Industries We Serve",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2026/04/Entertainment.svg"
+  },
+  {
+   "file": "/live/industries/Restaurants-Hospitality.svg",
+   "alt": "Hospitality",
+   "w": 44,
+   "h": 44,
+   "band": "Industries We Serve",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2026/04/Restaurants-Hospitality.svg"
+  },
+  {
+   "file": "/live/industries/Finance-and-Banking.svg",
+   "alt": "Finance",
+   "w": 44,
+   "h": 44,
+   "band": "Industries We Serve",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2026/04/Finance-and-Banking.svg"
+  },
+  {
+   "file": "/live/industries/Travel-and-Leisure.svg",
+   "alt": "Travel",
+   "w": 44,
+   "h": 44,
+   "band": "Industries We Serve",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2026/04/Travel-and-Leisure.svg"
+  },
+  {
+   "file": "/live/industries/Manufacturing.svg",
+   "alt": "Manufacturing",
+   "w": 44,
+   "h": 44,
+   "band": "Industries We Serve",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2026/04/Manufacturing.svg"
+  },
+  {
+   "file": "/live/industries/Legal-Contract-Management.svg",
+   "alt": "Legal",
+   "w": 44,
+   "h": 44,
+   "band": "Industries We Serve",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2026/04/Legal-Contract-Management.svg"
+  },
+  {
+   "file": "/live/industries/Construction-Sites.svg",
+   "alt": "Construction",
+   "w": 44,
+   "h": 44,
+   "band": "Industries We Serve",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2026/04/Construction-Sites.svg"
+  }
+ ],
+ "stack": [
+  {
+   "file": "/live/stack/Javascript.svg",
+   "alt": "JavaScript",
+   "w": 24,
+   "h": 24,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2023/08/Javascript.svg"
+  },
+  {
+   "file": "/live/stack/Angular.svg",
+   "alt": "Angular.js",
+   "w": 24,
+   "h": 25,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2023/08/Angular.svg"
+  },
+  {
+   "file": "/live/stack/React.svg",
+   "alt": "React.js",
+   "w": 24,
+   "h": 25,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2023/08/React.svg"
+  },
+  {
+   "file": "/live/stack/Vue-JS.svg",
+   "alt": "Vue.js",
+   "w": 24,
+   "h": 25,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2023/08/Vue-JS.svg"
+  },
+  {
+   "file": "/live/stack/CSS.svg",
+   "alt": "CSS",
+   "w": 24,
+   "h": 25,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2023/08/CSS.svg"
+  },
+  {
+   "file": "/live/stack/HTML.svg",
+   "alt": "HTML",
+   "w": 24,
+   "h": 25,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2023/08/HTML.svg"
+  },
+  {
+   "file": "/live/stack/Java.svg",
+   "alt": "Java",
+   "w": 17,
+   "h": 23,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2023/08/Java.svg"
+  },
+  {
+   "file": "/live/stack/python.svg",
+   "alt": "Python",
+   "w": 24,
+   "h": 25,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2023/08/python.svg"
+  },
+  {
+   "file": "/live/stack/ROR.svg",
+   "alt": "Ruby",
+   "w": 24,
+   "h": 24,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2023/08/ROR.svg"
+  },
+  {
+   "file": "/live/stack/NET-Core.svg",
+   "alt": ".Net",
+   "w": 24,
+   "h": 25,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2023/08/NET-Core.svg"
+  },
+  {
+   "file": "/live/stack/Node.js.svg",
+   "alt": "Node.js",
+   "w": 24,
+   "h": 25,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2023/08/Node.js.svg"
+  },
+  {
+   "file": "/live/stack/Go.svg",
+   "alt": "Go",
+   "w": 24,
+   "h": 24,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2025/02/Go.svg"
+  },
+  {
+   "file": "/live/stack/Postgresql_elephant.svg",
+   "alt": "PostgreSQL",
+   "w": 24,
+   "h": 25,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2023/08/Postgresql_elephant.svg"
+  },
+  {
+   "file": "/live/stack/MySQL.svg",
+   "alt": "MySQL",
+   "w": 24,
+   "h": 25,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2023/08/MySQL.svg"
+  },
+  {
+   "file": "/live/stack/MongoDB.svg",
+   "alt": "MongoDB",
+   "w": 24,
+   "h": 25,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2023/08/MongoDB.svg"
+  },
+  {
+   "file": "/live/stack/Redis.svg",
+   "alt": "Redis",
+   "w": 24,
+   "h": 25,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2023/08/Redis.svg"
+  },
+  {
+   "file": "/live/stack/Microsoft-Azure.svg",
+   "alt": "Microsoft Azure",
+   "w": 24,
+   "h": 24,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2023/08/Microsoft-Azure.svg"
+  },
+  {
+   "file": "/live/stack/Google-Cloud.svg",
+   "alt": "Google Cloud Platform",
+   "w": 24,
+   "h": 25,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2023/08/Google-Cloud.svg"
+  },
+  {
+   "file": "/live/stack/Anthropic.svg",
+   "alt": "Anthropic",
+   "w": 24,
+   "h": 24,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2026/04/Anthropic.svg"
+  },
+  {
+   "file": "/live/stack/Google-Gemini.svg",
+   "alt": "Google Gemini",
+   "w": 24,
+   "h": 24,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2026/04/Google-Gemini.svg"
+  },
+  {
+   "file": "/live/stack/Meta.svg",
+   "alt": "Llama (Meta)",
+   "w": 24,
+   "h": 24,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2026/04/Meta.svg"
+  },
+  {
+   "file": "/live/stack/mistral-ai.svg",
+   "alt": "Mistral AI",
+   "w": 24,
+   "h": 24,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2026/04/mistral-ai.svg"
+  },
+  {
+   "file": "/live/stack/Hugging-Face.svg",
+   "alt": "Hugging Face",
+   "w": 24,
+   "h": 24,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2026/04/Hugging-Face.svg"
+  },
+  {
+   "file": "/live/stack/LangChain.svg",
+   "alt": "LangChain",
+   "w": 24,
+   "h": 24,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2026/04/LangChain.svg"
+  },
+  {
+   "file": "/live/stack/Tensorflow.svg",
+   "alt": "TensorFlow",
+   "w": 24,
+   "h": 24,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2026/04/Tensorflow.svg"
+  },
+  {
+   "file": "/live/stack/IBM-Watson.svg",
+   "alt": "IBM Watson",
+   "w": 24,
+   "h": 24,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2026/04/IBM-Watson.svg"
+  },
+  {
+   "file": "/live/stack/n8n.svg",
+   "alt": "n8n",
+   "w": 24,
+   "h": 24,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2026/04/n8n.svg"
+  },
+  {
+   "file": "/live/stack/Docker.svg",
+   "alt": "Docker",
+   "w": 24,
+   "h": 25,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2023/08/Docker.svg"
+  },
+  {
+   "file": "/live/stack/Kubernetes.svg",
+   "alt": "Kubernetes",
+   "w": 24,
+   "h": 24,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2023/08/Kubernetes.svg"
+  },
+  {
+   "file": "/live/stack/Jenkins.svg",
+   "alt": "Jenkins",
+   "w": 24,
+   "h": 24,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2023/08/Jenkins.svg"
+  },
+  {
+   "file": "/live/stack/GitHub.svg",
+   "alt": "GitHub Actions",
+   "w": 24,
+   "h": 25,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2023/10/GitHub.svg"
+  },
+  {
+   "file": "/live/stack/Terraform.svg",
+   "alt": "Terraform",
+   "w": 24,
+   "h": 25,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2023/08/Terraform.svg"
+  },
+  {
+   "file": "/live/stack/Ansible.svg",
+   "alt": "Ansible",
+   "w": 24,
+   "h": 25,
+   "band": "Technology Stack We Use to Develop Custom So",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2024/03/Ansible.svg"
+  }
+ ],
+ "social": [
+  {
+   "file": "/live/social/facebook.svg",
+   "alt": "facebook",
+   "w": 11,
+   "h": 24,
+   "band": "(no heading)",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2020/08/facebook.svg"
+  },
+  {
+   "file": "/live/social/linked-in.svg",
+   "alt": "linkedIn",
+   "w": 23,
+   "h": 22,
+   "band": "(no heading)",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2020/08/linked-in.svg"
+  },
+  {
+   "file": "/live/social/twitter.svg",
+   "alt": "twitter",
+   "w": 21,
+   "h": 21,
+   "band": "(no heading)",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2023/09/twitter.svg"
+  },
+  {
+   "file": "/live/social/youtube.svg",
+   "alt": "youtube",
+   "w": 23,
+   "h": 17,
+   "band": "(no heading)",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2020/09/youtube.svg"
+  },
+  {
+   "file": "/live/social/dmca_logo.jpg",
+   "alt": "dmca-logo",
+   "w": 91,
+   "h": 18,
+   "band": "(no heading)",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2020/08/dmca_logo.jpg"
+  }
+ ],
+ "ui": [
+  {
+   "file": "/live/ui/arrow-white-new.svg",
+   "alt": "",
+   "w": 20,
+   "h": 16,
+   "band": "AI-Powered Software Development Company",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2026/04/arrow-white-new.svg"
+  },
+  {
+   "file": "/live/ui/arrow-black-new.svg",
+   "alt": "",
+   "w": 20,
+   "h": 16,
+   "band": "Businesses That Scaled With Us",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2026/04/arrow-black-new.svg"
+  }
+ ],
+ "misc": [
+  {
+   "file": "/live/misc/CTA.jpg",
+   "alt": "",
+   "w": 1425,
+   "h": 295,
+   "band": "Got a Business Idea? Ready to Take it Digita",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2026/09/CTA.jpg"
+  },
+  {
+   "file": "/live/misc/cta-bg-img.jpg",
+   "alt": "",
+   "w": 1425,
+   "h": 305,
+   "band": "Calculate Your Software Development Cost",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2026/04/cta-bg-img.jpg"
+  }
+ ],
+ "offices": [
+  {
+   "file": "/live/offices/offiice_address_sprite-.png",
+   "alt": "",
+   "w": 110,
+   "h": 84,
+   "band": "(no heading)",
+   "from": "https://www.spaceotechnologies.com/wp-content/uploads/2021/08/offiice_address_sprite-.png"
+  }
+ ]
+}

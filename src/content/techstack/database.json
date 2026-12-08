@@ -3,10 +3,22 @@
   "order": 3,
   "heading": "Database Management",
   "items": [
-    "PostgreSQL",
-    "MySQL",
-    "MongoDB",
-    "Redis"
+    {
+      "name": "PostgreSQL",
+      "icon": "/live/stack/Postgresql_elephant.svg"
+    },
+    {
+      "name": "MySQL",
+      "icon": "/live/stack/MySQL.svg"
+    },
+    {
+      "name": "MongoDB",
+      "icon": "/live/stack/MongoDB.svg"
+    },
+    {
+      "name": "Redis",
+      "icon": "/live/stack/Redis.svg"
+    }
   ],
   "source": "live site, verbatim"
 }

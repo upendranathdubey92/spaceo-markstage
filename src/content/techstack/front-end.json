@@ -3,12 +3,30 @@
   "order": 1,
   "heading": "Front-End Programming",
   "items": [
-    "JavaScript",
-    "Angular.js",
-    "React.js",
-    "Vue.js",
-    "CSS",
-    "HTML"
+    {
+      "name": "JavaScript",
+      "icon": "/live/stack/Javascript.svg"
+    },
+    {
+      "name": "Angular.js",
+      "icon": "/live/stack/Angular.svg"
+    },
+    {
+      "name": "React.js",
+      "icon": "/live/stack/React.svg"
+    },
+    {
+      "name": "Vue.js",
+      "icon": "/live/stack/Vue-JS.svg"
+    },
+    {
+      "name": "CSS",
+      "icon": "/live/stack/CSS.svg"
+    },
+    {
+      "name": "HTML",
+      "icon": "/live/stack/HTML.svg"
+    }
   ],
   "source": "live site, verbatim"
 }

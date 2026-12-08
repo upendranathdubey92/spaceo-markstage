@@ -11,7 +11,9 @@
     "Mobile",
     "Logistics"
   ],
-  "image": "/work/glovo.jpg",
+  "image": "/live/work/Glovo-Android-App.jpg",
   "imageAlt": "Glovo — Multi-category delivery marketplace",
-  "source": "live site, verbatim"
+  "source": "live site, verbatim",
+  "imageWidth": 629,
+  "imageHeight": 478
 }

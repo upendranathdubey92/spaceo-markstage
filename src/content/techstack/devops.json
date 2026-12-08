@@ -3,12 +3,30 @@
   "order": 6,
   "heading": "DevOps & CI/CD",
   "items": [
-    "Docker",
-    "Kubernetes",
-    "Jenkins",
-    "GitHub Actions",
-    "Terraform",
-    "Ansible"
+    {
+      "name": "Docker",
+      "icon": "/live/stack/Docker.svg"
+    },
+    {
+      "name": "Kubernetes",
+      "icon": "/live/stack/Kubernetes.svg"
+    },
+    {
+      "name": "Jenkins",
+      "icon": "/live/stack/Jenkins.svg"
+    },
+    {
+      "name": "GitHub Actions",
+      "icon": "/live/stack/GitHub.svg"
+    },
+    {
+      "name": "Terraform",
+      "icon": "/live/stack/Terraform.svg"
+    },
+    {
+      "name": "Ansible",
+      "icon": "/live/stack/Ansible.svg"
+    }
   ],
   "source": "live site, verbatim"
 }

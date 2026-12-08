@@ -3,9 +3,18 @@
   "order": 4,
   "heading": "Cloud Platforms",
   "items": [
-    "AWS",
-    "Microsoft Azure",
-    "Google Cloud Platform"
+    {
+      "name": "AWS",
+      "icon": "/live/partners/AWS.svg"
+    },
+    {
+      "name": "Microsoft Azure",
+      "icon": "/live/stack/Microsoft-Azure.svg"
+    },
+    {
+      "name": "Google Cloud Platform",
+      "icon": "/live/stack/Google-Cloud.svg"
+    }
   ],
   "source": "live site, verbatim"
 }

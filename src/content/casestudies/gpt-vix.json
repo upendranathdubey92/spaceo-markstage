@@ -11,7 +11,9 @@
     "Whisper",
     "Synthesia"
   ],
-  "image": "/work/gpt-vix.jpg",
+  "image": "/live/work/GPT-Vix-AI-Recruitment-Software.jpg",
   "imageAlt": "GPT Vix — AI recruitment platform",
-  "source": "live site, verbatim"
+  "source": "live site, verbatim",
+  "imageWidth": 629,
+  "imageHeight": 478
 }

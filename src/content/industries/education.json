@@ -2,5 +2,6 @@
   "title": "Education",
   "order": 4,
   "name": "Education",
-  "source": "live site, verbatim"
+  "source": "live site",
+  "icon": "/live/industries/Education.svg"
 }

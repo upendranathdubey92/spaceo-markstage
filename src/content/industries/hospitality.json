@@ -2,5 +2,6 @@
   "title": "Hospitality",
   "order": 7,
   "name": "Hospitality",
-  "source": "live site, verbatim"
+  "source": "live site",
+  "icon": "/live/industries/Restaurants-Hospitality.svg"
 }

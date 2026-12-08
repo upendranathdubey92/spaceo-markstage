@@ -3,13 +3,34 @@
   "order": 2,
   "heading": "Back-End Programming",
   "items": [
-    "Java",
-    "Python",
-    "Ruby",
-    "PHP",
-    ".Net",
-    "Node.js",
-    "Go"
+    {
+      "name": "Java",
+      "icon": "/live/stack/Java.svg"
+    },
+    {
+      "name": "Python",
+      "icon": "/live/stack/python.svg"
+    },
+    {
+      "name": "Ruby",
+      "icon": "/live/stack/ROR.svg"
+    },
+    {
+      "name": "PHP",
+      "icon": "/live/clients/PHP.svg"
+    },
+    {
+      "name": ".Net",
+      "icon": "/live/stack/NET-Core.svg"
+    },
+    {
+      "name": "Node.js",
+      "icon": "/live/stack/Node.js.svg"
+    },
+    {
+      "name": "Go",
+      "icon": "/live/stack/Go.svg"
+    }
   ],
   "source": "live site, verbatim"
 }

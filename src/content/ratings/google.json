@@ -3,6 +3,8 @@
   "order": 1,
   "name": "Google",
   "note": "Based on verified client reviews",
-  "badge": "/logos/rating-google.svg",
-  "source": "live site; the score itself is drawn inside the badge SVG, so none is written here"
+  "badge": "/live/ratings/Google-rating.svg",
+  "source": "live site; the score itself is drawn inside the badge SVG, so none is written here",
+  "badgeWidth": 122,
+  "badgeHeight": 68
 }

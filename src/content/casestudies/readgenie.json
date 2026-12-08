@@ -11,7 +11,9 @@
     "GPT-3.5",
     "iOS"
   ],
-  "image": "/work/readgenie.jpg",
+  "image": "/live/work/ReadGenie.jpg",
   "imageAlt": "ReadGenie — Image-to-text reading assistant",
-  "source": "live site, verbatim"
+  "source": "live site, verbatim",
+  "imageWidth": 629,
+  "imageHeight": 478
 }

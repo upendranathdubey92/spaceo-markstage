@@ -17,12 +17,20 @@ import { industries } from '../lib/content';
       data-reveal-group
     >
       {
-        industries.map((i, n) => (
+        industries.map((i) => (
           <li class="group bg-bg p-7 transition-colors hover:bg-bg-raised" data-reveal>
-            <span class="t-label text-accent">{String(n + 1).padStart(2, '0')}</span>
-            <span class="mt-4 block font-display text-lg font-medium tracking-tight text-ink">
-              {i.name}
-            </span>
+            {i.icon && (
+              <img
+                src={i.icon}
+                alt=""
+                width="44"
+                height="44"
+                loading="lazy"
+                decoding="async"
+                class="h-11 w-11"
+              />
+            )}
+            <span class="mt-4 block text-[20px] font-medium leading-[1.4] text-ink">{i.name}</span>
           </li>
         ))
       }

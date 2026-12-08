@@ -11,7 +11,9 @@
     "Web",
     "Mobile"
   ],
-  "image": "/work/fyule.jpg",
+  "image": "/live/work/eLearning-Platform-Fyule.jpg",
   "imageAlt": "Fyule Video Lab — eLearning platform",
-  "source": "live site, verbatim"
+  "source": "live site, verbatim",
+  "imageWidth": 629,
+  "imageHeight": 478
 }

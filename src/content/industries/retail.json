@@ -2,5 +2,6 @@
   "title": "Retail",
   "order": 2,
   "name": "Retail",
-  "source": "live site, verbatim"
+  "source": "live site",
+  "icon": "/live/industries/Retail.svg"
 }

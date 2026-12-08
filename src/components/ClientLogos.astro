@@ -2,10 +2,12 @@
 import Button from './Button.astro';
 
 const clients = [
-  { name: 'Nike', src: '/logos/client-01.svg' },
-  { name: 'McAfee', src: '/logos/client-02.svg' },
-  { name: 'Naqel', src: '/logos/client-03.svg' },
-  { name: 'Saint Gobain', src: '/logos/client-04.svg' },
+  { name: 'Nike', src: '/live/clients/client-logo-01.svg', w: 74 },
+  { name: 'McAfee', src: '/live/clients/client-logo-02.svg', w: 114 },
+  { name: 'Naqel', src: '/live/clients/client-logo-03.svg', w: 75 },
+  { name: 'Saint Gobain', src: '/live/clients/client-logo-04.svg', w: 96 },
+  { name: 'Toshiba', src: '/live/clients/Toshiba.svg', w: 117 },
+  { name: 'HP', src: '/live/clients/hp.svg', w: 41 },
 ];
 ---
 
@@ -26,7 +28,7 @@ const clients = [
     </div>
 
     <ul
-      class="mt-12 grid grid-cols-2 items-center gap-x-10 gap-y-10 border-t border-line pt-12 sm:grid-cols-4"
+      class="mt-12 grid grid-cols-2 items-center gap-x-10 gap-y-10 border-t border-line pt-12 sm:grid-cols-3 lg:grid-cols-6"
       data-reveal-group
     >
       {
@@ -35,10 +37,10 @@ const clients = [
             <img
               src={c.src}
               alt={c.name}
-              height="32"
+              height="40"
               loading="lazy"
               decoding="async"
-              class="logo-adaptive h-8 w-auto opacity-55 transition-opacity duration-300 hover:opacity-100"
+              class="h-10 w-auto"
             />
           </li>
         ))

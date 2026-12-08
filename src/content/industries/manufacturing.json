@@ -2,5 +2,6 @@
   "title": "Manufacturing",
   "order": 10,
   "name": "Manufacturing",
-  "source": "live site, verbatim"
+  "source": "live site",
+  "icon": "/live/industries/Manufacturing.svg"
 }

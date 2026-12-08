@@ -3,17 +3,50 @@
   "order": 5,
   "heading": "AI Technologies",
   "items": [
-    "OpenAI",
-    "Anthropic",
-    "Google Gemini",
-    "Llama (Meta)",
-    "Mistral AI",
-    "Hugging Face",
-    "LangChain",
-    "TensorFlow",
-    "AWS Bedrock",
-    "IBM Watson",
-    "n8n"
+    {
+      "name": "OpenAI",
+      "icon": "/live/partners/OpenAI.svg"
+    },
+    {
+      "name": "Anthropic",
+      "icon": "/live/stack/Anthropic.svg"
+    },
+    {
+      "name": "Google Gemini",
+      "icon": "/live/stack/Google-Gemini.svg"
+    },
+    {
+      "name": "Llama (Meta)",
+      "icon": "/live/stack/Meta.svg"
+    },
+    {
+      "name": "Mistral AI",
+      "icon": "/live/stack/mistral-ai.svg"
+    },
+    {
+      "name": "Hugging Face",
+      "icon": "/live/stack/Hugging-Face.svg"
+    },
+    {
+      "name": "LangChain",
+      "icon": "/live/stack/LangChain.svg"
+    },
+    {
+      "name": "TensorFlow",
+      "icon": "/live/stack/Tensorflow.svg"
+    },
+    {
+      "name": "AWS Bedrock",
+      "icon": "/live/partners/AWS.svg"
+    },
+    {
+      "name": "IBM Watson",
+      "icon": "/live/stack/IBM-Watson.svg"
+    },
+    {
+      "name": "n8n",
+      "icon": "/live/stack/n8n.svg"
+    }
   ],
   "source": "live site, verbatim"
 }
