@@ -11,30 +11,29 @@ const centered = align === 'center';
 ---
 
 <div class={centered ? 'mx-auto max-w-3xl text-center' : 'max-w-4xl'}>
-  <div class={`flex items-start gap-6 ${centered ? 'flex-col items-center gap-3' : ''}`}>
+  <div class={`flex items-start gap-4 ${centered ? 'flex-col items-center gap-3' : ''}`}>
     {index && <span class="numeral shrink-0 select-none" data-reveal aria-hidden="true">{index}</span>}
 
     <div class={index && !centered ? 'pt-2' : ''}>
       {
         eyebrow && (
           <div
-            class={`t-label flex items-center gap-3 text-soft ${centered ? 'justify-center' : ''}`}
+            class={`t-label flex items-center gap-3 ${centered ? 'justify-center' : ''}`}
             data-reveal
           >
             <span>{eyebrow}</span>
-            <span class="h-px w-8 bg-line-strong" />
           </div>
         )
       }
 
-      <h2 class="t-section mt-4 text-ink" data-reveal>
+      <h2 class="t-section mt-2 text-ink" data-reveal>
         <Fragment set:html={title} />
       </h2>
 
       {
         lede && (
           <p
-            class={`mt-6 max-w-2xl text-pretty text-[15px] leading-relaxed text-muted ${centered ? 'mx-auto' : ''}`}
+            class={`mt-4 max-w-3xl text-[16px] leading-[1.6] text-muted ${centered ? 'mx-auto' : ''}`}
             data-reveal
           >
             {lede}

@@ -238,6 +238,16 @@
 
 
 /* Dotted rule used where two bands meet */
+.numeral {
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: normal;
+  color: var(--app-faint);
+  display: inline-block;
+}
+
 .rule-dotted {
   height: 1px;
   background-image: radial-gradient(circle, var(--app-line-strong) 1px, transparent 1px);
@@ -246,27 +256,7 @@
 }
 
 /* Outline numeral with a soft brand halo behind it */
-.numeral {
-  font-family: var(--font-display);
-  font-size: clamp(3.5rem, 7vw, 6.5rem);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.06em;
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--app-accent-text);
-  position: relative;
-  display: inline-block;
-}
 
-.numeral::before {
-  content: "";
-  position: absolute;
-  inset: -22% -18%;
-  border-radius: 999px;
-  background: radial-gradient(circle, var(--brand-green) 0%, transparent 68%);
-  opacity: 0.22;
-  z-index: -1;
-}
 
 /* Metric meters — only ever used where a ratio is genuinely out of 100 */
 .meter {
@@ -517,39 +507,38 @@ a:hover .icon-chip {
 /* ---------------------------------------------------------------------------
    Work rail controls and the card media
 ---------------------------------------------------------------------------- */
+
+
+/* 44px beside the heading was too easy to miss */
+
+
+/* the live slider controls: 40x40, radius 4 */
 .rail-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 999px;
-  border: 1px solid var(--app-line-strong);
-  color: var(--app-ink);
-  background: var(--app-bg);
-  transition:
-    background-color 0.25s var(--ease-out-expo),
-    border-color 0.25s var(--ease-out-expo),
-    opacity 0.25s var(--ease-out-expo);
+  width: 44px;
+  height: 44px;
+  border-radius: 4px;
+  background: #f0f0f0;
+  color: #333333;
+  border: 0;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.rail-btn[data-rail-next] {
+  background: #e31e24;
+  color: #ffffff;
 }
 
 .rail-btn:hover:not(:disabled) {
-  background: var(--brand-green);
-  border-color: var(--brand-green);
-  color: var(--brand-dark);
-}
-
-/* 44px beside the heading was too easy to miss */
-.rail-btn--lg {
-  width: 3.25rem;
-  height: 3.25rem;
+  opacity: 0.85;
 }
 
 .rail-btn:disabled {
-  opacity: 0.35;
+  opacity: 0.4;
   cursor: default;
 }
-
 .rail-progress {
   height: 2px;
   background: var(--app-line);
