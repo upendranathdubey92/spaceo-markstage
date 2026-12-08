@@ -624,19 +624,38 @@ a:hover .icon-chip {
   display: none;
 }
 
-/* live marks the chosen service with brackets at the four corners */
-.service-tab {
-  position: relative;
+/* live draws its corner brackets with eight 14px gradients, not borders */
+.card-brackets {
+  background-image: linear-gradient(to right, #000 2px, transparent 2px), linear-gradient(to right, #000 2px, transparent 2px), linear-gradient(to left, #000 2px, transparent 2px), linear-gradient(to left, #000 2px, transparent 2px), linear-gradient(#000 2px, transparent 2px), linear-gradient(#000 2px, transparent 2px), linear-gradient(to top, #000 2px, transparent 2px), linear-gradient(to top, #000 2px, transparent 2px);
+  background-size: 14px 14px, 14px 14px, 14px 14px, 14px 14px, 14px 14px, 14px 14px, 14px 14px, 14px 14px;
+  background-position: 0 0, 0 100%, 100% 0, 100% 100%, 0 0, 100% 0, 0 100%, 100% 100%;
+  background-repeat: no-repeat;
 }
 
-.service-tab[aria-selected="true"]::before,
+.brackets-on-hover:hover {
+  background-image: linear-gradient(to right, #000 2px, transparent 2px), linear-gradient(to right, #000 2px, transparent 2px), linear-gradient(to left, #000 2px, transparent 2px), linear-gradient(to left, #000 2px, transparent 2px), linear-gradient(#000 2px, transparent 2px), linear-gradient(#000 2px, transparent 2px), linear-gradient(to top, #000 2px, transparent 2px), linear-gradient(to top, #000 2px, transparent 2px);
+  background-size: 14px 14px, 14px 14px, 14px 14px, 14px 14px, 14px 14px, 14px 14px, 14px 14px, 14px 14px;
+  background-position: 0 0, 0 100%, 100% 0, 100% 100%, 0 0, 100% 0, 0 100%, 100% 100%;
+  background-repeat: no-repeat;
+}
+.service-tab[aria-selected="true"] {
+  background: var(--app-band);
+  background-image: linear-gradient(to right, #000 2px, transparent 2px), linear-gradient(to right, #000 2px, transparent 2px), linear-gradient(to left, #000 2px, transparent 2px), linear-gradient(to left, #000 2px, transparent 2px), linear-gradient(#000 2px, transparent 2px), linear-gradient(#000 2px, transparent 2px), linear-gradient(to top, #000 2px, transparent 2px), linear-gradient(to top, #000 2px, transparent 2px);
+  background-size: 14px 14px, 14px 14px, 14px 14px, 14px 14px, 14px 14px, 14px 14px, 14px 14px, 14px 14px;
+  background-position: 0 0, 0 100%, 100% 0, 100% 100%, 0 0, 100% 0, 0 100%, 100% 100%;
+  background-repeat: no-repeat;
+}
+
+.service-tab[aria-selected="true"]::before {
+  top: -1px;
+  border-bottom: 0;
+  clip-path: polygon(0 0, 18px 0, 18px 100%, 0 100%, 0 0, 100% 0, 100% 100%, calc(100% - 18px) 100%, calc(100% - 18px) 0, 0 0);
+}
+
 .service-tab[aria-selected="true"]::after {
-  content: "";
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  border: 2px solid var(--app-ink);
-  pointer-events: none;
+  bottom: -1px;
+  border-top: 0;
+  clip-path: polygon(0 0, 18px 0, 18px 100%, 0 100%, 0 0, 100% 0, 100% 100%, calc(100% - 18px) 100%, calc(100% - 18px) 0, 0 0);
 }
 
 .service-tab[aria-selected="true"]::before {
@@ -653,19 +672,12 @@ a:hover .icon-chip {
   border-top: 0;
 }
 
-/* the open accordion carries live bracket marks at its corners */
+/* the open accordion carries the same corner marks */
 .acc[open] {
-  position: relative;
-}
-
-.acc[open]::before,
-.acc[open]::after {
-  content: "";
-  position: absolute;
-  width: 16px;
-  height: 16px;
-  border: 2px solid var(--app-ink);
-  pointer-events: none;
+  background-image: linear-gradient(to right, #000 2px, transparent 2px), linear-gradient(to right, #000 2px, transparent 2px), linear-gradient(to left, #000 2px, transparent 2px), linear-gradient(to left, #000 2px, transparent 2px), linear-gradient(#000 2px, transparent 2px), linear-gradient(#000 2px, transparent 2px), linear-gradient(to top, #000 2px, transparent 2px), linear-gradient(to top, #000 2px, transparent 2px);
+  background-size: 14px 14px, 14px 14px, 14px 14px, 14px 14px, 14px 14px, 14px 14px, 14px 14px, 14px 14px;
+  background-position: 0 0, 0 100%, 100% 0, 100% 100%, 0 0, 100% 0, 0 100%, 100% 100%;
+  background-repeat: no-repeat;
 }
 
 .acc[open]::before {
