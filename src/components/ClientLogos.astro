@@ -1,4 +1,6 @@
 ---
+import Button from './Button.astro';
+
 const clients = [
   { name: 'Nike', src: '/logos/client-01.svg' },
   { name: 'McAfee', src: '/logos/client-02.svg' },
@@ -7,16 +9,24 @@ const clients = [
 ];
 ---
 
-<section class="border-b border-line bg-bg py-14">
-  <div
-    class="mx-auto flex max-w-[1360px] flex-col gap-8 px-5 lg:flex-row lg:items-center lg:gap-16 lg:px-8"
-  >
-    <p class="t-label max-w-[16ch] shrink-0 text-soft" data-reveal>
-      Businesses That Scaled With Us
-    </p>
+<section id="scaled" class="border-b border-line bg-bg py-16 lg:py-20">
+  <div class="mx-auto max-w-[1360px] px-5 lg:px-8">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
+      <div>
+        <h2 class="t-section max-w-[20ch] text-ink" data-reveal>Businesses That Scaled With Us</h2>
+        <p class="mt-5 max-w-xl text-pretty text-[15px] leading-relaxed text-muted" data-reveal>
+          We don&rsquo;t just build software. We build long-term partnerships &mdash; and our 97%
+          client retention proves it.
+        </p>
+      </div>
+
+      <div data-reveal>
+        <Button href="/contact/" variant="ghost">Contact Us</Button>
+      </div>
+    </div>
 
     <ul
-      class="grid grow grid-cols-2 items-center gap-x-10 gap-y-8 sm:grid-cols-4"
+      class="mt-12 grid grid-cols-2 items-center gap-x-10 gap-y-10 border-t border-line pt-12 sm:grid-cols-4"
       data-reveal-group
     >
       {
@@ -25,10 +35,10 @@ const clients = [
             <img
               src={c.src}
               alt={c.name}
-              height="28"
+              height="32"
               loading="lazy"
               decoding="async"
-              class="h-7 w-auto opacity-45 logo-adaptive transition-opacity duration-300 hover:opacity-90"
+              class="logo-adaptive h-8 w-auto opacity-55 transition-opacity duration-300 hover:opacity-100"
             />
           </li>
         ))

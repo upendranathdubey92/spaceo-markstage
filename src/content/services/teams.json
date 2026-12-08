@@ -1,10 +1,10 @@
 {
-  "title": "Dedicated teams",
-  "order": 5,
+  "title": "Hire Dedicated Developers",
+  "order": 6,
   "icon": "users",
-  "name": "Dedicated teams",
+  "name": "Hire Dedicated Developers",
   "count": "180+ engineers",
-  "blurb": "Vetted engineers who work inside your process.",
+  "blurb": "Scale your engineering capacity with vetted, dedicated developers across AI, mobile, web, backend, and full-stack roles. With 180+ engineers and delivery expertise since 2010, our team integrates seamlessly with your in-house processes, aligning with your tools, sprint cycles, and governance models. We follow structured onboarding, secure development practices, and agile execution to ensure consistent velocity, code quality, and long-term maintainability.",
   "href": "/services/teams/",
   "items": [
     {
@@ -35,5 +35,6 @@
       "label": "Staff augmentation",
       "href": "/services/teams/#staff-augmentation"
     }
-  ]
+  ],
+  "source": "live site, verbatim"
 }

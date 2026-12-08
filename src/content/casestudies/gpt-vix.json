@@ -3,7 +3,7 @@
   "order": 1,
   "code": "GPT-VIX",
   "sector": "HR Tech",
-  "sub": "AI recruitment platform",
+  "sub": "AI Recruitment Software",
   "figure": null,
   "body": "ChatGPT for language processing, Whisper for video-to-text, Synthesia for generated interactions. Automates candidate screening and reduces hiring bias.",
   "stack": [
@@ -12,5 +12,6 @@
     "Synthesia"
   ],
   "image": "/work/gpt-vix.jpg",
-  "imageAlt": "GPT Vix — AI recruitment platform"
+  "imageAlt": "GPT Vix — AI recruitment platform",
+  "source": "live site, verbatim"
 }

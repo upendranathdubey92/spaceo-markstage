@@ -1,0 +1,40 @@
+{
+  "title": "ServiceNow Development Services",
+  "order": 5,
+  "icon": "layers",
+  "name": "ServiceNow Development Services",
+  "count": null,
+  "blurb": "As a ServiceNow development partner, we manage the full platform lifecycle, including implementation, integration, migration, managed services, and support. Our certified team designs scalable workflows, integrates systems via APIs, and optimizes the Now Platform across ITSM, ITOM, and custom modules. We focus on automation, data consistency, and governance to improve efficiency and ensure reliable, enterprise-grade performance.",
+  "href": "/services/servicenow/",
+  "source": "live site, verbatim",
+  "items": [
+    {
+      "label": "ServiceNow Development Services",
+      "href": "/services/servicenow/#development"
+    },
+    {
+      "label": "ServiceNow Consulting Services",
+      "href": "/services/servicenow/#consulting"
+    },
+    {
+      "label": "ServiceNow Implementation Services",
+      "href": "/services/servicenow/#implementation"
+    },
+    {
+      "label": "ServiceNow Integration Services",
+      "href": "/services/servicenow/#integration"
+    },
+    {
+      "label": "ServiceNow Migration Services",
+      "href": "/services/servicenow/#migration"
+    },
+    {
+      "label": "ServiceNow Managed Services",
+      "href": "/services/servicenow/#managed"
+    },
+    {
+      "label": "ServiceNow Support Services",
+      "href": "/services/servicenow/#support"
+    }
+  ]
+}

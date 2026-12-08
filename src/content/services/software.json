@@ -2,9 +2,9 @@
   "title": "Software",
   "order": 1,
   "icon": "code",
-  "name": "Software",
+  "name": "AI-Powered Software Development Services",
   "count": "300+ delivered",
-  "blurb": "Custom systems across healthcare, fintech, retail and enterprise.",
+  "blurb": "An AI-powered software development company delivering results since 2010, we build reliable, scalable solutions across healthcare, fintech, retail, and enterprise systems. With 300+ solutions and 500+ SaaS products delivered, we specialize in custom software, SaaS platforms, and MVP development, using modern architectures, QA, and DevOps to ensure faster time to market and outcomes aligned with business needs.",
   "href": "/services/software/",
   "items": [
     {
@@ -43,5 +43,6 @@
       "label": "Maintenance",
       "href": "/services/software/#maintenance"
     }
-  ]
+  ],
+  "source": "live site, verbatim"
 }

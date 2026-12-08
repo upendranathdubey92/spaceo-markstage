@@ -2,9 +2,9 @@
   "title": "Mobile",
   "order": 2,
   "icon": "mobile",
-  "name": "Mobile",
+  "name": "Mobile Development Services",
   "count": "4,400+ apps",
-  "blurb": "Native and cross-platform apps for iOS, Android and iPadOS.",
+  "blurb": "We design, develop, and deploy native and cross-platform mobile applications for iOS, Android, iPadOS, and hybrid environments, serving startups and enterprises. With 4,400+ apps delivered across B2B, B2C, and on-demand use cases, our team leverages modern frameworks, scalable architectures, and secure backend integrations, along with automated testing and CI/CD pipelines, to deliver high-performance, store-compliant mobile applications.",
   "href": "/services/mobile/",
   "items": [
     {
@@ -43,5 +43,6 @@
       "label": "App modernisation",
       "href": "/services/mobile/#app-modernisation"
     }
-  ]
+  ],
+  "source": "live site, verbatim"
 }

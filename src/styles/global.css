@@ -19,7 +19,7 @@
   --app-bg-raised: #ffffff;
   --app-ink: var(--brand-dark);
   --app-muted: rgba(26, 24, 24, 0.68);
-  --app-soft: rgba(26, 24, 24, 0.52);
+  --app-soft: rgba(26, 24, 24, 0.68);
   --app-faint: rgba(26, 24, 24, 0.3);
   --app-line: rgba(26, 24, 24, 0.12);
   --app-line-strong: rgba(26, 24, 24, 0.24);
@@ -41,7 +41,7 @@
   --app-bg-raised: #131111;
   --app-ink: #f4f2ee;
   --app-muted: rgba(244, 242, 238, 0.64);
-  --app-soft: rgba(244, 242, 238, 0.42);
+  --app-soft: rgba(244, 242, 238, 0.62);
   --app-faint: rgba(244, 242, 238, 0.2);
   --app-line: rgba(244, 242, 238, 0.1);
   --app-line-strong: rgba(244, 242, 238, 0.2);
@@ -241,7 +241,7 @@
   --app-bg-raised: #131111;
   --app-ink: #f4f2ee;
   --app-muted: rgba(244, 242, 238, 0.64);
-  --app-soft: rgba(244, 242, 238, 0.42);
+  --app-soft: rgba(244, 242, 238, 0.62);
   --app-faint: rgba(244, 242, 238, 0.2);
   --app-line: rgba(244, 242, 238, 0.1);
   --app-line-strong: rgba(244, 242, 238, 0.2);
@@ -255,7 +255,7 @@
   --app-bg-raised: #ffffff;
   --app-ink: var(--brand-dark);
   --app-muted: rgba(26, 24, 24, 0.68);
-  --app-soft: rgba(26, 24, 24, 0.52);
+  --app-soft: rgba(26, 24, 24, 0.68);
   --app-faint: rgba(26, 24, 24, 0.3);
   --app-line: rgba(26, 24, 24, 0.12);
   --app-line-strong: rgba(26, 24, 24, 0.24);
@@ -599,4 +599,24 @@ a:hover .icon-chip {
   background: var(--app-bg-raised);
   border-radius: 14px;
   border: 1px solid var(--app-line);
+}
+
+/* visible only once focused, so it never costs sighted users anything */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 200;
+  transform: translateY(-160%);
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: var(--brand-green);
+  color: var(--brand-dark);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: transform 0.2s var(--ease-out-expo);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
 }

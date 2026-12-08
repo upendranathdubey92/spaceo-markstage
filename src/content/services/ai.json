@@ -2,9 +2,9 @@
   "title": "AI",
   "order": 4,
   "icon": "spark",
-  "name": "AI",
+  "name": "AI Development Services",
   "count": "50+ in production",
-  "blurb": "AI past experimentation and into production workflows.",
+  "blurb": "We engineer AI solutions that move beyond experimentation into production workflows. From generative AI and conversational systems to custom agents, computer vision, and machine learning models, we build scalable solutions with robust data pipelines and deployment frameworks. Our approach ensures seamless integration, strong governance, and reliable performance at scale.",
   "href": "/services/ai/",
   "items": [
     {
@@ -43,5 +43,6 @@
       "label": "Model maintenance",
       "href": "/services/ai/#model-maintenance"
     }
-  ]
+  ],
+  "source": "live site, verbatim"
 }

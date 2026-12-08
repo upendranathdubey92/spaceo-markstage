@@ -74,37 +74,37 @@ const processCards = [
     icon: 'search',
     step: '01',
     title: 'Requirement Analysis',
-    body: 'Collaborate with stakeholders to define business goals, user journeys, and technical requirements. We conduct feasibility analysis and document functional and non-functional requirements.',
+    body: 'Collaborate with stakeholders to define business goals, user journeys, and technical requirements. We conduct feasibility analysis, identify system dependencies, and document functional and non-functional requirements to ensure a clear development roadmap.',
   },
   {
     icon: 'layout',
     step: '02',
-    title: 'Planning and UI/UX Design',
-    body: 'Create detailed system architecture, database schemas, and API contracts. Our design team develops wireframes and interactive prototypes focused on usability and accessibility.',
+    title: 'Planning & UI/UX Design',
+    body: 'Create detailed system architecture, database schemas, and API contracts. Our design team develops wireframes and interactive prototypes, focusing on usability, accessibility, and scalable design systems aligned with your product vision.',
   },
   {
     icon: 'branch',
     step: '03',
-    title: 'Agile Development',
-    body: 'Build modular, scalable applications using Agile sprints. We follow clean code practices, version control, and CI/CD pipelines while developing REST or GraphQL APIs and backend services.',
+    title: 'Agile Development Architecture',
+    body: 'Build modular, scalable applications using Agile sprints. We follow clean code practices, version control, and CI/CD pipelines while developing REST or GraphQL APIs, backend services, and integrations that align precisely with defined architecture.',
   },
   {
     icon: 'shield',
     step: '04',
-    title: 'QA Testing and Bug Fixing',
-    body: 'Ensure quality through automated and manual testing, including unit, integration, regression, and performance testing. We identify bottlenecks, security vulnerabilities, and edge cases.',
+    title: 'QA Testing & Bug Fixing',
+    body: 'Ensure exceptional quality through automated and manual testing, including unit, integration, regression, and performance testing. We identify bottlenecks, security vulnerabilities, and edge cases to deliver stable and production-ready software solutions.',
   },
   {
     icon: 'rocket',
     step: '05',
-    title: 'Deployment and Go-Live',
-    body: 'Deploy applications using secure, scalable cloud environments with CI/CD pipelines. We handle environment configuration, containerization, and release management with minimal downtime.',
+    title: 'Deployment & Go-Live',
+    body: 'Deploy applications using secure, scalable cloud environments with CI/CD pipelines. We handle environment configuration, containerization, and release management to ensure smooth production rollout with minimal downtime.',
   },
   {
     icon: 'refresh',
     step: '06',
-    title: 'Maintenance and Support',
-    body: 'Provide ongoing monitoring, performance optimization, and issue resolution. We manage updates, scalability enhancements, and security patches as your business needs evolve.',
+    title: 'Maintenance & Support',
+    body: 'Provide ongoing monitoring, performance optimization, and issue resolution. We manage updates, scalability enhancements, and security patches to ensure your software remains reliable, efficient, and aligned with evolving business needs.',
   },
 ];
 
@@ -158,7 +158,7 @@ const description =
 <Base title={title} description={description}>
   <Header />
   <ChapterNav chapters={chapters} />
-  <main>
+  <main id="main" tabindex="-1">
     <Hero />
     <ClientLogos />
     <Ratings />

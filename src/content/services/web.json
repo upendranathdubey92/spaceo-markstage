@@ -2,9 +2,9 @@
   "title": "Web",
   "order": 3,
   "icon": "globe",
-  "name": "Web",
+  "name": "Web Development Services",
   "count": "350+ solutions",
-  "blurb": "Sites, web apps and enterprise portals on modern stacks.",
+  "blurb": "We design and develop high-performance websites, web apps, and enterprise portals using modern stacks like PHP, Laravel, Node.js, Angular, and Ruby on Rails. With 350+ solutions delivered, we build PWAs, B2B platforms, and full-stack apps using scalable architectures and secure APIs to ensure fast, SEO-ready experiences with long-term scalability.",
   "href": "/services/web/",
   "items": [
     {
@@ -43,5 +43,6 @@
       "label": "Front & back end",
       "href": "/services/web/#front-and-back-end"
     }
-  ]
+  ],
+  "source": "live site, verbatim"
 }

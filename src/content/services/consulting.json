@@ -1,10 +1,10 @@
 {
   "title": "Consulting",
-  "order": 6,
+  "order": 7,
   "icon": "compass",
-  "name": "Consulting",
+  "name": "IT Consulting Services",
   "count": "Since 2010",
-  "blurb": "Architecture and roadmap before anyone writes code.",
+  "blurb": "Our consultants partner with you to architect and execute a results-driven IT strategy, covering AI/ML adoption, ERP selection, and platform modernization. Leveraging proven expertise since 2010, we assess your current architecture, define a scalable target state, and deliver a structured roadmap with clear milestones, risk mitigation, and governance.",
   "href": "/services/consulting/",
   "items": [
     {
@@ -35,5 +35,6 @@
       "label": "Architecture review",
       "href": "/services/consulting/#architecture-review"
     }
-  ]
+  ],
+  "source": "live site, verbatim"
 }

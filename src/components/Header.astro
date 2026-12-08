@@ -27,7 +27,7 @@ const MEGA = 'Services';
               id="mega-trigger"
               aria-expanded="false"
               aria-controls="mega-services"
-              class="t-label flex cursor-pointer items-center gap-1.5 text-muted transition-colors hover:text-ink aria-expanded:text-ink"
+              class="t-label flex cursor-pointer items-center gap-1.5 py-3.5 text-muted transition-colors hover:text-ink aria-expanded:text-ink"
             >
               {item.label}
               <svg
@@ -44,7 +44,7 @@ const MEGA = 'Services';
               </svg>
             </button>
           ) : (
-            <a href={item.href} class="t-label text-muted transition-colors hover:text-ink">
+            <a href={item.href} class="t-label block py-3.5 text-muted transition-colors hover:text-ink">
               {item.label}
             </a>
           )
@@ -64,7 +64,7 @@ const MEGA = 'Services';
         aria-expanded="false"
         aria-controls="mobile-nav"
         aria-label="Open menu"
-        class="flex h-10 w-10 items-center justify-center rounded-full border border-line-strong lg:hidden"
+        class="flex h-11 w-11 items-center justify-center rounded-full border border-line-strong lg:hidden"
       >
         <span class="relative block h-3.5 w-5" aria-hidden="true">
           <span

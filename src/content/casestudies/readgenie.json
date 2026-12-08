@@ -3,7 +3,7 @@
   "order": 3,
   "code": "READGENIE",
   "sector": "Consumer iOS",
-  "sub": "Image-to-text reading assistant",
+  "sub": "AI-Powered Image-to-Text & Smart Reading Assistant",
   "figure": null,
   "body": "OCR plus GPT-3.5 to convert images into text, summarise key information and generate content — for students, professionals and heavy readers.",
   "stack": [
@@ -12,5 +12,6 @@
     "iOS"
   ],
   "image": "/work/readgenie.jpg",
-  "imageAlt": "ReadGenie — Image-to-text reading assistant"
+  "imageAlt": "ReadGenie — Image-to-text reading assistant",
+  "source": "live site, verbatim"
 }
