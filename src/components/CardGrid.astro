@@ -44,7 +44,6 @@ const cols = columns === 2 ? 'lg:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3';
   <div class="mx-auto max-w-[1320px] px-[15px]">
     <div class="grid gap-8 lg:grid-cols-2">
       <div>
-        {index && <span class="numeral block select-none" aria-hidden="true">{index}</span>}
         <h2 class="t-section text-ink" data-reveal><Fragment set:html={title} /></h2>
       </div>
       {lede && (

@@ -2,26 +2,34 @@
 import Button from './Button.astro';
 
 interface Props {
-  eyebrow?: string;
   title: string;
   body: string;
   cta: string;
   href?: string;
 }
-const { eyebrow, title, body, cta, href = '/contact-us/' } = Astro.props;
+const { title, body, cta, href = '/contact-us/' } = Astro.props;
+
+/* Live draws these bands left-aligned in two columns, over the same pair of
+   radial gradients as the hero: the whole heading on the left, the paragraph
+   and the red button on the right. */
 ---
 
-<section class="band relative overflow-hidden border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]">
-  
+<section
+  class="relative border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]"
+  style="background-image: radial-gradient(at 0% 0%, rgba(163, 196, 35, 0.15) 0%, rgba(0, 0, 0, 0) 45%), radial-gradient(at 100% 20%, rgba(226, 60, 60, 0.08) 0%, rgba(0, 0, 0, 0) 45%)"
+>
+  <div class="relative mx-auto max-w-[1320px] px-[15px]">
+    <div class="grid items-start gap-8 lg:grid-cols-2">
+      <h2 class="t-section max-w-[20ch] text-ink" data-reveal>
+        <Fragment set:html={title} />
+      </h2>
 
-  <div class="relative mx-auto max-w-[1320px] px-[15px] text-center">
-    {eyebrow && <p data-reveal><span class="eyebrow">{eyebrow}</span></p>}
-    <h2 class="t-section mx-auto mt-6 max-w-[20ch] text-ink" data-reveal>{title}</h2>
-    <p class="mx-auto mt-6 max-w-xl text-[16px] leading-[1.6] text-muted" data-reveal>
-      {body}
-    </p>
-    <div class="mt-10 flex justify-center" data-reveal>
-      <Button href={href}>{cta}</Button>
+      <div data-reveal>
+        <p class="text-[16px] leading-[1.6] text-muted">{body}</p>
+        <div class="mt-7">
+          <Button href={href}>{cta}</Button>
+        </div>
+      </div>
     </div>
   </div>
 </section>

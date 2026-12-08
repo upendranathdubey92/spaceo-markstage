@@ -610,3 +610,74 @@ a:hover .icon-chip {
     width: auto;
   }
 }
+
+/* live marks a closed question with + and an open one with the minus */
+.faq__mark::after {
+  content: "+";
+}
+
+.faq[open] .faq__mark::after {
+  content: "−";
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+/* live marks the chosen service with brackets at the four corners */
+.service-tab {
+  position: relative;
+}
+
+.service-tab[aria-selected="true"]::before,
+.service-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--app-ink);
+  pointer-events: none;
+}
+
+.service-tab[aria-selected="true"]::before {
+  top: -1px;
+  left: -1px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.service-tab[aria-selected="true"]::after {
+  bottom: -1px;
+  right: -1px;
+  border-left: 0;
+  border-top: 0;
+}
+
+/* the open accordion carries live bracket marks at its corners */
+.acc[open] {
+  position: relative;
+}
+
+.acc[open]::before,
+.acc[open]::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--app-ink);
+  pointer-events: none;
+}
+
+.acc[open]::before {
+  top: -1px;
+  left: -1px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.acc[open]::after {
+  bottom: -1px;
+  right: -1px;
+  border-left: 0;
+  border-top: 0;
+}

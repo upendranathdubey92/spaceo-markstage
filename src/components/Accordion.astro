@@ -1,0 +1,50 @@
+---
+interface Item {
+  title: string;
+  body: string;
+}
+
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title: string;
+  lede?: string;
+  items: Item[];
+  band?: boolean;
+}
+
+const { id, eyebrow, title, lede, items, band = false } = Astro.props;
+
+/* The live page draws several of these: the heading column on the left, an
+   accordion on the right. The open one carries bracket marks at its corners
+   and a minus; the closed ones a plus. The first is open. */
+---
+
+<section
+  id={id}
+  class={`${band ? 'band ' : 'bg-bg '}border-b border-line py-10 lg:pb-[50px] lg:pt-[60px]`}
+>
+  <div class="mx-auto max-w-[1320px] px-[15px]">
+    <div class="grid gap-10 lg:grid-cols-2 lg:gap-16">
+      <div data-reveal>
+        {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+        <h2 class="t-section mt-4 text-ink"><Fragment set:html={title} /></h2>
+        {lede && <p class="mt-5 text-[16px] leading-[1.6] text-muted">{lede}</p>}
+      </div>
+
+      <div class="space-y-4" data-reveal-group>
+        {
+          items.map((it, i) => (
+            <details class="faq acc group border border-[#e6e6e6] bg-white" open={i === 0} data-reveal>
+              <summary class="flex cursor-pointer list-none items-start justify-between gap-6 px-6 py-5 text-left text-[20px] font-semibold leading-[1.4] text-ink">
+                {it.title}
+                <span class="faq__mark mt-0.5 shrink-0 text-[24px] leading-none text-ink" aria-hidden="true" />
+              </summary>
+              <p class="px-6 pb-5 text-[16px] leading-[1.6] text-muted">{it.body}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

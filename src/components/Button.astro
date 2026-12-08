@@ -7,8 +7,9 @@ interface Props {
 }
 const { href, variant = 'primary', size = 'lg', class: extra = '' } = Astro.props;
 
-/* Measured on the live site: primary is #E23C3C with white text, radius 6px,
-   15px/400, 47px tall; secondary is white with a hairline and the same box. */
+/* Measured on live: primary is #E23C3C with white text at radius 6, 15/400;
+   the secondary one is white with a RED hairline, not a grey one. Both carry
+   the site's own arrow file rather than a text character. */
 const base =
   'group inline-flex items-center justify-center gap-2 rounded-btn transition-[background-color,border-color,color] duration-200';
 
@@ -19,11 +20,20 @@ const sizes = {
 
 const variants = {
   primary: 'bg-cta text-on-cta hover:bg-cta-hover',
-  ghost: 'border border-line-strong bg-bg-raised text-ink hover:border-ink/40',
+  ghost: 'border border-cta bg-bg-raised text-ink hover:bg-cta hover:text-on-cta',
 };
+
+const arrow = variant === 'primary' ? '/live/ui/arrow-white-new.svg' : '/live/ui/arrow-black-new.svg';
 ---
 
 <a href={href} class={`${base} ${sizes[size]} ${variants[variant]} ${extra}`}>
   <slot />
-  <span class="text-[0.85em] transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">&#8599;</span>
+  <img
+    src={arrow}
+    alt=""
+    width="20"
+    height="16"
+    aria-hidden="true"
+    class="h-4 w-5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+  />
 </a>

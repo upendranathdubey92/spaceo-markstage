@@ -8,6 +8,7 @@ import CtaBanner from '../components/CtaBanner.astro';
 import CaseStudies from '../components/v2/WorkScroller.astro';
 import Testimonials from '../components/Testimonials.astro';
 import CardGrid from '../components/CardGrid.astro';
+import Accordion from '../components/Accordion.astro';
 import ClientLogos from '../components/ClientLogos.astro';
 import Partners from '../components/Partners.astro';
 import Industries from '../components/Industries.astro';
@@ -174,8 +175,7 @@ const faqSchema = {
     <KeyStats />
 
     <CtaBanner
-      eyebrow="Got a Business Idea?"
-      title="Ready to Take it Digital?"
+      title="Got a Business Idea?<br />Ready to Take it Digital?"
       body="We build powerful software, mobile, web, and AI solutions designed to solve real business challenges. Our team brings the right technical expertise to create secure, scalable, and high-performing digital experiences."
       cta="Book a Free Consultation"
     />
@@ -186,21 +186,19 @@ const faqSchema = {
     <Solutions />
 
     <CtaBanner
-      eyebrow="Cost Calculator"
       title="Calculate Your Software Development Cost"
       body="Get a personalized cost estimate based on your project requirements. Enter a few details to see your estimated development cost instantly."
       cta="Calculate the Cost"
       href="/contact-us/"
     />
 
-    <CardGrid
+    <Accordion
       id="applied-ai"
-      index="08"
+      band
       eyebrow="Integrates AI"
       title="How Space-O Technologies Integrates AI and Emerging Technologies"
       lede="We design and build custom AI-driven solutions that solve real business problems, from automating workflows to analyzing data and improving decision-making."
-      cards={aiCards}
-      columns={2}
+      items={aiCards}
     />
 
     <section class="border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]">
@@ -211,38 +209,34 @@ const faqSchema = {
 
     <WhyUs />
 
-    <CardGrid
+    <Awards />
+
+    <Accordion
       id="responsible-ai"
-      invert
-      index="10"
-      eyebrow="Responsible AI Framework"
+      eyebrow="Responsible AI"
       title="Responsible AI, Built for Enterprise Scrutiny"
       lede="Production AI demands more than a working model. Every AI system we ship is engineered for data privacy, regulatory compliance, and ongoing safety: by default, not as an add-on."
-      cards={responsibleAiCards}
-      columns={2}
+      items={responsibleAiCards}
     />
 
     <CardGrid
       id="process"
       timeline
       index="11"
-      eyebrow="Our Process"
       title="Our Framework for Building Scalable Software"
       lede="We bring together product discovery, technical architecture, development, testing, and deployment to create software that performs beyond launch. Every stage is aligned with your business requirements, technical priorities, user needs, and long-term growth plans."
       cards={processCards}
     />
 
-    <CardGrid
+    <Accordion
       id="engagement"
-      index="12"
-      eyebrow="Choose What Fits Your Project"
+      band
+      eyebrow="Engagement Models"
       title="Engagement Models We Offer"
       lede="Choose the engagement model that fits your project needs. Whether you need a dedicated team, extra developers, or a fixed-cost solution for a well-defined scope, we have a model that works for you."
-      cards={engagementCards}
+      items={engagementCards}
       columns={2}
     />
-
-    <Awards />
     <HireDevelopers />
     <Industries />
     <TechStack />

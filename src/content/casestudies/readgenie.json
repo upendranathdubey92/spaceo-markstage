@@ -1,11 +1,11 @@
 {
-  "title": "ReadGenie",
+  "title": "ReadGenie: AI-Powered Image-to-Text & Smart Reading Assistant",
   "order": 3,
   "code": "READGENIE",
   "sector": "Consumer iOS",
-  "sub": "AI-Powered Image-to-Text & Smart Reading Assistant",
+  "sub": "",
   "figure": null,
-  "body": "OCR plus GPT-3.5 to convert images into text, summarise key information and generate content — for students, professionals and heavy readers.",
+  "body": "ReadGenie is an AI-powered iOS app that uses OCR and GPT-3.5 to convert images into text, summarize key information, and generate new content effortlessly. Designed for students, professionals, and avid readers, it simplifies reading, boosts productivity, and helps users quickly extract, understand, and organize information.",
   "stack": [
     "OCR",
     "GPT-3.5",

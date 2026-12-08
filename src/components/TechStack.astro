@@ -5,21 +5,24 @@ import { techStack } from '../lib/content';
 
 <section id="stack" class="band-invert border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]">
   <div class="mx-auto max-w-[1320px] px-[15px]">
-    <SectionHead
-      index="15"
-      eyebrow="Proven Technologies"
-      title="Technology Stack We Use to Develop Custom Software"
-      lede="Being a software development company, we bring proven technologies together to create solutions aligned with your performance, scalability, and security requirements."
-    />
+    <div class="grid gap-8 lg:grid-cols-2" data-reveal>
+      <div>
+        <h2 class="t-section text-ink">Technology Stack We Use to Develop Custom Software</h2>
+      </div>
+      <p class="self-end text-[16px] leading-[1.6] text-muted">
+        Being a software development company, we bring proven technologies together to create
+        solutions aligned with your performance, scalability, and security requirements.
+      </p>
+    </div>
 
     <div class="mt-10 flex flex-col" data-reveal-group>
       {
         techStack.map((g) => (
           <div class="border-b border-line py-5 lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-8" data-reveal>
             <h3 class="text-[20px] font-medium leading-[1.5] text-muted">{g.heading}</h3>
-            <ul class="mt-4 flex flex-wrap gap-x-8 gap-y-3 lg:mt-0">
+            <ul class="mt-4 flex flex-wrap gap-3 lg:mt-0">
               {g.items.map((i) => (
-                <li class="flex items-center gap-2 text-[15px] text-muted">
+                <li class="flex items-center gap-2 rounded-[6px] border border-[#e6e6e6] bg-white px-4 py-2.5 text-[15px] text-ink">
                   {i.icon && (
                     <img
                       src={i.icon}

@@ -14,15 +14,15 @@ const stats = [
 <section id="numbers" class="border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]">
   <div class="mx-auto max-w-[1320px] px-[15px]">
     <SectionHead
-      index="03"
+      eyebrow="Key Stats"
       title="Technology-Driven. Human-Powered. AI-Focused."
       lede="Years of experience. Thousands of successful projects. Businesses that continue to trust us. Explore the numbers that reflect our expertise, capabilities, and commitment to delivering software that drives business growth."
     />
 
-    <dl class="mt-10 grid grid-cols-2 gap-y-10 lg:grid-cols-4" data-reveal-group>
+    <dl class="mt-10 grid grid-cols-2 gap-[30px] lg:grid-cols-4" data-reveal-group>
       {
         stats.map(([v, l]) => (
-          <div class="px-[15px]" data-reveal>
+          <div class="border border-[#e6e6e6] p-6" data-reveal>
             <dt class="text-[40px] font-semibold leading-[1.2] text-ink" data-count={v}>
               {v}
             </dt>

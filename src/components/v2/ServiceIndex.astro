@@ -82,8 +82,8 @@ const services = [
   <div class="mx-auto max-w-[1320px] px-[15px]">
     <div class="grid gap-8 lg:grid-cols-2" data-reveal>
       <div>
-        <span class="numeral block select-none" aria-hidden="true">02</span>
-        <h2 class="t-section text-ink">Services We Offer to Power Your Business Growth</h2>
+        <span class="eyebrow">Our Services</span>
+        <h2 class="t-section mt-4 text-ink">Services We Offer to Power Your Business Growth</h2>
       </div>
       <div class="flex flex-col items-start justify-end gap-6">
         <p class="text-[16px] leading-[1.6] text-muted">
@@ -110,7 +110,7 @@ const services = [
               aria-controls={`panel-${s.id}`}
               aria-selected={i === 0 ? 'true' : 'false'}
               data-tab={s.id}
-              class="shrink-0 cursor-pointer whitespace-nowrap border-b border-[#e6e6e6] px-6 py-6 text-left text-[16px] leading-[1.4] text-muted transition-colors last:border-b-0 hover:text-ink aria-selected:font-medium aria-selected:text-ink lg:w-full lg:whitespace-normal"
+              class="service-tab shrink-0 cursor-pointer whitespace-nowrap border-b border-[#e6e6e6] px-6 py-6 text-left text-[16px] leading-[1.4] text-muted transition-colors last:border-b-0 hover:text-ink aria-selected:text-ink lg:w-full lg:whitespace-normal"
             >
               {s.tab}
             </button>

@@ -16,13 +16,9 @@ const centered = align === 'center';
 
 <div class={centered ? 'mx-auto max-w-[740px] text-center' : 'max-w-[740px]'}>
   {
-    (index || eyebrow) && (
+    eyebrow && (
       <div class={`flex items-center gap-3 ${centered ? 'justify-center' : ''}`} data-reveal>
-        {index && (
-          <span class="numeral select-none" aria-hidden="true">
-            {index}
-          </span>
-        )}
+        
         {eyebrow && <span class="eyebrow">{eyebrow}</span>}
       </div>
     )
