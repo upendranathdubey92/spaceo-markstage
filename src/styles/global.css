@@ -384,8 +384,8 @@ main > section[id] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 3.5rem;
+  height: 3.5rem;
   border-radius: 999px;
   border: 1px solid var(--app-line-strong);
   color: var(--app-accent-text);
@@ -476,7 +476,7 @@ a:hover .icon-chip {
 
 .h-scroll > * {
   scroll-snap-align: start;
-  flex: 0 0 min(86vw, 430px);
+  flex: 0 0 min(86vw, 470px);
   background: var(--app-bg);
 }
 
@@ -528,4 +528,59 @@ a:hover .icon-chip {
   .v2-row:hover {
     padding-left: 0;
   }
+}
+
+
+/* ---------------------------------------------------------------------------
+   Work rail controls and the card media
+---------------------------------------------------------------------------- */
+.rail-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--app-line-strong);
+  color: var(--app-ink);
+  background: var(--app-bg);
+  transition:
+    background-color 0.25s var(--ease-out-expo),
+    border-color 0.25s var(--ease-out-expo),
+    opacity 0.25s var(--ease-out-expo);
+}
+
+.rail-btn:hover:not(:disabled) {
+  background: var(--brand-green);
+  border-color: var(--brand-green);
+  color: var(--brand-dark);
+}
+
+.rail-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.rail-progress {
+  height: 2px;
+  background: var(--app-line);
+  overflow: hidden;
+}
+
+.rail-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--brand-green);
+  transform-origin: left;
+  transition: transform 0.25s var(--ease-out-expo);
+}
+
+/* a case study's screenshot, cropped to a stable ratio */
+.shot {
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  object-fit: cover;
+  background: var(--app-bg-raised);
+  border-radius: 14px;
+  border: 1px solid var(--app-line);
 }

@@ -1,6 +1,7 @@
 ---
 import Button from '../Button.astro';
 import Contours from './Contours.astro';
+import HeroBoard from '../HeroBoard.astro';
 ---
 
 <section class="relative overflow-hidden pb-20 pt-12 lg:pb-28 lg:pt-20">
@@ -23,36 +24,44 @@ import Contours from './Contours.astro';
         AI-Powered <span class="text-accent">Software Development</span> Company
       </h1>
 
-    <div class="mt-14 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
-      <p class="max-w-lg text-pretty text-[17px] leading-relaxed text-muted" data-reveal>
-        Space-O Technologies delivers AI-powered custom software development for startups,
-        enterprises, and global brands. We build scalable software solutions that streamline
-        operations, improve decision-making, and accelerate business growth through AI and modern
-        engineering. Trusted by 1,200+ clients since 2010, including Nike, McAfee, Toshiba, and HP.
-      </p>
+    <div class="mt-14 grid items-start gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16">
+      <div>
+        <p class="max-w-xl text-pretty text-[17px] leading-relaxed text-muted" data-reveal>
+          Space-O Technologies delivers AI-powered custom software development for startups,
+          enterprises, and global brands. We build scalable software solutions that streamline
+          operations, improve decision-making, and accelerate business growth through AI and modern
+          engineering. Trusted by 1,200+ clients since 2010, including Nike, McAfee, Toshiba, and HP.
+        </p>
 
-      <div class="flex flex-col gap-6" data-reveal>
-        <div class="flex flex-wrap items-center gap-3">
+        <div class="mt-9 flex flex-wrap items-center gap-3" data-reveal>
           <Button href="/contact/">Book a strategy call</Button>
           <Button href="/our-work/" variant="ghost">See the work</Button>
         </div>
-        <dl class="grid grid-cols-3 gap-px bg-line">
+
+        {/* each figure sits in its own cell with matching padding, so the
+            dividers line up instead of hugging one side */}
+        <dl
+          class="mt-10 grid grid-cols-3 gap-px overflow-hidden rounded-panel border border-line bg-line"
+          data-reveal-group
+        >
           {
             [
               ['16+', 'Years'],
               ['50+', 'AI systems live'],
               ['05', 'Unicorns built'],
             ].map(([v, l]) => (
-              <div class="bg-bg py-4 pr-4">
-                <dt class="font-display text-2xl font-medium tracking-tight text-ink" data-count={v}>
+              <div class="bg-bg px-5 py-5" data-reveal>
+                <dt class="font-display text-3xl font-medium tracking-tight text-ink" data-count={v}>
                   {v}
                 </dt>
-                <dd class="t-label mt-1.5 text-soft">{l}</dd>
+                <dd class="t-label mt-2 text-soft">{l}</dd>
               </div>
             ))
           }
         </dl>
       </div>
+
+      <HeroBoard />
     </div>
   </div>
 </section>

@@ -53,7 +53,7 @@ const cols = columns === 2 ? 'lg:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3';
                 <div class="flex items-center gap-4">
                   <span class="icon-chip relative z-10 shrink-0 bg-bg">
                     {c.icon ? (
-                      <Icon name={c.icon} class="h-[18px] w-[18px]" draw />
+                      <Icon name={c.icon} class="h-6 w-6" draw />
                     ) : (
                       <span class="t-label">{c.step ?? String(i + 1).padStart(2, '0')}</span>
                     )}
@@ -82,7 +82,7 @@ const cols = columns === 2 ? 'lg:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3';
               <div class="flex items-center justify-between gap-4">
                 {c.icon ? (
                   <span class="icon-chip">
-                    <Icon name={c.icon} class="h-[18px] w-[18px]" draw />
+                    <Icon name={c.icon} class="h-6 w-6" draw />
                   </span>
                 ) : (
                   <span />

@@ -1,6 +1,9 @@
 ---
 import Logo from './Logo.astro';
+import Button from './Button.astro';
+import Offices from './Offices.astro';
 import { navigation } from '../lib/content';
+
 const columns = [
   { heading: 'Services', links: navigation.footer.services },
   { heading: 'Hire', links: navigation.footer.hire },
@@ -11,15 +14,131 @@ const columns = [
 const year = new Date().getFullYear();
 ---
 
-<footer class="relative overflow-hidden pt-20">
-  <div class="mx-auto max-w-[1360px] px-5 lg:px-8">
+<footer class="relative overflow-hidden border-t border-line">
+  {/* a short form here, with the full one on /contact/ */}
+  <section class="border-b border-line bg-bg py-16 lg:py-20">
+    <div class="mx-auto max-w-[1360px] px-5 lg:px-8">
+      <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
+        <div>
+          <p class="t-label text-accent" data-reveal>Start here</p>
+          <h2 class="t-section mt-5 max-w-[18ch] text-ink" data-reveal>
+            Talk to us and get your project moving
+          </h2>
+          <p class="mt-6 max-w-md text-pretty text-[15px] leading-relaxed text-muted" data-reveal>
+            A 30-minute consultation with an engineer, not a salesperson. All projects are secured
+            by NDA, and we reply within two business days.
+          </p>
+        </div>
+
+        <form
+          id="footer-form"
+          method="POST"
+          action="/markstage/forms/contact"
+          class="rounded-panel border border-line-strong bg-bg-raised p-6 lg:p-8"
+          novalidate
+          data-reveal
+        >
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="block">
+              <span class="t-label text-soft">Name <span class="text-accent">*</span></span>
+              <input
+                type="text"
+                name="name"
+                required
+                maxlength="100"
+                autocomplete="name"
+                placeholder="Your name"
+                class="mt-2 w-full rounded-xl border border-line bg-bg px-4 py-3 text-[15px] text-ink outline-none transition-colors placeholder:text-soft focus:border-brand"
+              />
+            </label>
+            <label class="block">
+              <span class="t-label text-soft">Email <span class="text-accent">*</span></span>
+              <input
+                type="email"
+                name="email"
+                required
+                autocomplete="email"
+                placeholder="you@company.com"
+                class="mt-2 w-full rounded-xl border border-line bg-bg px-4 py-3 text-[15px] text-ink outline-none transition-colors placeholder:text-soft focus:border-brand"
+              />
+            </label>
+          </div>
+
+          <label class="mt-4 block">
+            <span class="t-label text-soft">Phone <span class="text-accent">*</span></span>
+            <input
+              type="tel"
+              name="phone"
+              required
+              autocomplete="tel"
+              placeholder="+1 555 000 0000"
+              class="mt-2 w-full rounded-xl border border-line bg-bg px-4 py-3 text-[15px] text-ink outline-none transition-colors placeholder:text-soft focus:border-brand"
+            />
+          </label>
+
+          <label class="mt-4 block">
+            <span class="t-label text-soft">Brief <span class="text-accent">*</span></span>
+            <textarea
+              name="brief"
+              required
+              minlength="14"
+              rows="3"
+              placeholder="What are you building, and what is in the way?"
+              class="mt-2 w-full resize-y rounded-xl border border-line bg-bg px-4 py-3 text-[15px] leading-relaxed text-ink outline-none transition-colors placeholder:text-soft focus:border-brand"
+            ></textarea>
+          </label>
+
+          <div class="absolute h-px w-px overflow-hidden" aria-hidden="true">
+            <label>Website<input type="text" name="hp_website" tabindex="-1" autocomplete="off" /></label>
+          </div>
+          <input type="hidden" name="started" value="" />
+          <input type="hidden" name="pageUrl" value="" />
+
+          <div class="mt-6 flex flex-wrap items-center gap-4">
+            <button
+              type="submit"
+              class="inline-flex items-center justify-center gap-2.5 rounded-full bg-brand px-6 py-3 text-sm font-medium text-on-brand transition-colors hover:bg-brand-bright active:scale-[0.97]"
+            >
+              Send the brief
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+            <a href="/contact/" class="t-label text-muted transition-colors hover:text-ink">
+              Or open the full form &rarr;
+            </a>
+          </div>
+
+          <p
+            id="footer-form-note"
+            hidden
+            role="status"
+            class="mt-4 rounded-xl border border-line-strong px-4 py-3 text-[13px] text-muted"
+          >
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  {/* the four real offices, each with its city drawn */}
+  <section class="border-b border-line bg-bg py-16 lg:py-20">
+    <div class="mx-auto max-w-[1360px] px-5 lg:px-8">
+      <h2 class="t-label text-soft" data-reveal>Our Offices</h2>
+      <div class="mt-8">
+        <Offices compact />
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-[1360px] px-5 pt-16 lg:px-8">
     <div class="grid gap-14 lg:grid-cols-[1.3fr_repeat(4,minmax(0,1fr))] lg:gap-10">
       <div>
         <Logo />
         <p class="mt-6 max-w-xs text-pretty text-[14px] leading-relaxed text-muted">
           AI-powered custom software, mobile, web, and AI solutions. Building since 2010.
         </p>
-        <p class="t-label mt-7 text-soft">Ahmedabad · Toronto · Austin</p>
+        <div class="mt-7">
+          <Button href="/contact/" size="md">Start a project</Button>
+        </div>
       </div>
 
       {
@@ -52,3 +171,43 @@ const year = new Date().getFullYear();
     </div>
   </div>
 </footer>
+
+<script>
+  const form = document.getElementById('footer-form') as HTMLFormElement | null;
+  const note = document.getElementById('footer-form-note') as HTMLParagraphElement | null;
+
+  if (form && note) {
+    const started = form.querySelector<HTMLInputElement>('[name="started"]');
+    const pageUrl = form.querySelector<HTMLInputElement>('[name="pageUrl"]');
+    if (started) started.value = String(Date.now());
+    if (pageUrl) pageUrl.value = location.href;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      if (btn) btn.disabled = true;
+      note.hidden = false;
+      note.textContent = 'Sending…';
+
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+        if (res.ok) {
+          location.href = '/thank-you/';
+          return;
+        }
+        note.textContent =
+          res.status === 404
+            ? 'This form is not connected yet — it posts to the Markstage server, which is not running for this site.'
+            : `The server refused the message (HTTP ${res.status}). Please use the full form instead.`;
+      } catch {
+        note.textContent = 'Could not reach the server. Check your connection and try again.';
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    });
+  }
+</script>

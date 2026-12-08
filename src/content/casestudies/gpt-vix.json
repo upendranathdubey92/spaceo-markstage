@@ -10,5 +10,7 @@
     "OpenAI",
     "Whisper",
     "Synthesia"
-  ]
+  ],
+  "image": "/work/gpt-vix.jpg",
+  "imageAlt": "GPT Vix — AI recruitment platform"
 }

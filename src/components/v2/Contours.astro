@@ -3,11 +3,11 @@
    stay evenly spaced. Each band draws itself on load and drifts on scroll. */
 const W = 1200;
 const H = 620;
-const BANDS = 11;
+const BANDS = 6;
 
 function contour(i: number) {
-  const base = 90 + i * 46;
-  const amp = 26 + i * 3.4;
+  const base = 110 + i * 82;
+  const amp = 20 + i * 4;
   const freq = 1.6 + i * 0.1;
   const phase = i * 0.55;
   const pts: string[] = [];
@@ -24,7 +24,7 @@ const bands = Array.from({ length: BANDS }, (_, i) => contour(i));
 
 <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
   <svg
-    class="absolute inset-0 h-full w-full"
+    class="absolute inset-0 h-full w-full [mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,.35)_38%,black_70%)]"
     viewBox={`0 0 ${W} ${H}`}
     preserveAspectRatio="xMidYMid slice"
     fill="none"
@@ -36,7 +36,7 @@ const bands = Array.from({ length: BANDS }, (_, i) => contour(i));
             d={d}
             stroke={i % 4 === 1 ? 'var(--brand-green)' : 'var(--app-line-strong)'}
             stroke-width={i % 4 === 1 ? 1.4 : 1}
-            opacity={i % 4 === 1 ? 0.55 : 0.4}
+            opacity={i % 3 === 1 ? 0.5 : 0.28}
             data-draw
           />
         </g>

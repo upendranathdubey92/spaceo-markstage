@@ -10,5 +10,7 @@
     "OCR",
     "GPT-3.5",
     "iOS"
-  ]
+  ],
+  "image": "/work/readgenie.jpg",
+  "imageAlt": "ReadGenie — Image-to-text reading assistant"
 }
