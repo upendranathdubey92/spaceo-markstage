@@ -32,6 +32,48 @@ export default defineConfig({
       dir: 'src/content/offices',
     },
     {
+      id: 'ratings',
+      label: 'Platform ratings',
+      format: 'json',
+      dir: 'src/content/ratings',
+      url: '/#ratings',
+    },
+    {
+      id: 'solutions',
+      label: 'Solutions',
+      format: 'json',
+      dir: 'src/content/solutions',
+      url: '/#solutions',
+    },
+    {
+      id: 'whyus',
+      label: 'Why us',
+      format: 'json',
+      dir: 'src/content/whyus',
+      url: '/#why-us',
+    },
+    {
+      id: 'awards',
+      label: 'Awards',
+      format: 'json',
+      dir: 'src/content/awards',
+      url: '/#awards',
+    },
+    {
+      id: 'industries',
+      label: 'Industries',
+      format: 'json',
+      dir: 'src/content/industries',
+      url: '/#sectors',
+    },
+    {
+      id: 'techstack',
+      label: 'Tech stack',
+      format: 'json',
+      dir: 'src/content/techstack',
+      url: '/#stack',
+    },
+    {
       // the id `navigation` is special: it gives the editor a Site menus screen
       id: 'navigation',
       label: 'Site menus',
