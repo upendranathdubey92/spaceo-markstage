@@ -463,6 +463,7 @@ a:hover .icon-chip {
 /* horizontal scroller */
 .h-scroll {
   display: flex;
+  cursor: grab;
   gap: 1px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
@@ -470,8 +471,17 @@ a:hover .icon-chip {
   scrollbar-width: none;
 }
 
+.h-scroll:active {
+  cursor: grabbing;
+}
+
 .h-scroll::-webkit-scrollbar {
   display: none;
+}
+
+.h-scroll img {
+  -webkit-user-drag: none;
+  user-select: none;
 }
 
 .h-scroll > * {
@@ -554,6 +564,12 @@ a:hover .icon-chip {
   background: var(--brand-green);
   border-color: var(--brand-green);
   color: var(--brand-dark);
+}
+
+/* 44px beside the heading was too easy to miss */
+.rail-btn--lg {
+  width: 3.25rem;
+  height: 3.25rem;
 }
 
 .rail-btn:disabled {

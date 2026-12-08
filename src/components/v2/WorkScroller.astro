@@ -10,28 +10,28 @@ import { caseStudies as projects } from '../../lib/content';
         <h2 class="t-section text-ink">Our Software Development Projects &amp; Case Studies</h2>
       </div>
 
-      {/* the rail was scrollable but gave no sign of it: no controls, no hint */}
       <div class="flex items-center gap-3">
+        <span class="t-label hidden text-soft sm:inline">Drag or use the arrows</span>
         <button
           type="button"
-          class="rail-btn"
+          class="rail-btn rail-btn--lg"
           data-rail-prev
           aria-controls="work-rail"
           aria-label="Previous projects"
         >
-          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8"
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M15 18l-6-6 6-6" />
           </svg>
         </button>
         <button
           type="button"
-          class="rail-btn"
+          class="rail-btn rail-btn--lg"
           data-rail-next
           aria-controls="work-rail"
           aria-label="Next projects"
         >
-          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8"
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9 6l6 6-6 6" />
           </svg>
@@ -133,6 +133,58 @@ import { caseStudies as projects } from '../../lib/content';
       if (e.key === 'ArrowRight') { e.preventDefault(); rail.scrollBy({ left: step(), behavior: 'smooth' }); }
       if (e.key === 'ArrowLeft') { e.preventDefault(); rail.scrollBy({ left: -step(), behavior: 'smooth' }); }
     });
+
+    // drag to scroll, so the rail responds to the gesture people try first
+    let down = false;
+    let startX = 0;
+    let startLeft = 0;
+
+    let moved = false;
+
+    // without this the browser starts its own image drag and swallows pointermove
+    rail.addEventListener('dragstart', (e) => e.preventDefault());
+
+    rail.addEventListener('pointerdown', (e) => {
+      down = true;
+      moved = false;
+      startX = e.clientX;
+      startLeft = rail.scrollLeft;
+      rail.style.cursor = 'grabbing';
+      rail.style.scrollSnapType = 'none';
+    });
+
+    // a drag that ends on a card must not also follow its link
+    rail.addEventListener('click', (e) => {
+      if (moved) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+
+    // settle onto the nearest card first: restoring snap mid-drag yanks it back
+    const end = () => {
+      if (!down) return;
+      down = false;
+      rail.style.cursor = '';
+      const s = step();
+      const target = Math.round(rail.scrollLeft / s) * s;
+      rail.scrollTo({ left: target, behavior: 'smooth' });
+      window.setTimeout(() => {
+        rail.style.scrollSnapType = '';
+        sync();
+      }, 420);
+    };
+
+    rail.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 4) moved = true;
+      rail.scrollLeft = startLeft - dx;
+    });
+
+    rail.addEventListener('pointerup', end);
+    rail.addEventListener('pointerleave', end);
+    rail.addEventListener('pointercancel', end);
 
     sync();
   }
