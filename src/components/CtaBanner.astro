@@ -11,17 +11,11 @@ interface Props {
 const { eyebrow, title, body, cta, href = '/contact-us/' } = Astro.props;
 ---
 
-<section class="band-invert relative overflow-hidden border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]">
-  <div class="rule-grid absolute inset-0 opacity-50" aria-hidden="true"></div>
-  <div
-    class="pointer-events-none absolute left-1/2 top-1/2 h-[30rem] w-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-[0.12]"
-    style="background: radial-gradient(circle, var(--brand-green) 0%, transparent 65%)"
-    aria-hidden="true"
-  >
-  </div>
+<section class="band relative overflow-hidden border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]">
+  
 
-  <div class="relative mx-auto max-w-[1320px] px-5 text-center lg:px-8">
-    {eyebrow && <p class="t-label text-accent" data-reveal>{eyebrow}</p>}
+  <div class="relative mx-auto max-w-[1320px] px-[15px] text-center">
+    {eyebrow && <p data-reveal><span class="eyebrow">{eyebrow}</span></p>}
     <h2 class="t-section mx-auto mt-6 max-w-[20ch] text-ink" data-reveal>{title}</h2>
     <p class="mx-auto mt-6 max-w-xl text-[16px] leading-[1.6] text-muted" data-reveal>
       {body}

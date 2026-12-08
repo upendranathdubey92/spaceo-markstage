@@ -39,67 +39,35 @@ const cols = columns === 2 ? 'lg:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3';
 
 <section
   id={id}
-  class={`${invert ? 'band-invert ' : ''}border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]`}
+  class={`${invert ? 'band ' : ''}border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]`}
 >
   <div class="mx-auto max-w-[1320px] px-[15px]">
-    <SectionHead index={index} eyebrow={eyebrow} title={title} lede={lede} />
+    <div class="grid gap-8 lg:grid-cols-2">
+      <div>
+        {index && <span class="numeral block select-none" aria-hidden="true">{index}</span>}
+        <h2 class="t-section text-ink" data-reveal><Fragment set:html={title} /></h2>
+      </div>
+      {lede && (
+        <p class="self-end text-[16px] leading-[1.6] text-muted" data-reveal>{lede}</p>
+      )}
+    </div>
 
-    {
-      timeline ? (
-        <div class="mt-10" data-reveal-group>
-          <div class="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            {cards.map((c, i) => (
-              <div class="group relative" data-reveal>
-                <div class="flex items-center gap-4">
-                  <span class="icon-chip relative z-10 shrink-0 bg-bg">
-                    {c.icon ? (
-                      <Icon name={c.icon} class="h-6 w-6" draw />
-                    ) : (
-                      <span class="t-label">{c.step ?? String(i + 1).padStart(2, '0')}</span>
-                    )}
-                  </span>
-                  <span class="t-label text-accent">
-                    {c.step ?? String(i + 1).padStart(2, '0')}
-                  </span>
-                  <span class="h-px grow bg-line" aria-hidden="true" />
-                </div>
-
-                <h3 class="mt-6 text-[22px] font-semibold leading-[1.4] text-ink">
-                  {c.title}
-                </h3>
-                <p class="mt-3 text-[15px] leading-[1.6] text-muted">{c.body}</p>
-              </div>
-            ))}
+    {/* live draws every card the same way: a hairline box, the step number
+        grey at the top right, then the title and the body */}
+    <div class={`mt-10 grid gap-[30px] ${cols}`} data-reveal-group>
+      {cards.map((c, i) => (
+        <div class="border border-[#e6e6e6] p-6" data-reveal>
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="text-[20px] font-semibold leading-[1.4] text-ink">{c.title}</h3>
+            {(timeline || c.step) && (
+              <span class="numeral shrink-0 select-none leading-none" aria-hidden="true">
+                {c.step ?? String(i + 1).padStart(2, '0')}
+              </span>
+            )}
           </div>
+          <p class="mt-3 text-[16px] leading-[1.6] text-muted">{c.body}</p>
         </div>
-      ) : (
-        <div
-          class={`mt-10 grid gap-[30px] ${cols}`}
-          data-reveal-group
-        >
-          {cards.map((c, i) => (
-            <div class="group flex flex-col border border-[#e6e6e6] p-6" data-reveal>
-              <div class="flex items-center justify-between gap-4">
-                {c.icon ? (
-                  <span class="icon-chip">
-                    <Icon name={c.icon} class="h-6 w-6" draw />
-                  </span>
-                ) : (
-                  <span />
-                )}
-                <span class="t-label text-accent">
-                  {c.step ?? String(i + 1).padStart(2, '0')}
-                </span>
-              </div>
-
-              <h3 class="mt-7 text-[20px] font-semibold leading-[1.4] text-ink">
-                {c.title}
-              </h3>
-              <p class="mt-4 text-[16px] leading-[1.6] text-muted">{c.body}</p>
-            </div>
-          ))}
-        </div>
-      )
-    }
+      ))}
+    </div>
   </div>
 </section>

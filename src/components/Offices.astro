@@ -27,7 +27,7 @@ const { compact = false } = Astro.props;
             decoding="async"
             class="h-6 w-9 shrink-0 rounded-[3px] border border-line object-cover"
           />
-          <span class="text-[20px] font-semibold leading-[1.4] text-ink">{o.country}</span>
+          <span data-country class="text-[20px] font-semibold leading-[1.4] text-ink">{o.country}</span>
           <img
             src={o.landmarkImage}
             alt=""

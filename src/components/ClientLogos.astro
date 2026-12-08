@@ -11,32 +11,34 @@ const clients = [
 ];
 ---
 
-<section id="scaled" class="band border-b border-line py-10 lg:pb-[60px] lg:pt-[60px]">
+<section id="scaled" class="band overflow-hidden border-b border-line py-10 lg:pb-[60px] lg:pt-[60px]">
   <div class="mx-auto max-w-[1320px] px-[15px]">
-    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
+    <div class="grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_auto]">
       <div>
-        <h2 class="t-section max-w-[20ch] text-ink" data-reveal>Businesses That Scaled With Us</h2>
-        <p class="mt-5 max-w-xl text-[16px] leading-[1.6] text-muted" data-reveal>
+        <h2 class="t-section text-ink" data-reveal>Businesses That Scaled With Us</h2>
+        <p class="mt-3 text-[16px] leading-[1.6] text-muted" data-reveal>
           We don&rsquo;t just build software. We build long-term partnerships &mdash; and our 97%
           client retention proves it.
         </p>
       </div>
-
       <div data-reveal>
         <Button href="/contact-us/" variant="ghost">Contact Us</Button>
       </div>
     </div>
+  </div>
 
-    <ul
-      class="mt-10 flex flex-wrap items-center justify-center gap-[30px]"
-      data-reveal-group
-    >
+  {/* live runs the logos as a marquee that bleeds past both edges */}
+  <div class="marquee mt-10" aria-label="Clients we have worked with">
+    <ul class="marquee__row">
       {
-        clients.map((c) => (
-          <li class="flex h-[105px] w-[200px] items-center justify-center rounded-[15px] bg-white p-[10px]" data-reveal>
+        [...clients, ...clients].map((c, i) => (
+          <li
+            class="flex h-[105px] w-[200px] shrink-0 items-center justify-center rounded-[15px] bg-white"
+            aria-hidden={i >= clients.length ? 'true' : undefined}
+          >
             <img
               src={c.src}
-              alt={c.name}
+              alt={i >= clients.length ? '' : c.name}
               height="40"
               loading="lazy"
               decoding="async"

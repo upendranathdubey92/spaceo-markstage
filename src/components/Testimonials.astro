@@ -1,8 +1,7 @@
 ---
-import SectionHead from './SectionHead.astro';
-
-/* Live section 06. Four project summaries, three of which carry a named review.
-   Quotes, bodies and summaries are the live site's own words. */
+/* Live section 06, drawn the way live draws it: a carousel of one card at a
+   time, the card in three parts — the project summary on #F6F8FB, the quote on
+   #D9E5F5, and a white score box. Every word is the live site's own. */
 const reviews = [
   {
     sector: 'Medical',
@@ -55,60 +54,96 @@ const reviews = [
 const scores = ['Quality', 'Schedule', 'Cost', 'Willing to Refer'];
 ---
 
-<section id="clients" class=" border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]">
+<section id="clients" class="border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]">
   <div class="mx-auto max-w-[1320px] px-[15px]">
-    <SectionHead index="06" eyebrow="Clients" title="Clients Love Space-O Technologies" />
+    <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+      <div>
+        <span class="numeral block select-none" aria-hidden="true">06</span>
+        <h2 class="t-section text-ink">Clients Love Space-O Technologies</h2>
+      </div>
 
-    <div class="mt-16 grid gap-6 lg:grid-cols-2" data-reveal-group>
+      <div class="flex items-center gap-2">
+        <button type="button" class="rail-btn" data-clients-prev aria-controls="clients-rail" aria-label="Previous review">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6" /></svg>
+        </button>
+        <button type="button" class="rail-btn rail-btn--next" data-clients-next aria-controls="clients-rail" aria-label="Next review">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="clients-rail" class="h-scroll mt-10" tabindex="0" role="group" aria-label="Client reviews, scrollable" data-reveal>
       {
         reviews.map((r) => (
-          <figure
-            class="flex flex-col bg-[#d9e5f5] p-[30px]"
-            data-reveal
-          >
-            <div class="t-label flex items-center justify-between gap-4 text-soft">
-              <span>{r.sector}</span>
-              {r.quote && (
-                <span class="flex items-center gap-1.5 text-accent">
-                  <span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>5.0
-                </span>
-              )}
+          <figure class="grid grid-cols-1 lg:grid-cols-[420px_minmax(0,1fr)]">
+            <div class="bg-band p-[30px]">
+              <img src="/live/testimonials/clutch-1.svg" alt="Clutch" width="120" height="34" class="h-[34px] w-auto" loading="lazy" decoding="async" />
+              <p class="mt-5 text-[16px] font-semibold text-ink">Project Summary</p>
+              <p class="mt-4 inline-block border border-[#e6e6e6] bg-white px-4 py-2 text-[14px] text-muted">{r.sector}</p>
+              <h3 class="mt-5 text-[20px] font-semibold leading-[1.4] text-ink">{r.project}</h3>
+              <p class="mt-3 text-[16px] leading-[1.6] text-muted">{r.summary}</p>
+              <a href="/our-work/" class="mt-5 inline-flex items-center gap-2 text-[16px] font-medium text-[#e23c3c] hover:underline">
+                View All <span aria-hidden="true">&rarr;</span>
+              </a>
             </div>
 
-            <h3 class="mt-6 text-[15px] font-medium leading-snug text-accent">{r.project}</h3>
-            <p class="mt-3 text-[16px] leading-[1.6] text-muted">{r.summary}</p>
+            <div class="grid grid-cols-1 gap-8 bg-[#d9e5f5] p-[30px] lg:grid-cols-[minmax(0,1fr)_250px]">
+              <div>
+                {r.quote ? (
+                  <blockquote class="text-[24px] font-semibold leading-[1.4] text-ink">&ldquo;{r.quote}&rdquo;</blockquote>
+                ) : (
+                  <p class="text-[24px] font-semibold leading-[1.4] text-ink">{r.project}</p>
+                )}
+                {r.body && <p class="mt-5 text-[16px] leading-[1.6] text-muted">{r.body}</p>}
+                {r.name && (
+                  <figcaption class="mt-7">
+                    <p class="text-[18px] font-semibold text-ink">{r.name}</p>
+                    <p class="mt-1 text-[16px] text-muted">{r.role}</p>
+                    <p class="mt-1 text-[16px] text-soft">{r.place}</p>
+                  </figcaption>
+                )}
+              </div>
 
-            {r.quote && (
-              <blockquote class="mt-7 text-pretty font-display text-[21px] font-medium leading-[1.3] tracking-tight text-ink">
-                {r.quote}
-              </blockquote>
-            )}
-
-            {r.body && (
-              <p class="mt-4 grow text-pretty text-[14px] leading-[1.75] text-muted">{r.body}</p>
-            )}
-
-            {r.name ? (
-              <figcaption class="mt-8 border-t border-line pt-6">
-                <p class="text-[15px] font-medium text-ink">{r.name}</p>
-                <p class="mt-1 text-[13px] text-muted">{r.role}</p>
-                <p class="t-label mt-2 text-soft">{r.place}</p>
-
-                <ul class="mt-5 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-4">
-                  {scores.map((s) => (
-                    <li class="t-label flex items-baseline justify-between gap-2 text-soft">
-                      {s}
-                      <span class="text-accent">5.0</span>
-                    </li>
-                  ))}
-                </ul>
-              </figcaption>
-            ) : (
-              <p class="t-label mt-auto border-t border-line pt-6 text-soft">Project summary</p>
-            )}
+              {r.quote && (
+                <div class="h-fit bg-white p-6 text-center">
+                  <p class="text-[54px] font-bold leading-none text-ink">5.0</p>
+                  <p class="mt-3 text-[20px] text-[#ffc107]" aria-hidden="true">&#9733; &#9733; &#9733; &#9733; &#9733;</p>
+                  <ul class="mt-5 space-y-3 border-t border-[#e6e6e6] pt-5 text-left">
+                    {scores.map((s) => (
+                      <li class="flex items-center justify-between gap-3 text-[16px] text-muted">
+                        {s}
+                        <span class="font-semibold text-ink">5.0</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
           </figure>
         ))
       }
     </div>
   </div>
 </section>
+
+<script>
+  const rail = document.getElementById('clients-rail');
+  const prev = document.querySelector<HTMLButtonElement>('[data-clients-prev]');
+  const next = document.querySelector<HTMLButtonElement>('[data-clients-next]');
+
+  if (rail && prev && next) {
+    const step = () => rail.querySelector('figure')?.getBoundingClientRect().width ?? rail.clientWidth;
+    const sync = () => {
+      const max = rail.scrollWidth - rail.clientWidth;
+      prev.disabled = rail.scrollLeft <= 2;
+      next.disabled = rail.scrollLeft >= max - 2;
+    };
+    prev.addEventListener('click', () => rail.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next.addEventListener('click', () => rail.scrollBy({ left: step(), behavior: 'smooth' }));
+    rail.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  }
+</script>
