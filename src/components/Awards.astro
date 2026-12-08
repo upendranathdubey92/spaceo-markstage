@@ -8,7 +8,7 @@ import { awards } from '../lib/content';
 ---
 
 <section id="awards" class="band-invert border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]">
-  <div class="mx-auto max-w-[1360px] px-5 lg:px-8">
+  <div class="mx-auto max-w-[1320px] px-4">
     <SectionHead
       index="13"
       eyebrow="Awards & Recognition"
@@ -17,12 +17,12 @@ import { awards } from '../lib/content';
     />
 
     <ul
-      class="mt-14 grid gap-px overflow-hidden rounded-panel border border-line bg-line sm:grid-cols-3"
+      class="mt-10 flex flex-wrap justify-center gap-[30px]"
       data-reveal-group
     >
       {
         awards.map((a) => (
-          <li class="flex items-center justify-center bg-bg p-8 lg:p-10" data-reveal>
+          <li class="flex w-[228px] items-center justify-center border border-[#e6e6e6] p-6" data-reveal>
             <img
               src={a.src}
               alt={a.alt}

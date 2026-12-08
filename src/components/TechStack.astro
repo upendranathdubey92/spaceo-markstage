@@ -4,7 +4,7 @@ import { techStack } from '../lib/content';
 ---
 
 <section id="stack" class="band-invert border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]">
-  <div class="mx-auto max-w-[1360px] px-5 lg:px-8">
+  <div class="mx-auto max-w-[1320px] px-4">
     <SectionHead
       index="15"
       eyebrow="Proven Technologies"
@@ -12,17 +12,12 @@ import { techStack } from '../lib/content';
       lede="Being a software development company, we bring proven technologies together to create solutions aligned with your performance, scalability, and security requirements."
     />
 
-    <div class="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-16" data-reveal-group>
+    <div class="mt-10 flex flex-col" data-reveal-group>
       {
         techStack.map((g) => (
-          <div data-reveal>
-            <div class="flex items-center gap-3 border-b border-line pb-4">
-              <h3 class="t-label text-ink">{g.heading}</h3>
-              <span class="t-label ml-auto text-soft">
-                {String(g.items.length).padStart(2, '0')}
-              </span>
-            </div>
-            <ul class="mt-5 grid grid-cols-2 gap-x-5 gap-y-3">
+          <div class="border-b border-line py-5 lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-8" data-reveal>
+            <h3 class="text-[20px] font-medium leading-[1.5] text-muted">{g.heading}</h3>
+            <ul class="mt-4 flex flex-wrap gap-x-8 gap-y-3 lg:mt-0">
               {g.items.map((i) => (
                 <li class="flex items-center gap-2 text-[15px] text-muted">
                   {i.icon && (

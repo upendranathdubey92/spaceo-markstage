@@ -7,7 +7,7 @@ import { ratings } from '../lib/content';
 ---
 
 <section id="ratings" class="border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]">
-  <div class="mx-auto max-w-[1360px] px-5 lg:px-8">
+  <div class="mx-auto max-w-[1320px] px-4">
     <SectionHead
       index="01"
       eyebrow="Industry Trust"
@@ -15,7 +15,7 @@ import { ratings } from '../lib/content';
       lede="Consistently top-rated by the clients we serve and the platforms that evaluate us — our ratings reflect 16+ years of delivering results."
     />
 
-    <ul class="mt-14 grid gap-px overflow-hidden rounded-panel border border-line bg-line sm:grid-cols-3" data-reveal-group>
+    <ul class="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-3" data-reveal-group>
       {
         ratings.map((r) => (
           <li class="flex flex-col items-center gap-4 bg-bg-raised p-8 text-center lg:p-10" data-reveal>

@@ -449,7 +449,7 @@ a:hover .icon-chip {
 
 .h-scroll > * {
   scroll-snap-align: start;
-  flex: 0 0 min(86vw, 470px);
+  flex: 0 0 100%;
   background: var(--app-bg);
 }
 

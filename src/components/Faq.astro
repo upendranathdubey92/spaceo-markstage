@@ -4,15 +4,15 @@ import { faqs } from '../lib/content';
 ---
 
 <section id="faq" class="border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]">
-  <div class="mx-auto max-w-[1360px] px-5 lg:px-8">
-    <div class="grid gap-12 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-20">
+  <div class="mx-auto max-w-[1320px] px-4">
+    <div>
       <SectionHead index="16" eyebrow="FAQs" title="Frequently Asked Questions" />
 
-      <div class="border-t border-line" data-reveal-group>
+      <div class="mt-10 border-t border-line" data-reveal-group>
         {
           faqs.map((f) => (
             <details class="group border-b border-line" data-reveal>
-              <summary class="flex cursor-pointer list-none items-start justify-between gap-8 py-6 text-left text-[16px] font-medium text-ink transition-colors hover:text-accent">
+              <summary class="flex cursor-pointer list-none items-start justify-between gap-8 py-6 text-left text-[22px] font-normal leading-[1.4] text-black transition-colors hover:text-[#e23c3c]">
                 {f.question}
                 <span
                   class="mt-1 shrink-0 text-accent transition-transform duration-300 group-open:rotate-45"
@@ -21,7 +21,7 @@ import { faqs } from '../lib/content';
                   +
                 </span>
               </summary>
-              <p class="max-w-2xl pb-7 text-pretty text-[14px] leading-relaxed text-muted">{f.answer}</p>
+              <p class="pb-7 text-[16px] leading-[1.6] text-muted">{f.answer}</p>
             </details>
           ))
         }
