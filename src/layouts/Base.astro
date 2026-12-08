@@ -235,43 +235,6 @@ const schemaNodes = [orgSchema, webPage, breadcrumbSchema, ...schema];
 
         // Count up to the number already in the DOM, preserving its formatting.
         const counters = () => {
-          document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
-            const raw = el.dataset.count ?? '';
-            const m = raw.match(/^([^\d]*)([\d,]+)(.*)$/);
-            if (!m) return;
-            const [, pre, digits, post] = m;
-            const target = parseInt(digits.replace(/,/g, ''), 10);
-            if (!Number.isFinite(target)) return;
-            const pad = digits.replace(/,/g, '').length;
-            const grouped = digits.includes(',');
-
-            const run = () => {
-              const dur = 1100;
-              const t0 = performance.now();
-              const tick = (now: number) => {
-                const p = Math.min((now - t0) / dur, 1);
-                const eased = 1 - Math.pow(1 - p, 3);
-                let v = String(Math.round(target * eased));
-                if (grouped) v = Number(v).toLocaleString('en-US');
-                else if (digits.startsWith('0')) v = v.padStart(pad, '0');
-                el.textContent = `${pre}${v}${post}`;
-                if (p < 1) requestAnimationFrame(tick);
-              };
-              requestAnimationFrame(tick);
-            };
-
-            const o = new IntersectionObserver(
-              (entries) => {
-                entries.forEach((e) => {
-                  if (!e.isIntersecting) return;
-                  run();
-                  o.unobserve(e.target);
-                });
-              },
-              { threshold: 0.6 }
-            );
-            o.observe(el);
-          });
         };
 
         const meters = () => {

@@ -3,9 +3,11 @@ interface Props {
   href: string;
   variant?: 'primary' | 'ghost';
   size?: 'md' | 'lg';
+  /** the two hero buttons carry no arrow on live */
+  arrow?: boolean;
   class?: string;
 }
-const { href, variant = 'primary', size = 'lg', class: extra = '' } = Astro.props;
+const { href, variant = 'primary', size = 'md', arrow = true, class: extra = '' } = Astro.props;
 
 /* Measured on live: primary is #E23C3C with white text at radius 6, 15/400;
    the secondary one is white with a RED hairline, not a grey one. Both carry
@@ -14,7 +16,7 @@ const base =
   'group inline-flex items-center justify-center gap-2 rounded-btn transition-[background-color,border-color,color] duration-200';
 
 const sizes = {
-  md: 'px-6 py-[11px] text-[15px]',
+  md: 'px-7 py-[12px] text-[15px]',
   lg: 'px-9 py-[15px] text-[15px]',
 };
 
@@ -23,17 +25,19 @@ const variants = {
   ghost: 'border border-cta bg-bg-raised text-ink hover:bg-cta hover:text-on-cta',
 };
 
-const arrow = variant === 'primary' ? '/live/ui/arrow-white-new.svg' : '/live/ui/arrow-black-new.svg';
+const arrowSrc = variant === 'primary' ? '/live/ui/arrow-white-new.svg' : '/live/ui/arrow-black-new.svg';
 ---
 
 <a href={href} class={`${base} ${sizes[size]} ${variants[variant]} ${extra}`}>
   <slot />
+  {arrow && (
   <img
-    src={arrow}
+    src={arrowSrc}
     alt=""
     width="20"
     height="16"
     aria-hidden="true"
     class="h-4 w-5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
   />
+  )}
 </a>

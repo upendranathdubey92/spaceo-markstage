@@ -681,3 +681,11 @@ a:hover .icon-chip {
   border-left: 0;
   border-top: 0;
 }
+
+/* the arrow stays with the last word, so a link that wraps keeps it */
+.link-arrow::after {
+  content: "⁠↗";
+  margin-left: 0.3em;
+  font-size: 0.8em;
+  white-space: nowrap;
+}

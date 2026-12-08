@@ -31,7 +31,7 @@ const stats = [
       {
         stats.map(([v, l], i) => (
           <div class={`px-4 py-3 ${i ? 'sm:border-l sm:border-line' : ''}`} data-reveal>
-            <dt class="t-metric text-[#403b3b]" data-count={v}>
+            <dt class="t-metric text-[#403b3b]">
               {v}
             </dt>
             <dd class="mt-2 text-[16px] leading-[1.4] text-[#1a1a1a]">{l}</dd>
@@ -41,8 +41,8 @@ const stats = [
     </dl>
 
     <div class="mt-8 flex flex-wrap items-center justify-center gap-4" data-reveal>
-      <Button href="/contact-us/">Book a Strategy Call</Button>
-      <Button href="/our-work/" variant="ghost">View Our Work</Button>
+      <Button href="/contact-us/" size="lg" arrow={false}>Book a Strategy Call</Button>
+      <Button href="/our-work/" variant="ghost" size="lg" arrow={false}>View Our Work</Button>
     </div>
   </div>
 </section>

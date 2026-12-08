@@ -1,5 +1,4 @@
 ---
-import SectionHead from '../SectionHead.astro';
 
 /* Live section 03: a lede and four plain stat blocks, 330x160 each.
    The figures and their labels are the live page's own. */
@@ -13,17 +12,23 @@ const stats = [
 
 <section id="numbers" class="border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]">
   <div class="mx-auto max-w-[1320px] px-[15px]">
-    <SectionHead
-      eyebrow="Key Stats"
-      title="Technology-Driven. Human-Powered. AI-Focused."
-      lede="Years of experience. Thousands of successful projects. Businesses that continue to trust us. Explore the numbers that reflect our expertise, capabilities, and commitment to delivering software that drives business growth."
-    />
+    <div class="grid gap-8 lg:grid-cols-2" data-reveal>
+      <div>
+        <span class="eyebrow">Key Stats</span>
+        <h2 class="t-section mt-4 text-ink">Technology-Driven. Human-Powered. AI-Focused.</h2>
+      </div>
+      <p class="self-end text-[16px] leading-[1.6] text-muted">
+        Years of experience. Thousands of successful projects. Businesses that continue to trust
+        us. Explore the numbers that reflect our expertise, capabilities, and commitment to
+        delivering software that drives business growth.
+      </p>
+    </div>
 
     <dl class="mt-10 grid grid-cols-2 gap-[30px] lg:grid-cols-4" data-reveal-group>
       {
         stats.map(([v, l]) => (
           <div class="border border-[#e6e6e6] p-6" data-reveal>
-            <dt class="text-[40px] font-semibold leading-[1.2] text-ink" data-count={v}>
+            <dt class="text-[40px] font-semibold leading-[1.2] text-ink">
               {v}
             </dt>
             <dd class="mt-2 text-[16px] leading-[1.6] text-muted">{l}</dd>
