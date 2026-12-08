@@ -1,68 +1,55 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
-   Palette is taken wholly from the official logo file
-   (public/logos/spaceo-logo.svg), which contains exactly two colours:
-     #A3C423  brand green
-     #1A1818  brand dark
-   Everything else is a tint, shade or alpha of those two. No third hue.
+   Every value below was read off the live site (its :root custom properties
+   and the computed styles of its own elements), so the page matches it.
+     --primary-color   #95B836   brand green
+     --secoundy-color  #E23C3C   the red every call to action uses
+     --red-color       #FC5454   the header button
+     body              Poppins on #fff, bands of #F6F8FB
 ---------------------------------------------------------------------------- */
 :root {
-  --brand-green: #a3c423;
-  --brand-green-strong: #b7d546;
-  /* green darkened until it is readable as TEXT on a light ground (5.2:1) */
-  --brand-green-ink: #5f7510;
+  --brand-green: #95b836;
+  --brand-green-strong: #a9d82a;
+  --brand-green-ink: #5a6e12;
   --brand-dark: #1a1818;
 
-  /* LIGHT — the default theme */
-  --app-bg: #f7f6f3;
+  --cta-red: #e23c3c;
+  --cta-red-bright: #fc5454;
+
+  /* LIGHT — matches the live site */
+  --app-bg: #ffffff;
   --app-bg-raised: #ffffff;
-  --app-ink: var(--brand-dark);
-  --app-muted: rgba(26, 24, 24, 0.68);
-  --app-soft: rgba(26, 24, 24, 0.68);
-  --app-faint: rgba(26, 24, 24, 0.3);
-  --app-line: rgba(26, 24, 24, 0.12);
-  --app-line-strong: rgba(26, 24, 24, 0.24);
-  --app-panel: rgba(255, 255, 255, 0.72);
+  --app-band: #f6f8fb;
+  --app-ink: #1a1818;
+  --app-muted: #2c2828;
+  --app-soft: #4a4a4a;
+  --app-faint: #cfcfcf;
+  --app-line: #f0f0f0;
+  --app-line-strong: #dddddd;
+  --app-panel: #ffffff;
 
   --app-accent: var(--brand-green);
   --app-accent-strong: var(--brand-green-strong);
   --app-accent-text: var(--brand-green-ink);
-  --app-accent-on: var(--brand-dark);
+  --app-accent-on: #ffffff;
 
-  --app-grain-opacity: 0.05;
+  --app-cta: var(--cta-red);
+  --app-cta-hover: var(--cta-red-bright);
+  --app-cta-on: #ffffff;
+
+  --app-card-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+
+  --app-grain-opacity: 0;
   --app-grain-blend: multiply;
-  --app-glow-opacity: 0.14;
+  --app-glow-opacity: 0;
   --app-logo-invert: 0;
 }
 
-[data-theme="dark"] {
-  --app-bg: #0b0a0a;
-  --app-bg-raised: #131111;
-  --app-ink: #f4f2ee;
-  --app-muted: rgba(244, 242, 238, 0.64);
-  --app-soft: rgba(244, 242, 238, 0.62);
-  --app-faint: rgba(244, 242, 238, 0.2);
-  --app-line: rgba(244, 242, 238, 0.1);
-  --app-line-strong: rgba(244, 242, 238, 0.2);
-  --app-panel: rgba(19, 17, 17, 0.72);
-
-  /* on a dark ground the logo green is already readable, so use it raw */
-  --app-accent-text: var(--brand-green);
-  --app-accent-on: var(--brand-dark);
-
-  --app-grain-opacity: 0.15;
-  --app-grain-blend: overlay;
-  --app-glow-opacity: 0.12;
-  --app-logo-invert: 1;
-}
-
-/* `inline` keeps the var() reference in the output instead of resolving it at
-   build time — that is what lets the theme flip at runtime. */
 @theme inline {
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Poppins", ui-sans-serif, system-ui, sans-serif;
 
   --color-bg: var(--app-bg);
   --color-bg-raised: var(--app-bg-raised);
@@ -73,13 +60,18 @@
   --color-line: var(--app-line);
   --color-line-strong: var(--app-line-strong);
   --color-panel: var(--app-panel);
+  --color-band: var(--app-band);
+  --color-cta: var(--app-cta);
+  --color-cta-hover: var(--app-cta-hover);
+  --color-on-cta: var(--app-cta-on);
 
   --color-brand: var(--app-accent);
   --color-brand-bright: var(--app-accent-strong);
   --color-accent: var(--app-accent-text);
   --color-on-brand: var(--app-accent-on);
 
-  --radius-panel: 24px;
+  --radius-panel: 12px;
+  --radius-btn: 6px;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -90,11 +82,7 @@
     color-scheme: light;
   }
 
-  html[data-theme="dark"] {
-    color-scheme: dark;
-  }
-
-  body {
+    body {
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -111,46 +99,57 @@
 }
 
 @layer components {
+  /* live h1: 58px / 600 / line-height 69.6px, centred */
   .t-display {
     font-family: var(--font-display);
-    font-size: clamp(2.75rem, 7.2vw, 7rem);
-    line-height: 0.88;
-    letter-spacing: -0.055em;
-    font-weight: 500;
+    font-size: clamp(2rem, 4vw, 3.625rem);
+    line-height: 1.2;
+    letter-spacing: normal;
+    font-weight: 600;
     text-wrap: balance;
   }
 
+  /* live h2: 40px / 600 / line-height 50px */
   .t-section {
     font-family: var(--font-display);
-    font-size: clamp(2rem, 4vw, 3.5rem);
-    line-height: 0.95;
-    letter-spacing: -0.04em;
-    font-weight: 500;
+    font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+    line-height: 1.25;
+    letter-spacing: normal;
+    font-weight: 600;
     text-wrap: balance;
   }
 
+  /* live eyebrow: 14px / 400 in the brand green, no uppercase */
   .t-label {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--app-accent-text);
   }
 
+  /* live stat value: 30px / 700 / line-height 33px */
   .t-metric {
     font-family: var(--font-display);
-    font-size: clamp(2.5rem, 4vw, 3.75rem);
-    line-height: 1;
-    letter-spacing: -0.05em;
-    font-weight: 500;
+    font-size: 30px;
+    line-height: 1.1;
+    letter-spacing: normal;
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
   }
 
+  /* live card: white, 1px #f0f0f0, radius 12px, soft shadow */
   .panel {
     background: var(--app-panel);
     border: 1px solid var(--app-line);
     border-radius: var(--radius-panel);
-    backdrop-filter: blur(18px);
+    box-shadow: var(--app-card-shadow);
+  }
+
+  /* the alternating band the live page uses between white sections */
+  .band {
+    background: var(--app-band);
   }
 
   .rule-grid {
@@ -234,35 +233,9 @@
    the alternation survives the light/dark toggle. Re-scopes the same vars.
 ---------------------------------------------------------------------------- */
 .band-invert {
-  /* must re-declare colour: inherited colour is a COMPUTED value from body,
-     so re-scoping --app-ink alone does not reach elements without a text class */
-  color: var(--app-ink);
-  --app-bg: #0b0a0a;
-  --app-bg-raised: #131111;
-  --app-ink: #f4f2ee;
-  --app-muted: rgba(244, 242, 238, 0.64);
-  --app-soft: rgba(244, 242, 238, 0.62);
-  --app-faint: rgba(244, 242, 238, 0.2);
-  --app-line: rgba(244, 242, 238, 0.1);
-  --app-line-strong: rgba(244, 242, 238, 0.2);
-  --app-panel: rgba(19, 17, 17, 0.72);
-  --app-accent-text: var(--brand-green);
-  --app-logo-invert: 1;
+  background: var(--app-band);
 }
 
-[data-theme="dark"] .band-invert {
-  --app-bg: #f7f6f3;
-  --app-bg-raised: #ffffff;
-  --app-ink: var(--brand-dark);
-  --app-muted: rgba(26, 24, 24, 0.68);
-  --app-soft: rgba(26, 24, 24, 0.68);
-  --app-faint: rgba(26, 24, 24, 0.3);
-  --app-line: rgba(26, 24, 24, 0.12);
-  --app-line-strong: rgba(26, 24, 24, 0.24);
-  --app-panel: rgba(255, 255, 255, 0.72);
-  --app-accent-text: var(--brand-green-ink);
-  --app-logo-invert: 0;
-}
 
 /* Dotted rule used where two bands meet */
 .rule-dotted {

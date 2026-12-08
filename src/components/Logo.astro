@@ -2,34 +2,13 @@
 interface Props {
   class?: string;
 }
-const { class: cls = 'h-8 w-auto' } = Astro.props;
+const { class: cls = 'h-10 w-auto' } = Astro.props;
 ---
 
-{/* Two files rather than a CSS filter: the mark contains brand green that an
-    invert would destroy. Only one is ever visible. */}
-<span class="block">
-  <img
-    src="/logos/spaceo-logo.svg"
-    alt="Space-O Technologies"
-    width="139"
-    height="40"
-    class={`${cls} block dark-hide`}
-  />
-  <img
-    src="/logos/spaceo-logo-light.svg"
-    alt=""
-    aria-hidden="true"
-    width="139"
-    height="40"
-    class={`${cls} hidden dark-show`}
-  />
-</span>
-
-<style is:global>
-  [data-theme='dark'] .dark-hide {
-    display: none;
-  }
-  [data-theme='dark'] .dark-show {
-    display: block;
-  }
-</style>
+<img
+  src="/logos/spaceo-logo.svg"
+  alt="Space-O Technologies"
+  width="139"
+  height="40"
+  class={`${cls} block`}
+/>

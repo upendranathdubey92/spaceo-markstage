@@ -20,7 +20,6 @@ import HireDevelopers from '../components/HireDevelopers.astro';
 import Services from '../components/v2/ServiceIndex.astro';
 import Awards from '../components/Awards.astro';
 import Footer from '../components/Footer.astro';
-import ChapterNav from '../components/ChapterNav.astro';
 import PipelineDiagram from '../components/PipelineDiagram.astro';
 import StickyCta from '../components/StickyCta.astro';
 
@@ -132,24 +131,6 @@ const engagementCards = [
   },
 ];
 
-const chapters = [
-  { id: 'ratings', label: 'Recognition' },
-  { id: 'capabilities', label: 'Services' },
-  { id: 'numbers', label: 'Key stats' },
-  { id: 'work', label: 'Case studies' },
-  { id: 'clients', label: 'Clients' },
-  { id: 'solutions', label: 'Solutions' },
-  { id: 'applied-ai', label: 'AI' },
-  { id: 'why-us', label: 'Why us' },
-  { id: 'responsible-ai', label: 'Responsible AI' },
-  { id: 'process', label: 'Process' },
-  { id: 'engagement', label: 'Engagement' },
-  { id: 'awards', label: 'Awards' },
-  { id: 'hire', label: 'Hire' },
-  { id: 'sectors', label: 'Industries' },
-  { id: 'stack', label: 'Tech stack' },
-  { id: 'faq', label: 'FAQ' },
-];
 
 const title = 'AI-Powered Software Development Company | Space-O';
 const description =
@@ -185,7 +166,6 @@ const faqSchema = {
 
 <Base title={title} description={description} schema={[...serviceSchema, faqSchema]}>
   <Header />
-  <ChapterNav chapters={chapters} />
   <main id="main" tabindex="-1">
     <Hero />
     <ClientLogos />
@@ -223,7 +203,7 @@ const faqSchema = {
       columns={2}
     />
 
-    <section class="border-b border-line bg-bg py-16 lg:py-20">
+    <section class="border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]">
       <div class="mx-auto max-w-[1360px] px-5 lg:px-8">
         <PipelineDiagram />
       </div>

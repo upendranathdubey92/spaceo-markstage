@@ -1,66 +1,45 @@
 ---
 import Button from '../Button.astro';
-import Contours from './Contours.astro';
-import HeroBoard from '../HeroBoard.astro';
+
+/* The live hero, measured: a 1070px centred column; h1 58px/600 with a
+   69.6px line-height and 20px under it; lede 16px/400 with 32px under it;
+   then a white card 113px tall (radius 12, 1px #f0f0f0, shadow
+   0 4px 20px rgba(0,0,0,.06)) holding three stats; then the two buttons.
+   Section padding 140px top, 80px bottom. */
+const stats = [
+  ['50+', 'AI Systems Shipped to Production'],
+  ['30+', 'AI Engineers and Prompt Specialists'],
+  ['5', 'Unicorn Products Built'],
+];
 ---
 
-<section class="relative overflow-hidden pb-20 pt-12 lg:pb-28 lg:pt-20">
-  <Contours />
+<section class="relative bg-bg pb-14 pt-10 lg:pb-20 lg:pt-[76px]">
+  <div class="relative mx-auto max-w-[1110px] px-5 text-center">
+    <h1 class="t-display text-ink" data-reveal>AI-Powered Software Development Company</h1>
 
-  <div class="relative mx-auto max-w-[1360px] px-5 lg:px-8">
-    <div class="t-label flex flex-wrap items-center gap-x-6 gap-y-2 text-soft" data-reveal>
-      <span class="flex items-center gap-2">
-        <span class="h-1.5 w-1.5 rounded-full bg-brand"></span>
-        Est. 2010
-      </span>
-      <span>1,200+ clients</span>
-      <span class="hidden sm:inline">97% retention</span>
-    </div>
+    <p class="mt-5 text-[16px] leading-[1.6] text-muted" data-reveal>
+      Space-O Technologies delivers AI-powered custom software development for startups,
+      enterprises, and global brands. We build scalable software solutions that streamline
+      operations, improve decision-making, and accelerate business growth through AI and modern
+      engineering. Trusted by 1,200+ clients since 2010, including Nike, McAfee, Toshiba, and HP.
+    </p>
 
-    {/* the word split makes each word inline-block, so punctuation stays a text node */}
-      <h1 class="t-display mt-10 max-w-[15ch] text-ink" data-split>
-        AI-Powered <span class="text-accent">Software Development</span> Company
-      </h1>
+    <dl class="panel mt-8 grid grid-cols-1 px-6 py-[14px] sm:grid-cols-3" data-reveal-group>
+      {
+        stats.map(([v, l], i) => (
+          <div class={`px-4 py-3 ${i ? 'sm:border-l sm:border-line' : ''}`} data-reveal>
+            <dt class="t-metric text-[#403b3b]" data-count={v}>
+              {v}
+            </dt>
+            <dd class="mt-2 text-[16px] leading-[1.4] text-[#1a1a1a]">{l}</dd>
+          </div>
+        ))
+      }
+    </dl>
 
-    <div class="mt-14 grid items-stretch gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16">
-      <div class="flex flex-col">
-        <p class="max-w-xl text-pretty text-[17px] leading-relaxed text-muted" data-reveal>
-          Space-O Technologies delivers AI-powered custom software development for startups,
-          enterprises, and global brands. We build scalable software solutions that streamline
-          operations, improve decision-making, and accelerate business growth through AI and modern
-          engineering. Trusted by 1,200+ clients since 2010, including Nike, McAfee, Toshiba, and HP.
-        </p>
-
-        <div class="mt-9 flex flex-wrap items-center gap-3" data-reveal>
-          <Button href="/contact-us/">Book a strategy call</Button>
-          <Button href="/our-work/" variant="ghost">See the work</Button>
-        </div>
-
-        {/* mt-auto pins the stats to the bottom so no void sits under the buttons */}
-        <div class="mt-auto pt-12">
-          <dl
-            class="grid grid-cols-1 gap-px overflow-hidden rounded-panel border border-line bg-line sm:grid-cols-3"
-            data-reveal-group
-          >
-          {
-            [
-              ['16+', 'Years'],
-              ['50+', 'AI systems live'],
-              ['05', 'Unicorns built'],
-            ].map(([v, l]) => (
-              <div class="bg-bg px-6 py-6" data-reveal>
-                <dt class="font-display text-3xl font-medium tracking-tight text-ink" data-count={v}>
-                  {v}
-                </dt>
-                <dd class="t-label mt-2 text-soft">{l}</dd>
-              </div>
-            ))
-          }
-          </dl>
-        </div>
-      </div>
-
-      <HeroBoard />
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-4" data-reveal>
+      <Button href="/contact-us/">Book a Strategy Call</Button>
+      <Button href="/our-work/" variant="ghost">View Our Work</Button>
     </div>
   </div>
 </section>

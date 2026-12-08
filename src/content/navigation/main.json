@@ -2,11 +2,11 @@
   "title": "Site menus",
   "primary": [
     {
-      "label": "Work",
+      "label": "Our Work",
       "href": "/our-work/"
     },
     {
-      "label": "Services",
+      "label": "We Offer",
       "href": "/services/"
     },
     {
@@ -16,6 +16,10 @@
     {
       "label": "Company",
       "href": "/company/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/estimation/"
     }
   ],
   "footer": {

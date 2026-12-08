@@ -7,25 +7,23 @@ interface Props {
 }
 const { href, variant = 'primary', size = 'lg', class: extra = '' } = Astro.props;
 
+/* Measured on the live site: primary is #E23C3C with white text, radius 6px,
+   15px/400, 47px tall; secondary is white with a hairline and the same box. */
 const base =
-  'group inline-flex items-center justify-center gap-2.5 rounded-full font-medium transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.97]';
+  'group inline-flex items-center justify-center gap-2 rounded-btn transition-[background-color,border-color,color] duration-200';
 
 const sizes = {
-  md: 'px-5 py-2.5 text-[13px]',
-  lg: 'px-7 py-3.5 text-sm',
+  md: 'px-6 py-[11px] text-[15px]',
+  lg: 'px-9 py-[15px] text-[15px]',
 };
 
 const variants = {
-  /* brand green on near-black ink — 8.9:1 */
-  primary: 'bg-brand text-on-brand hover:bg-brand-bright',
-  ghost: 'border border-line-strong text-ink hover:border-ink/60 hover:bg-ink/5',
+  primary: 'bg-cta text-on-cta hover:bg-cta-hover',
+  ghost: 'border border-line-strong bg-bg-raised text-ink hover:border-ink/40',
 };
 ---
 
 <a href={href} class={`${base} ${sizes[size]} ${variants[variant]} ${extra}`}>
   <slot />
-  <span
-    class="transition-transform duration-200 group-hover:translate-x-0.5"
-    aria-hidden="true"
-  >&rarr;</span>
+  <span class="text-[0.85em] transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">&#8599;</span>
 </a>
