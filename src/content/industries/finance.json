@@ -3,5 +3,6 @@
   "order": 8,
   "name": "Finance",
   "source": "live site",
-  "icon": "/live/industries/Finance-and-Banking.svg"
+  "icon": "/live/industries/Finance-and-Banking.svg",
+  "href": "/services/financial-software-development/"
 }

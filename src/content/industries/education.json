@@ -3,5 +3,6 @@
   "order": 4,
   "name": "Education",
   "source": "live site",
-  "icon": "/live/industries/Education.svg"
+  "icon": "/live/industries/Education.svg",
+  "href": "/solution/mobile-apps-for-schools/"
 }

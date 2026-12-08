@@ -5,23 +5,29 @@ import { whyUs } from '../lib/content';
 
 <section id="why-us" class="border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]">
   <div class="mx-auto max-w-[1320px] px-[15px]">
-    <SectionHead
-      index="09"
-      eyebrow="Why Space-O"
-      title="Why We&rsquo;re A Trusted Software Development Company"
-      lede="We focus on building software that makes a meaningful difference to your business. By combining technical expertise with a business-first approach, we create solutions that improve operations, enable growth, and adapt to changing needs."
-    />
+    <div class="grid gap-8 lg:grid-cols-2" data-reveal>
+      <div>
+        <span class="eyebrow">Why Space-O</span>
+        <h2 class="t-section mt-4 text-ink">
+          Why We&rsquo;re A Trusted Software Development Company
+        </h2>
+      </div>
+      <p class="self-end text-[16px] leading-[1.6] text-muted">
+        We focus on building software that makes a meaningful difference to your business. By
+        combining technical expertise with a business-first approach, we create solutions that
+        improve operations, enable growth, and adapt to changing needs.
+      </p>
+    </div>
 
     <div
       class="mt-10 grid gap-[30px] sm:grid-cols-2 lg:grid-cols-3"
       data-reveal-group
     >
       {
-        whyUs.map((c, i) => (
+        whyUs.map((c) => (
           <div class="flex flex-col border border-[#e6e6e6] p-6" data-reveal>
-            <span class="numeral select-none leading-none" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            <h3 class="mt-6 text-[20px] font-semibold leading-[1.4] text-ink">{c.title}</h3>
-            <p class="mt-4 text-[16px] leading-[1.6] text-muted">{c.body}</p>
+            <h3 class="text-[20px] font-semibold leading-[1.4] text-ink">{c.title}</h3>
+            <p class="mt-3 text-[16px] leading-[1.6] text-muted">{c.body}</p>
           </div>
         ))
       }

@@ -1,22 +1,12 @@
 ---
-import Button from './Button.astro';
+import CtaBanner from './CtaBanner.astro';
+
+/* Live draws this as one of its gradient CTA bands, two columns, left-aligned. */
 ---
 
-<section id="hire" class="band-invert relative overflow-hidden border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]">
-  <div class="rule-grid absolute inset-0 opacity-50" aria-hidden="true"></div>
-
-  <div class="relative mx-auto max-w-[1320px] px-5 text-center lg:px-8">
-    <p class="t-label text-accent" data-reveal>Hire Developers</p>
-    <h2 class="t-section mx-auto mt-6 max-w-[22ch] text-ink" data-reveal>
-      Find Skilled Developers for Your Next Project
-    </h2>
-    <p class="mx-auto mt-6 max-w-2xl text-[16px] leading-[1.6] text-muted" data-reveal>
-      Get access to skilled mobile, web, software, cloud, and AI engineers who can complement your
-      existing team. Bring the right technical expertise to your project and accelerate development
-      without compromising quality.
-    </p>
-    <div class="mt-10 flex justify-center" data-reveal>
-      <Button href="/contact-us/">Hire Dedicated Developers Today</Button>
-    </div>
-  </div>
-</section>
+<CtaBanner
+  id="hire"
+  title="Find Skilled Developers for Your Next Project"
+  body="Get access to skilled mobile, web, software, cloud, and AI engineers who can complement your existing team. Bring the right technical expertise to your project and accelerate development without compromising quality."
+  cta="Hire Dedicated Developers Today"
+/>

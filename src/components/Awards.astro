@@ -7,17 +7,26 @@ import { awards } from '../lib/content';
    of the local media archive, so nothing here is invented. */
 ---
 
-<section id="awards" class="band-invert border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]">
+<section id="awards" class="band border-b border-line py-10 lg:pb-[50px] lg:pt-[60px]">
   <div class="mx-auto max-w-[1320px] px-[15px]">
-    <SectionHead
-      index="13"
-      eyebrow="Awards & Recognition"
-      title="Awards &amp; Recognition for Software Development Excellence"
-      lede="Every badge here is earned through verified client feedback on Clutch, reflecting our commitment to on-time delivery, technical quality, and long-term partnerships."
-    />
+    <div class="grid gap-8 lg:grid-cols-2" data-reveal>
+      <div>
+        <span class="eyebrow">Awards &amp; Recognition</span>
+        <h2 class="t-section mt-4 text-ink">
+          Awards &amp; Recognition for Software Development Excellence
+        </h2>
+      </div>
+      <div class="flex flex-col items-start justify-end gap-6">
+        <p class="text-[16px] leading-[1.6] text-muted">
+          Every badge here is earned through verified client feedback on Clutch, reflecting our
+          commitment to on-time delivery, technical quality, and long-term partnerships.
+        </p>
+        <Button href="/contact-us/" variant="ghost">Contact Us</Button>
+      </div>
+    </div>
 
     <ul
-      class="mt-10 flex flex-wrap justify-center gap-[30px]"
+      class="mt-10 flex flex-wrap gap-[30px]"
       data-reveal-group
     >
       {
@@ -36,9 +45,5 @@ import { awards } from '../lib/content';
         ))
       }
     </ul>
-
-    <div class="mt-12 flex justify-center" data-reveal>
-      <Button href="/contact-us/" variant="ghost">Contact Us</Button>
-    </div>
   </div>
 </section>

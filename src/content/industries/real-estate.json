@@ -3,5 +3,6 @@
   "order": 3,
   "name": "Real-estate",
   "source": "live site",
-  "icon": "/live/industries/Real-Estate.svg"
+  "icon": "/live/industries/Real-Estate.svg",
+  "href": "/services/real-estate-app-development/"
 }

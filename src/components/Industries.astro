@@ -3,14 +3,18 @@ import SectionHead from './SectionHead.astro';
 import { industries } from '../lib/content';
 ---
 
-<section id="sectors" class="border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]">
+<section id="sectors" class="band border-b border-line py-10 lg:pb-[50px] lg:pt-[60px]">
   <div class="mx-auto max-w-[1320px] px-[15px]">
-    <SectionHead
-      index="14"
-      eyebrow="Industry Specific"
-      title="Industries We Serve"
-      lede="We develop industry-specific software solutions for healthcare, fintech, logistics, retail, and more, helping businesses tackle unique challenges with custom-built technology."
-    />
+    <div class="grid gap-8 lg:grid-cols-2" data-reveal>
+      <div>
+        <span class="eyebrow">Industry Specific</span>
+        <h2 class="t-section mt-4 text-ink">Industries We Serve</h2>
+      </div>
+      <p class="self-end text-[16px] leading-[1.6] text-muted">
+        We develop industry-specific software solutions for healthcare, fintech, logistics, retail,
+        and more, helping businesses tackle unique challenges with custom-built technology.
+      </p>
+    </div>
 
     <ul
       class="mt-10 grid gap-[30px] grid-cols-2 sm:grid-cols-3 lg:grid-cols-4"
@@ -18,7 +22,7 @@ import { industries } from '../lib/content';
     >
       {
         industries.map((i) => (
-          <li class="border border-[#e6e6e6] p-6" data-reveal>
+          <li class="border border-[#e6e6e6] bg-white p-6" data-reveal>
             {i.icon && (
               <img
                 src={i.icon}
@@ -30,7 +34,13 @@ import { industries } from '../lib/content';
                 class="h-11 w-11"
               />
             )}
-            <span class="mt-4 block text-[20px] font-medium leading-[1.4] text-ink">{i.name}</span>
+            {i.href ? (
+              <a href={i.href} class="mt-4 block text-[20px] font-medium leading-[1.4] text-ink underline underline-offset-4 hover:text-[#e23c3c]">
+                {i.name}
+              </a>
+            ) : (
+              <span class="mt-4 block text-[20px] font-medium leading-[1.4] text-ink">{i.name}</span>
+            )}
           </li>
         ))
       }

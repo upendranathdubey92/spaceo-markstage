@@ -3,5 +3,6 @@
   "order": 1,
   "name": "Healthcare",
   "source": "live site",
-  "icon": "/live/industries/Healthcare-Fitness.svg"
+  "icon": "/live/industries/Healthcare-Fitness.svg",
+  "href": "/solution/healthcare-app-development/"
 }
