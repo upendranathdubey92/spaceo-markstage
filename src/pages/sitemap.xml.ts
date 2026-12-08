@@ -9,12 +9,12 @@ const SITE = 'https://www.spaceotechnologies.com';
 
 const staticRoutes = [
   { path: '/', priority: '1.0' },
-  { path: '/contact/', priority: '0.9' },
+  { path: '/contact-us/', priority: '0.9' },
   { path: '/our-work/', priority: '0.8' },
   { path: '/resources/', priority: '0.6' },
   { path: '/company/', priority: '0.6' },
   { path: '/sitemap/', priority: '0.3' },
-  { path: '/privacy-policy/', priority: '0.3' },
+  { path: '/company/privacy-policy/', priority: '0.3' },
   { path: '/company/terms-of-use/', priority: '0.3' },
   { path: '/thank-you/', priority: '0.1' },
 ];
