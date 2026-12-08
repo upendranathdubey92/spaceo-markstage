@@ -4,11 +4,27 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description: string;
+  /** extra JSON-LD nodes this page carries, e.g. Service, FAQPage */
+  schema?: Record<string, unknown>[];
+  /** the page's own share image, from /public */
+  ogImage?: string;
+  ogImageAlt?: string;
+  /** [label, href] pairs; the home crumb is added for you */
+  breadcrumbs?: [string, string][];
 }
-const { title, description } = Astro.props;
+const {
+  title,
+  description,
+  schema = [],
+  ogImage: ogImagePath = '/og/home.png',
+  ogImageAlt = 'Space-O Technologies — AI-powered software development company, established 2010',
+  breadcrumbs = [],
+} = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://www.spaceotechnologies.com').href;
-const ogImage = new URL('/logos/spaceo-logo.svg', Astro.site ?? 'https://www.spaceotechnologies.com').href;
+const SITE = Astro.site ?? 'https://www.spaceotechnologies.com';
+const ogImage = new URL(ogImagePath, SITE).href;
+const logoUrl = new URL('/logos/spaceo-logo.svg', SITE).href;
 
 /* Organization schema. Only facts carried on the live site go in here. */
 const orgSchema = {
@@ -16,8 +32,16 @@ const orgSchema = {
   '@type': 'Organization',
   name: 'Space-O Technologies',
   url: 'https://www.spaceotechnologies.com/',
-  logo: ogImage,
+  logo: logoUrl,
   foundingDate: '2010',
+  sameAs: [
+    'https://www.linkedin.com/company/space-o-technologies',
+    'https://www.facebook.com/SpaceOTechnologies',
+    'https://x.com/spaceotech',
+    'https://www.youtube.com/c/SpaceOInfocom',
+    'https://clutch.co/profile/space-o-technologies-0',
+    'https://www.goodfirms.co/company/space-o-technologies',
+  ],
   address: [
     {
       '@type': 'PostalAddress',
@@ -50,6 +74,32 @@ const orgSchema = {
     { '@type': 'ContactPoint', telephone: '+1-902-388-4599', contactType: 'sales', areaServed: 'CA' },
   ],
 };
+
+const webPage = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': canonical,
+  url: canonical,
+  name: title,
+  description,
+  isPartOf: { '@type': 'WebSite', url: SITE.toString(), name: 'Space-O Technologies' },
+  publisher: { '@type': 'Organization', name: 'Space-O Technologies', url: SITE.toString() },
+  primaryImageOfPage: { '@type': 'ImageObject', url: ogImage, width: 1200, height: 630 },
+};
+
+const crumbs = [['Home', '/'] as [string, string], ...breadcrumbs];
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: crumbs.map(([name, href], i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name,
+    item: new URL(href, SITE).href,
+  })),
+};
+
+const schemaNodes = [orgSchema, webPage, breadcrumbSchema, ...schema];
 ---
 
 <!doctype html>
@@ -67,12 +117,20 @@ const orgSchema = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
-    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+    {schemaNodes.map((node) => (
+      <script type="application/ld+json" set:html={JSON.stringify(node)} />
+    ))}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     {/* Runs before first paint so a stored theme never flashes the default. */}

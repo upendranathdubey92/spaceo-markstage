@@ -22,101 +22,101 @@
     "services": [
       {
         "label": "Software Development",
-        "href": "#"
+        "href": "/services/enterprise-software-development/"
       },
       {
         "label": "Mobile App Development",
-        "href": "#"
+        "href": "/mobile-app-development/"
       },
       {
         "label": "Web Development",
-        "href": "#"
+        "href": "/web-development-services/"
       },
       {
         "label": "AI Development",
-        "href": "#"
+        "href": "/ai-development-services/"
       },
       {
         "label": "ServiceNow",
-        "href": "#"
+        "href": "/servicenow-development-services/"
       },
       {
         "label": "IT Consulting",
-        "href": "#"
+        "href": "/services/it-consulting/"
       }
     ],
     "hire": [
       {
         "label": "Software Developers",
-        "href": "#"
+        "href": "/hire/software-developers/"
       },
       {
         "label": "AI Developers",
-        "href": "#"
+        "href": "/hire/ai-developers/"
       },
       {
         "label": "Mobile Developers",
-        "href": "#"
+        "href": "/hire/mobile-app-developers/"
       },
       {
         "label": "Web Developers",
-        "href": "#"
+        "href": "/hire/web-developers/"
       },
       {
         "label": "Full Stack Developers",
-        "href": "#"
+        "href": "/hire/full-stack-developers/"
       },
       {
         "label": "Dedicated Teams",
-        "href": "#"
+        "href": "/hire/dedicated-developers/"
       }
     ],
     "company": [
       {
         "label": "About Space-O",
-        "href": "#"
+        "href": "/company/about-us/"
       },
       {
         "label": "Leadership",
-        "href": "#"
+        "href": "/company/leadership-team/"
       },
       {
         "label": "Awards & Certifications",
-        "href": "#"
+        "href": "/company/awards-and-certification/"
       },
       {
         "label": "Testimonials",
-        "href": "#"
+        "href": "/company/client-testimonials/"
       },
       {
         "label": "Engagement Models",
-        "href": "#"
+        "href": "/company/engagement-models/"
       },
       {
         "label": "Careers",
-        "href": "#"
+        "href": "/careers/"
       }
     ],
     "resources": [
       {
         "label": "Blog",
-        "href": "#"
+        "href": "/blog/"
       },
       {
         "label": "Case Studies",
-        "href": "#"
+        "href": "/case-study/"
       },
       {
         "label": "Portfolio",
-        "href": "#"
+        "href": "/our-work/"
       },
       {
         "label": "Templates",
-        "href": "#"
+        "href": "/templates/"
       },
       {
         "label": "Glossary",
-        "href": "#"
+        "href": "/glossary/"
       },
       {
         "label": "Sitemap",

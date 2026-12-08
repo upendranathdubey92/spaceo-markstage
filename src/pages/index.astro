@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { faqs, services } from '../lib/content';
 import Header from '../components/Header.astro';
 import Hero from '../components/v2/HeroV2.astro';
 import KeyStats from '../components/v2/DataStrip.astro';
@@ -153,9 +154,36 @@ const chapters = [
 const title = 'AI-Powered Software Development Company | Space-O';
 const description =
   'Partner with a software development company trusted since 2010. 300+ software solutions, 4,400+ mobile apps, 350+ web apps, and 500+ SaaS solutions delivered.';
+
+const SITE = 'https://www.spaceotechnologies.com';
+
+const serviceSchema = services.map((s) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: s.name,
+  description: s.blurb,
+  serviceType: s.name,
+  url: new URL(s.href, SITE).href,
+  provider: { '@type': 'Organization', name: 'Space-O Technologies', url: SITE + '/' },
+  areaServed: [
+    { '@type': 'Country', name: 'United States' },
+    { '@type': 'Country', name: 'Canada' },
+    { '@type': 'Country', name: 'India' },
+  ],
+}));
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: { '@type': 'Answer', text: f.answer },
+  })),
+};
 ---
 
-<Base title={title} description={description}>
+<Base title={title} description={description} schema={[...serviceSchema, faqSchema]}>
   <Header />
   <ChapterNav chapters={chapters} />
   <main id="main" tabindex="-1">
