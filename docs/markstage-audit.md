@@ -108,3 +108,79 @@ edit") is closed for the homepage.
 
 The other 15 pages are still `.astro` files with their copy inline. They can follow the same
 shape — one JSON entry each, the same section kinds — but none of them is section-built yet.
+
+---
+
+## Verification, 2026-12-09 — every section checked against the real editor
+
+Run with `scratchpad/fullcheck.mjs`, headed Chromium, against `astro dev` on 127.0.0.1:4321.
+Artifacts: `~/.claude/playwright-runs/20261209-1430-markstage-fullcheck/`. **52 of 53 passed.**
+
+What each section was put through:
+
+- **A — the editor's screens.** The outline lists 21 rows; each one can be picked and its own
+  fields appear in the side panel.
+- **B — a real save.** A change is written through the editor's own save route
+  (`PUT /markstage/api/collections/pages/entries/home`, the route the editor itself uses — the
+  dev API refuses a write whose `Origin` is not its own, so curl cannot stand in for the editor),
+  then checked in `home.json` **and** in the page the dev server draws, then put back.
+- **C — the header, footer and sticky bar**, the same way, through `settings/site`.
+- **D — the files**, compared by SHA-1 before and after the whole run.
+
+| # | Section | Panel fields | Save → file | → page | Revert |
+|---|---|---|---|---|---|
+| 01 | hero | 17 | ok | ok | ok |
+| 02 | clientLogos | 25 | ok | ok | ok |
+| 03 | ratings | 3 | ok | ok | ok |
+| 04 | services | 133 | ok | ok | ok |
+| 05 | keyStats | 11 | ok | ok | ok |
+| 06 | cta | 7 | ok | ok | ok |
+| 07 | partners | 9 | ok | ok | ok |
+| 08 | work | 9 | ok | ok | ok |
+| 09 | testimonials | 35 | ok | ok | ok |
+| 10 | solutions | 3 | ok | ok | ok |
+| 11 | cta | 7 | ok | ok | ok |
+| 12 | accordion (AI) | 9 | ok | ok | ok |
+| 13 | whyUs | 3 | ok | ok | ok |
+| 14 | awards | 7 | ok | ok | ok |
+| 15 | accordion (responsible AI) | 9 | ok | ok | ok |
+| 16 | process | 16 | ok | ok | ok |
+| 17 | accordion (engagement) | 9 | ok | ok | ok |
+| 18 | cta (hire) | 7 | ok | ok | ok |
+| 19 | industries | 3 | ok | ok | ok |
+| 20 | techStack | 3 | ok | ok | ok |
+| 21 | faq | 3 | ok | ok | ok |
+| — | **Header** | 6 | ok | ok | ok |
+| — | **Footer** | 45 | ok | ok | ok |
+| — | **Sticky bar** | 6 | ok | ok | ok |
+
+`home.json` and `site.json` are byte for byte what they were (SHA-1 compared), and `git status`
+is clean after the run.
+
+The three "copy only" sections (ratings, solutions, whyUs, industries, techStack, faq) show three
+fields because their items live in their own collections, which have their own editor screens.
+
+### Frontend, the same day
+
+- Build: 16 pages. **0 `data-ms-` attributes** in a normal build.
+- DOM of the built homepage against the pre-sections build: **1422 elements either way.**
+- 16 pages: **0 failed requests, 0 console errors**, no horizontal overflow at 390px.
+- Headings and eyebrows: **36 of 36 identical to live.**
+- The header and footer draw from `settings/site.json` on every page, not just the homepage
+  (checked on `/contact-us/`, `/services/ai/`, `/sitemap/`). The sticky bar is homepage-only,
+  as it was before.
+
+### The two things that are not green, both dev only
+
+1. `504` on `http://127.0.0.1:4321/@id/astro/runtime/client/dev-toolbar/entrypoint.js`.
+   **Astro's own dev toolbar**, not Markstage and not this site's code. It exists only in
+   `astro dev`; the built site has no toolbar and no console error. On the editor screens it
+   appears on the first load and is gone on the second.
+2. `409` on `http://127.0.0.1:4321/markstage/api/preview/settings/site` — the settings entry's
+   canvas cannot draw in `astro dev`. The editor's client supports the settings page
+   (it draws the parts, and the 14 bindings are in the HTML), but 0.7.1's dev preview route
+   resolves an entry's address without the settings fallback, so it answers "This collection has
+   no page address". **Every field still edits through the side panel**, and every save reaches
+   the page, as the table above shows. Giving the collection `url: '/'` makes the preview work
+   but then the editor opens the Home page entry instead of the settings one, so it is left as
+   the docs specify.
