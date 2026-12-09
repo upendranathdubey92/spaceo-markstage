@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { settings } from '../lib/content';
 
 interface Props {
   title: string;
@@ -143,7 +144,7 @@ const schemaNodes = [orgSchema, webPage, breadcrumbSchema, ...schema];
   </head>
   <body class="relative bg-bg font-sans text-ink antialiased">
     {/* keyboard users otherwise tab through 20+ nav links on every page */}
-    <a href="#main" class="skip-link">Skip to content</a>
+    <a href="#main" class="skip-link">{settings.skipLink}</a>
 
     <div class="relative z-10">
       <slot />

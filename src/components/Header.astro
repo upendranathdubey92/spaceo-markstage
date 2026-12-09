@@ -4,7 +4,7 @@ import Logo from './Logo.astro';
 import MegaMenu from './MegaMenu.astro';
 import Icon from './Icon.astro';
 import type { IconName } from '../lib/icons';
-import { navigation, services } from '../lib/content';
+import { navigation, services, settings } from '../lib/content';
 
 const nav = navigation.primary;
 /* which primary item opens the mega menu */
@@ -53,7 +53,7 @@ const MEGA = 'We Offer';
 
     <div class="flex items-center gap-2 sm:gap-3">
       <span class="hidden lg:block">
-        <Button href="/contact-us/" size="md">Contact us</Button>
+        <Button href={settings.header.cta.href} size="md">{settings.header.cta.text}</Button>
       </span>
 
       <button
@@ -144,7 +144,7 @@ const MEGA = 'We Offer';
           )
         }
       </ul>
-      <Button href="/contact-us/" class="mt-5 w-full">Contact us</Button>
+      <Button href={settings.header.cta.href} class="mt-5 w-full">{settings.header.cta.text}</Button>
     </nav>
   </div>
 </header>

@@ -79,3 +79,9 @@ export function pageAt(uri: string) {
   if (!page) throw new Error(`No page entry has the address "${uri}" — add one in src/content/pages/`);
   return page;
 }
+
+/* The site-wide words the header, footer and sticky bar draw: one entry the editor opens on a
+   real page (Markstage's `settings`), so they are typed where they stand. */
+const settingsEntries = import.meta.glob('../content/settings/site.json', { eager: true }) as Record<string, Entry>;
+const settingsRaw = Object.values(settingsEntries)[0] as any;
+export const settings = (settingsRaw?.default ?? settingsRaw ?? {}) as Record<string, any>;

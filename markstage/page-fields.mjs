@@ -23,6 +23,8 @@ const button = () =>
     'Button',
   );
 
+const link = () => object({ text: text('Text'), href: text('Address') }, 'Link');
+
 const stat = () => object({ value: text('Figure'), label: text('Label') }, 'Figure');
 const titleBody = (label) => object({ title: text('Title'), body: text('Text') }, label);
 
@@ -134,6 +136,65 @@ const sections = array(
 
 export default {
   collections: {
+    settings: {
+      label: 'Site settings',
+      path: 'src/content/settings/*',
+      format: { data: 'json' },
+      schema: {
+        name: text('Site name'),
+        skipLink: text('Skip link'),
+        header: object(
+          {
+            cta: link(),
+            megaNote: text('Menu note'),
+            megaLink: link(),
+          },
+          'Header',
+        ),
+        stickyCta: object(
+          {
+            lead: text('Lead'),
+            note: text('Note'),
+            points: array(text('Point'), 'Points'),
+            button: link(),
+          },
+          'Sticky bar',
+        ),
+        footer: object(
+          {
+            form: object(
+              {
+                heading: text('Heading'),
+                lead: text('Lead'),
+                namePlaceholder: text('Name placeholder'),
+                emailPlaceholder: text('Email placeholder'),
+                button: text('Button'),
+                policy: text('Privacy line'),
+                policyLink: link(),
+              },
+              'Contact form',
+            ),
+            officesHeading: text('Offices heading'),
+            contact: object(
+              {
+                questionsLabel: text('Questions label'),
+                getInTouch: text('Get in touch'),
+                phone: text('Phone'),
+                emailLabel: text('Email label'),
+                emails: array(text('Email'), 'Emails'),
+                followLabel: text('Follow label'),
+                socials: array(object({ name: text('Name'), href: text('Address'), src: text('Icon'), w: number('Width'), h: number('Height') }, 'Social'), 'Socials'),
+              },
+              'Contact strip',
+            ),
+            copyright: text('Copyright'),
+            dmca: object({ src: text('Picture'), alt: text('Alt text') }, 'DMCA badge'),
+            legal: array(object({ label: text('Label'), href: text('Address') }, 'Link'), 'Legal links'),
+          },
+          'Footer',
+        ),
+      },
+    },
     pages: {
       label: 'Pages',
       path: 'src/content/pages/*',

@@ -1,27 +1,18 @@
 ---
-import { offices } from '../lib/content';
+import { offices, settings } from '../lib/content';
+import { bind } from '../lib/markstage/bind';
 
 /* Live's tail is three bands, in this order:
    1. .office-footer  — #f6f8fb, a white form card beside the four offices
    2. .spaceo_inquiery — white, three columns split by hairlines
    3. footer.site-info — white, copyright left, legal menu right
-   Live carries no column of footer nav links; neither do we now. */
+   Live carries no column of footer nav links; neither do we now.
 
-const socials = [
-  { name: 'Facebook', href: 'https://www.facebook.com/SpaceOTechnologies', src: '/live/social/facebook.svg', w: 11, h: 24 },
-  { name: 'LinkedIn', href: 'https://www.linkedin.com/company/space-o-technologies', src: '/live/social/linked-in.svg', w: 23, h: 22 },
-  { name: 'X', href: 'https://twitter.com/spaceotech', src: '/live/social/twitter.svg', w: 21, h: 18 },
-  { name: 'YouTube', href: 'https://www.youtube.com/c/SpaceOInfocom', src: '/live/social/youtube.svg', w: 23, h: 17 },
-];
-
-const legal = [
-  { label: 'Terms of Use', href: '/company/terms-of-use/' },
-  { label: 'Privacy Policy', href: '/company/privacy-policy/' },
-  { label: 'Glossary', href: '/glossary/' },
-  { label: 'Sitemap', href: '/sitemap/' },
-];
-
+   Every word here is src/content/settings/site.json, which the editor opens on
+   the real page (Markstage's `settings`), so the paths below start "footer.". */
+const f = settings.footer;
 const year = new Date().getFullYear();
+const copyright = String(f.copyright).replace('{year}', String(year));
 ---
 
 <footer>
@@ -32,12 +23,13 @@ const year = new Date().getFullYear();
           class="rounded-[6px] bg-white p-[35px] shadow-[15px_15px_25px_0_rgba(0,0,0,0.08)]"
           data-reveal
         >
-          <p class="mb-[30px] text-[30px] font-semibold leading-[44px] text-ink">
-            Talk to us and<br />get your project moving!
-          </p>
-          <p class="mb-8 text-[20px] leading-[30px] text-black">
-            Get a 30-min free consultation from the field expert. Validate your idea for free and
-            get a detailed quote once you fill this form.
+          <p
+            class="mb-[30px] text-[30px] font-semibold leading-[44px] text-ink"
+            {...bind('footer.form.heading', 'rich')}
+            set:html={f.form.heading}
+          />
+          <p class="mb-8 text-[20px] leading-[30px] text-black" {...bind('footer.form.lead', 'rich')}>
+            {f.form.lead}
           </p>
 
           <form id="footer-form" method="POST" action="/markstage/forms/contact" novalidate>
@@ -49,7 +41,7 @@ const year = new Date().getFullYear();
                 required
                 maxlength="100"
                 autocomplete="name"
-                placeholder="Your full name*"
+                placeholder={f.form.namePlaceholder}
                 class="h-[56px] w-full rounded-[7px] border border-[#373737] bg-white px-5 text-[16px] text-ink outline-none placeholder:text-[#2a3c4a] focus:border-cta"
               />
             </label>
@@ -60,7 +52,7 @@ const year = new Date().getFullYear();
                 name="email"
                 required
                 autocomplete="email"
-                placeholder="Your email address*"
+                placeholder={f.form.emailPlaceholder}
                 class="h-[56px] w-full rounded-[7px] border border-[#373737] bg-white px-5 text-[16px] text-ink outline-none placeholder:text-[#2a3c4a] focus:border-cta"
               />
             </label>
@@ -74,14 +66,15 @@ const year = new Date().getFullYear();
             <button
               type="submit"
               class="mt-8 flex h-[47px] w-full items-center justify-center gap-2 rounded-[6px] bg-cta px-6 text-[15px] text-on-cta transition-colors hover:bg-cta-hover"
+              {...bind('footer.form.button')}
             >
-              Schedule Your Free Consultation
+              {f.form.button}
               <img src="/live/ui/arrow-white-new.svg" alt="" width="20" height="16" aria-hidden="true" class="h-4 w-5" />
             </button>
 
-            <p class="mt-4 text-center text-[12px] font-semibold leading-[19.2px] text-muted">
-              All your data will remain strictly confidential. For more information check our{' '}
-              <a href="/company/privacy-policy/" class="font-semibold text-cta underline">Privacy Policy</a>
+            <p class="mt-4 text-center text-[12px] font-semibold leading-[19.2px] text-muted" {...bind('footer.form.policy')}>
+              {f.form.policy}{' '}
+              <a href={f.form.policyLink.href} class="font-semibold text-cta underline">{f.form.policyLink.text}</a>
             </p>
 
             <p id="footer-form-note" hidden role="status" class="mt-4 border border-line-strong px-4 py-3 text-[13px] text-muted"></p>
@@ -89,7 +82,7 @@ const year = new Date().getFullYear();
         </div>
 
         <div data-reveal>
-          <p class="mb-4 text-[20px] font-semibold text-ink">Our Offices</p>
+          <p class="mb-4 text-[20px] font-semibold text-ink" {...bind('footer.officesHeading')}>{f.officesHeading}</p>
           {
             offices.map((o) => (
               <div class="border-b border-[#dbdbdb] py-2">
@@ -128,28 +121,31 @@ const year = new Date().getFullYear();
   <section class="bg-bg py-[60px]">
     <div class="mx-auto grid max-w-[1320px] gap-10 lg:grid-cols-3 lg:gap-0">
       <div class="px-[15px] lg:border-r lg:border-[#ddd] lg:pr-10">
-        <p class="mb-2.5 text-[22px] font-medium text-[#fc7754]">Have Questions?</p>
-        <p class="text-[20px] leading-[30px] text-muted">Get in touch with us</p>
+        <p class="mb-2.5 text-[22px] font-medium text-[#fc7754]" {...bind('footer.contact.questionsLabel')}>
+          {f.contact.questionsLabel}
+        </p>
+        <p class="text-[20px] leading-[30px] text-muted" {...bind('footer.contact.getInTouch')}>{f.contact.getInTouch}</p>
         <p class="text-[30px] font-medium leading-[44px] text-muted">
-          <a href="tel:+16233352152" class="text-black">+1 (623) 335-2152</a>
+          <a href={`tel:${f.contact.phone.replace(/[^+\d]/g, '')}`} class="text-black">{f.contact.phone}</a>
         </p>
       </div>
 
       <div class="px-[15px] lg:border-r lg:border-[#ddd] lg:px-10">
-        <p class="mb-2.5 text-[20px] font-medium text-muted">Email:</p>
-        <p class="text-[20px] leading-[28px]">
-          <a href="mailto:sales@spaceotechnologies.com" class="text-black">sales@spaceotechnologies.com</a>
-        </p>
-        <p class="text-[20px] leading-[28px]">
-          <a href="mailto:hr@spaceotechnologies.com" class="text-black">hr@spaceotechnologies.com</a>
-        </p>
+        <p class="mb-2.5 text-[20px] font-medium text-muted" {...bind('footer.contact.emailLabel')}>{f.contact.emailLabel}</p>
+        {
+          f.contact.emails.map((e: string) => (
+            <p class="text-[20px] leading-[28px]">
+              <a href={`mailto:${e}`} class="text-black">{e}</a>
+            </p>
+          ))
+        }
       </div>
 
       <div class="px-[15px] lg:pl-10">
-        <p class="mb-2.5 text-[20px] font-medium text-muted">Follow Us</p>
-        <div class="flex">
+        <p class="mb-2.5 text-[20px] font-medium text-muted" {...bind('footer.contact.followLabel')}>{f.contact.followLabel}</p>
+        <div class="flex" {...bind('footer.contact.socials', 'list')}>
           {
-            socials.map((s) => (
+            f.contact.socials.map((s: any) => (
               <a
                 href={s.href}
                 target="_blank"
@@ -169,13 +165,13 @@ const year = new Date().getFullYear();
   <div class="bg-bg py-5 text-[14px] text-black">
     <div class="mx-auto flex max-w-[1320px] flex-col gap-4 px-[15px] sm:flex-row sm:items-center sm:justify-between">
       <p class="flex items-center gap-2.5">
-        Copyright &copy; 2010 - {year} Space-O Technologies. All Rights Reserved.
-        <img src="/live/social/dmca_logo.jpg" alt="DMCA protected" width="91" height="18" loading="lazy" class="h-[18px] w-[91px]" />
+        {copyright}
+        <img src={f.dmca.src} alt={f.dmca.alt} width="91" height="18" loading="lazy" class="h-[18px] w-[91px]" />
       </p>
       <nav aria-label="Legal">
-        <ul class="flex flex-wrap items-center">
+        <ul class="flex flex-wrap items-center" {...bind('footer.legal', 'list')}>
           {
-            legal.map((l, i) => (
+            f.legal.map((l: any, i: number) => (
               <li>
                 {i > 0 && <span class="px-2.5 text-[#999]" aria-hidden="true">|</span>}
                 <a href={l.href} class="text-black transition-colors hover:text-cta">{l.label}</a>

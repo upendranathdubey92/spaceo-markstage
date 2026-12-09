@@ -1,7 +1,8 @@
 ---
 import Icon from './Icon.astro';
 import type { IconName } from '../lib/icons';
-import { services } from '../lib/content';
+import { services, settings } from '../lib/content';
+import { bind } from '../lib/markstage/bind';
 ---
 
 {/* Desktop panel. Hidden until its trigger opens it; full width under the header. */}
@@ -47,10 +48,10 @@ import { services } from '../lib/content';
 
     <div class="mt-9 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
       <p class="t-label text-soft">
-        Six practices, one delivery model — every line is work we have shipped
+        {settings.header.megaNote}
       </p>
-      <a href="/contact-us/" class="t-label text-accent transition-colors hover:text-ink">
-        Scope a project &rarr;
+      <a href={settings.header.megaLink.href} class="t-label text-accent transition-colors hover:text-ink" {...bind('header.megaLink.text')}>
+        {settings.header.megaLink.text}
       </a>
     </div>
   </div>

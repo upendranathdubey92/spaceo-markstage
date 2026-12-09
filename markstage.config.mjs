@@ -8,7 +8,23 @@ export default defineConfig({
      kinds of section 'Add section' offers and what each one holds. */
   schema: { keystatic: './markstage/page-fields.mjs', options: schemaOptions },
 
+  /* The header, the footer and the sticky bar are one entry the editor opens on the real page
+     (docs/SETTINGS-PAGE.md), so their words are typed where they stand, like any page. */
+  settings: {
+    collection: 'settings',
+    entry: 'site',
+    page: '/',
+    parts: { header: 'Header', footer: 'Footer', stickyCta: 'Sticky bar' },
+  },
+
   collections: [
+    {
+      id: 'settings',
+      label: 'Site settings',
+      format: 'json',
+      dir: 'src/content/settings',
+      fields: { title: 'name' },
+    },
     {
       // the homepage and every other section-built page: one JSON file holding a `sections` list
       id: 'pages',

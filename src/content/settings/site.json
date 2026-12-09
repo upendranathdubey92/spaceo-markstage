@@ -1,0 +1,49 @@
+{
+  "name": "Space-O Technologies",
+  "skipLink": "Skip to content",
+  "header": {
+    "cta": { "text": "Contact us", "href": "/contact-us/" },
+    "megaNote": "Six practices, one delivery model — every line is work we have shipped",
+    "megaLink": { "text": "Scope a project →", "href": "/contact-us/" }
+  },
+  "stickyCta": {
+    "lead": "Tell us what is breaking.",
+    "note": "A call with an engineer, not a salesperson.",
+    "points": ["Reply under 24h", "NDA on request"],
+    "button": { "text": "Book a call", "href": "/contact-us/" }
+  },
+  "footer": {
+    "form": {
+      "heading": "Talk to us and<br />get your project moving!",
+      "lead": "Get a 30-min free consultation from the field expert. Validate your idea for free and get a detailed quote once you fill this form.",
+      "namePlaceholder": "Your full name*",
+      "emailPlaceholder": "Your email address*",
+      "button": "Schedule Your Free Consultation",
+      "policy": "All your data will remain strictly confidential. For more information check our",
+      "policyLink": { "text": "Privacy Policy", "href": "/company/privacy-policy/" }
+    },
+    "officesHeading": "Our Offices",
+    "contact": {
+      "questionsLabel": "Have Questions?",
+      "getInTouch": "Get in touch with us",
+      "phone": "+1 (623) 335-2152",
+      "emailLabel": "Email:",
+      "emails": ["sales@spaceotechnologies.com", "hr@spaceotechnologies.com"],
+      "followLabel": "Follow Us",
+      "socials": [
+        { "name": "Facebook", "href": "https://www.facebook.com/SpaceOTechnologies", "src": "/live/social/facebook.svg", "w": 11, "h": 24 },
+        { "name": "LinkedIn", "href": "https://www.linkedin.com/company/space-o-technologies", "src": "/live/social/linked-in.svg", "w": 23, "h": 22 },
+        { "name": "X", "href": "https://twitter.com/spaceotech", "src": "/live/social/twitter.svg", "w": 21, "h": 18 },
+        { "name": "YouTube", "href": "https://www.youtube.com/c/SpaceOInfocom", "src": "/live/social/youtube.svg", "w": 23, "h": 17 }
+      ]
+    },
+    "copyright": "Copyright © 2010 - {year} Space-O Technologies. All Rights Reserved.",
+    "dmca": { "src": "/live/social/dmca_logo.jpg", "alt": "DMCA protected" },
+    "legal": [
+      { "label": "Terms of Use", "href": "/company/terms-of-use/" },
+      { "label": "Privacy Policy", "href": "/company/privacy-policy/" },
+      { "label": "Glossary", "href": "/glossary/" },
+      { "label": "Sitemap", "href": "/sitemap/" }
+    ]
+  }
+}

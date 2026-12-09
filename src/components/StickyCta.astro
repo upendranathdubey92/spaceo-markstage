@@ -1,5 +1,9 @@
 ---
 import Button from './Button.astro';
+import { settings } from '../lib/content';
+import { bind } from '../lib/markstage/bind';
+
+const c = settings.stickyCta;
 ---
 
 {/* Slides up near the end of the page; dismissible, and it stays dismissed. */}
@@ -13,16 +17,15 @@ import Button from './Button.astro';
     class="mx-auto flex max-w-[1320px] items-center gap-4 px-5 py-3.5 lg:px-8"
   >
     <p class="min-w-0 grow text-[14px] text-ink">
-      <span class="font-medium">Tell us what is breaking.</span>
-      <span class="hidden text-muted sm:inline"> A call with an engineer, not a salesperson.</span>
+      <span class="font-medium" {...bind('stickyCta.lead')}>{c.lead}</span>
+      <span class="hidden text-muted sm:inline" {...bind('stickyCta.note')}> {c.note}</span>
     </p>
 
     <div class="hidden items-center gap-5 lg:flex">
-      <span class="t-label text-soft">Reply under 24h</span>
-      <span class="t-label text-soft">NDA on request</span>
+      {c.points.map((p) => <span class="t-label text-soft">{p}</span>)}
     </div>
 
-    <Button href="/contact-us/" size="md" class="shrink-0">Book a call</Button>
+    <Button href={c.button.href} size="md" class="shrink-0">{c.button.text}</Button>
 
     <button
       type="button"
