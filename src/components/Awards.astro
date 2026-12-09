@@ -1,27 +1,27 @@
 ---
-import SectionHead from './SectionHead.astro';
 import Button from './Button.astro';
+import type { SectionProps } from './sections/plan';
 import { awards } from '../lib/content';
 
 /* The badges are the Clutch review images the live site carries; they came out
-   of the local media archive, so nothing here is invented. */
+   of the local media archive, so nothing here is invented.
+   The badges are the `awards` collection; the copy is the page's. */
+interface Props extends SectionProps {
+  mark?: Record<string, string>;
+}
+const { section, b, mark = {} } = Astro.props;
 ---
 
-<section id="awards" class="band border-b border-line py-10 lg:pb-[50px] lg:pt-[60px]">
+<section id={section.id} class="band border-b border-line py-10 lg:pb-[50px] lg:pt-[60px]" {...mark}>
   <div class="mx-auto max-w-[1320px] px-[15px]">
     <div class="grid gap-[30px] lg:grid-cols-[740px_minmax(0,520px)] lg:items-end" data-reveal>
       <div>
-        <span class="eyebrow">Awards &amp; Recognition</span>
-        <h2 class="t-section mt-2 text-ink">
-          Awards &amp; Recognition for Software Development Excellence
-        </h2>
+        <span class="eyebrow" {...b('eyebrow')} set:html={section.eyebrow} />
+        <h2 class="t-section mt-2 text-ink" {...b('heading', 'rich')} set:html={section.heading} />
       </div>
       <div class="flex flex-col items-start justify-end gap-6">
-        <p class="text-[16px] leading-[1.6] text-muted">
-          Every badge here is earned through verified client feedback on Clutch, reflecting our
-          commitment to on-time delivery, technical quality, and long-term partnerships.
-        </p>
-        <Button href="/contact-us/" variant="ghost">Contact Us</Button>
+        <p class="text-[16px] leading-[1.6] text-muted" {...b('lead', 'rich')} set:html={section.lead} />
+        <Button href={section.button.href} variant={section.button.variant}>{section.button.text}</Button>
       </div>
     </div>
 

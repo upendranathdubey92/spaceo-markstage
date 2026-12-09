@@ -1,22 +1,18 @@
 ---
-import SectionHead from './SectionHead.astro';
+import SplitHead from './sections/SplitHead.astro';
+import type { SectionProps } from './sections/plan';
 import { whyUs } from '../lib/content';
+
+/* The cards are the `whyus` collection; the copy is the page's. */
+interface Props extends SectionProps {
+  mark?: Record<string, string>;
+}
+const { section, b, mark = {} } = Astro.props;
 ---
 
-<section id="why-us" class="border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]">
+<section id={section.id} class="border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]" {...mark}>
   <div class="mx-auto max-w-[1320px] px-[15px]">
-    <div class="grid gap-[30px] lg:grid-cols-[740px_minmax(0,520px)] lg:items-end" data-reveal>
-      <div>
-        <h2 class="t-section text-ink">
-          Why We&rsquo;re A Trusted Software<br class="hidden lg:inline" />Development Company
-        </h2>
-      </div>
-      <p class="text-[16px] leading-[24px] text-muted">
-        We focus on building software that makes a meaningful difference to your business. By
-        combining technical expertise with a business-first approach, we create solutions that
-        improve operations, enable growth, and adapt to changing needs.
-      </p>
-    </div>
+    <SplitHead section={section} b={b} />
 
     <div
       class="mt-[48px] grid gap-[30px] sm:grid-cols-2 lg:grid-cols-3"

@@ -1,38 +1,31 @@
 ---
-interface Item {
-  title: string;
-  body: string;
-}
-
-interface Props {
-  id?: string;
-  eyebrow?: string;
-  title: string;
-  lede?: string;
-  items: Item[];
-  band?: boolean;
-}
-
-const { id, eyebrow, title, lede, items, band = false } = Astro.props;
+import type { SectionProps } from './sections/plan';
+import type { AccordionSection } from '../lib/schema/sections';
 
 /* The live page draws several of these: the heading column on the left, an
    accordion on the right. The open one carries bracket marks at its corners
    and a minus; the closed ones a plus. The first is open. */
+interface Props extends SectionProps<AccordionSection> {
+  mark?: Record<string, string>;
+}
+const { section, b, mark = {} } = Astro.props;
+const items = section.items ?? [];
 ---
 
 <section
-  id={id}
-  class={`${band ? 'band ' : 'bg-bg '}border-b border-line py-10 lg:pb-[50px] lg:pt-[60px]`}
+  id={section.id}
+  class={`${section.band ? 'band ' : 'bg-bg '}border-b border-line py-10 lg:pb-[50px] lg:pt-[60px]`}
+  {...mark}
 >
   <div class="mx-auto max-w-[1320px] px-[15px]">
     <div class="grid gap-10 lg:grid-cols-2 lg:gap-16">
       <div data-reveal>
-        {eyebrow && <span class="eyebrow">{eyebrow}</span>}
-        <h2 class="t-section mt-2 text-ink"><Fragment set:html={title} /></h2>
-        {lede && <p class="mt-5 text-[16px] leading-[1.6] text-muted">{lede}</p>}
+        {section.eyebrow && <span class="eyebrow" {...b('eyebrow')} set:html={section.eyebrow} />}
+        <h2 class="t-section mt-2 text-ink" {...b('heading', 'rich')} set:html={section.heading} />
+        {section.lead && <p class="mt-5 text-[16px] leading-[1.6] text-muted" {...b('lead', 'rich')} set:html={section.lead} />}
       </div>
 
-      <div class="space-y-4" data-reveal-group>
+      <div class="space-y-4" data-reveal-group {...b('items', 'list')}>
         {
           items.map((it, i) => (
             <details class="faq acc group border border-[#e6e6e6] bg-white" open={i === 0} data-reveal>

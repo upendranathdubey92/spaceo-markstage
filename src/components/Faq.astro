@@ -1,16 +1,21 @@
 ---
+import type { SectionProps } from './sections/plan';
 import { faqs } from '../lib/content';
 
 /* Live section 16: a centred heading on a #F6F8FB band, then each question in
    its own white box with a hairline and a plus that becomes a minus. The first
-   one is open. */
+   one is open. The questions are the `faq` collection; the copy is the page's. */
+interface Props extends SectionProps {
+  mark?: Record<string, string>;
+}
+const { section, b, mark = {} } = Astro.props;
 ---
 
-<section id="faq" class="band border-b border-line py-10 lg:pb-[50px] lg:pt-[60px]">
+<section id={section.id} class="band border-b border-line py-10 lg:pb-[50px] lg:pt-[60px]" {...mark}>
   <div class="mx-auto max-w-[1320px] px-[15px]">
     <div class="text-center" data-reveal>
-      <span class="eyebrow">FAQs</span>
-      <h2 class="t-section mt-2 text-ink">Frequently Asked Questions</h2>
+      <span class="eyebrow" {...b('eyebrow')} set:html={section.eyebrow} />
+      <h2 class="t-section mt-2 text-ink" {...b('heading', 'rich')} set:html={section.heading} />
     </div>
 
     <div class="mt-[48px] space-y-5" data-reveal-group>

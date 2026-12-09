@@ -1,26 +1,27 @@
 ---
 import Button from '../Button.astro';
+import type { SectionProps } from '../sections/plan';
 import { caseStudies as projects } from '../../lib/content';
 
 /* Live stacks four hairline cards down the page and swaps the picture's side
-   on each one. It is not a carousel — that was a misread of the measurement. */
+   on each one. It is not a carousel — that was a misread of the measurement.
+   The projects are the `casestudies` collection; the copy is the page's. */
+interface Props extends SectionProps {
+  mark?: Record<string, string>;
+}
+const { section, b, mark = {} } = Astro.props;
 ---
 
-<section id="work" class="band border-b border-line py-10 lg:pb-[50px] lg:pt-[60px]">
+<section id={section.id} class="band border-b border-line py-10 lg:pb-[50px] lg:pt-[60px]" {...mark}>
   <div class="mx-auto max-w-[1320px] px-[15px]">
     <div class="grid gap-[30px] lg:grid-cols-[740px_minmax(0,520px)] lg:items-end" data-reveal>
       <div>
-        <span class="eyebrow">Success Stories</span>
-        <h2 class="t-section mt-2 text-ink">
-          Our Software Development Projects &amp; Case Studies
-        </h2>
+        <span class="eyebrow" {...b('eyebrow')} set:html={section.eyebrow} />
+        <h2 class="t-section mt-2 text-ink" {...b('heading', 'rich')} set:html={section.heading} />
       </div>
       <div class="flex flex-col items-start justify-end gap-6">
-        <p class="text-[16px] leading-[1.6] text-muted">
-          See what the right software development partner can do for your business, from launching
-          new products to automating operations and implementing AI-powered solutions.
-        </p>
-        <Button href="/our-work/" variant="ghost">See What We&rsquo;ve Built</Button>
+        <p class="text-[16px] leading-[1.6] text-muted" {...b('lead', 'rich')} set:html={section.lead} />
+        <Button href={section.button.href} variant={section.button.variant}>{section.button.text}</Button>
       </div>
     </div>
 

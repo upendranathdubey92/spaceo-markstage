@@ -1,35 +1,31 @@
 ---
 import Button from './Button.astro';
-
-interface Props {
-  id?: string;
-  title: string;
-  body: string;
-  cta: string;
-  href?: string;
-}
-const { id, title, body, cta, href = '/contact-us/' } = Astro.props;
+import type { SectionProps } from './sections/plan';
+import type { CtaSection } from '../lib/schema/sections';
 
 /* Live draws these bands left-aligned in two columns, over the same pair of
    radial gradients as the hero: the whole heading on the left, the paragraph
    and the red button on the right. */
+interface Props extends SectionProps<CtaSection> {
+  mark?: Record<string, string>;
+}
+const { section, b, mark = {} } = Astro.props;
 ---
 
 <section
-  id={id}
+  id={section.id}
   class="relative border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]"
   style="background-image: radial-gradient(at 0% 0%, rgba(163, 196, 35, 0.15) 0%, rgba(0, 0, 0, 0) 45%), radial-gradient(at 100% 20%, rgba(226, 60, 60, 0.08) 0%, rgba(0, 0, 0, 0) 45%)"
+  {...mark}
 >
   <div class="relative mx-auto max-w-[1320px] px-[15px]">
     <div class="grid items-start gap-[30px] lg:grid-cols-[740px_minmax(0,520px)]">
-      <h2 class="t-section text-ink" data-reveal>
-        <Fragment set:html={title} />
-      </h2>
+      <h2 class="t-section text-ink" data-reveal {...b('heading', 'rich')} set:html={section.heading} />
 
       <div data-reveal>
-        <p class="text-[16px] leading-[1.6] text-muted">{body}</p>
+        <p class="text-[16px] leading-[1.6] text-muted" {...b('lead', 'rich')} set:html={section.lead} />
         <div class="mt-7">
-          <Button href={href}>{cta}</Button>
+          <Button href={section.button.href} variant={section.button.variant}>{section.button.text}</Button>
         </div>
       </div>
     </div>

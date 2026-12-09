@@ -1,34 +1,30 @@
 ---
 import Button from './Button.astro';
+import type { SectionProps } from './sections/plan';
+import type { LogosSection } from '../lib/schema/sections';
 
-const clients = [
-  { name: 'Nike', src: '/live/clients/client-logo-01.svg', w: 74 },
-  { name: 'McAfee', src: '/live/clients/client-logo-02.svg', w: 114 },
-  { name: 'Naqel', src: '/live/clients/client-logo-03.svg', w: 75 },
-  { name: 'Saint Gobain', src: '/live/clients/client-logo-04.svg', w: 96 },
-  { name: 'Toshiba', src: '/live/clients/Toshiba.svg', w: 117 },
-  { name: 'HP', src: '/live/clients/hp.svg', w: 41 },
-];
+interface Props extends SectionProps<LogosSection> {
+  mark?: Record<string, string>;
+}
+const { section, b, mark = {} } = Astro.props;
+const clients = section.items ?? [];
 ---
 
-<section id="scaled" class="band overflow-hidden border-b border-line py-10 lg:pb-[60px] lg:pt-[60px]">
+<section id={section.id} class="band overflow-hidden border-b border-line py-10 lg:pb-[60px] lg:pt-[60px]" {...mark}>
   <div class="mx-auto max-w-[1320px] px-[15px]">
     <div class="grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_auto]">
       <div>
-        <h2 class="t-section text-ink" data-reveal>Businesses That Scaled With Us</h2>
-        <p class="mt-3 text-[16px] leading-[1.6] text-muted" data-reveal>
-          We don&rsquo;t just build software. We build long-term partnerships &mdash; and our 97%
-          client retention proves it.
-        </p>
+        <h2 class="t-section text-ink" data-reveal {...b('heading', 'rich')} set:html={section.heading} />
+        <p class="mt-3 text-[16px] leading-[1.6] text-muted" data-reveal {...b('lead', 'rich')} set:html={section.lead} />
       </div>
       <div data-reveal>
-        <Button href="/contact-us/" variant="ghost">Contact Us</Button>
+        <Button href={section.button.href} variant={section.button.variant}>{section.button.text}</Button>
       </div>
     </div>
   </div>
 
   {/* live runs the logos as a marquee that bleeds past both edges */}
-  <div class="marquee mt-10" aria-label="Clients we have worked with">
+  <div class="marquee mt-10" aria-label="Clients we have worked with" {...b('items', 'list')}>
     <ul class="marquee__row">
       {
         [...clients, ...clients].map((c, i) => (

@@ -1,140 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
-import { faqs, services } from '../lib/content';
+import { faqs, services, pageAt } from '../lib/content';
 import Header from '../components/Header.astro';
-import Hero from '../components/v2/HeroV2.astro';
-import KeyStats from '../components/v2/DataStrip.astro';
-import CtaBanner from '../components/CtaBanner.astro';
-import CaseStudies from '../components/v2/WorkScroller.astro';
-import Testimonials from '../components/Testimonials.astro';
-import CardGrid from '../components/CardGrid.astro';
-import Accordion from '../components/Accordion.astro';
-import ClientLogos from '../components/ClientLogos.astro';
-import Partners from '../components/Partners.astro';
-import Industries from '../components/Industries.astro';
-import TechStack from '../components/TechStack.astro';
-import Faq from '../components/Faq.astro';
-import Ratings from '../components/Ratings.astro';
-import Solutions from '../components/Solutions.astro';
-import WhyUs from '../components/WhyUs.astro';
-import HireDevelopers from '../components/HireDevelopers.astro';
-import Services from '../components/v2/ServiceIndex.astro';
-import Awards from '../components/Awards.astro';
+import Sections from '../components/sections/Sections.astro';
 import Footer from '../components/Footer.astro';
 import StickyCta from '../components/StickyCta.astro';
 
-const aiCards = [
-  {
-    icon: 'code',
-    title: 'AI-Powered Software Development',
-    body: 'We integrate AI features into custom applications, including chatbots, recommendation engines, and image or voice recognition. Tools like OpenAI and TensorFlow allow us to build intelligent user interactions.',
-  },
-  {
-    icon: 'chart',
-    title: 'Machine Learning for Smarter Decisions',
-    body: 'We apply machine learning models to detect patterns, predict outcomes, and automate decisions. Use cases include fraud detection, customer segmentation, and sentiment analysis using NLP techniques.',
-  },
-  {
-    icon: 'layers',
-    title: 'Big Data Engineering and Analytics',
-    body: 'We design data pipelines and analytics platforms to process large-scale data using Hadoop, Spark, and cloud tools, helping you uncover insights and make faster decisions.',
-  },
-  {
-    icon: 'target',
-    title: 'Computer Vision Software and Solutions',
-    body: 'We develop systems that analyze images and videos using deep learning and real-time processing for tasks like face recognition, defect detection, or content filtering.',
-  },
-];
-
-const responsibleAiCards = [
-  {
-    icon: 'lock',
-    title: 'Your Data, Your Control',
-    body: 'We do not train foundation models on client data. We work exclusively with model providers under contracts that prohibit training on your inputs and outputs. PII and sensitive fields are masked before reaching any third-party model.',
-  },
-  {
-    icon: 'badge',
-    title: 'Compliance, By Design',
-    body: 'Our compliance posture covers SOC 2 certification, ISO 27001 alignment, and HIPAA-ready frameworks for healthcare AI engagements. All data handling follows GDPR requirements by default, with region-specific residency options.',
-  },
-  {
-    icon: 'gauge',
-    title: 'Evaluation and Observability',
-    body: 'Every model we put into production is wrapped in an evaluation suite covering accuracy, hallucination rate, bias checks, latency, and cost, with continuous monitoring. We red-team new releases before they ship.',
-  },
-  {
-    icon: 'userCheck',
-    title: 'Human in the Loop',
-    body: 'For consequential decisions in hiring, lending, clinical, and legal workflows, we design human-review checkpoints into the process by default. A qualified human reviews and approves before any output influences a final decision.',
-  },
-];
-
-const processCards = [
-  {
-    icon: 'search',
-    step: '01',
-    title: 'Requirement Analysis',
-    body: 'Collaborate with stakeholders to define business goals, user journeys, and technical requirements. We conduct feasibility analysis, identify system dependencies, and document functional and non-functional requirements to ensure a clear development roadmap.',
-  },
-  {
-    icon: 'layout',
-    step: '02',
-    title: 'Planning & UI/UX Design',
-    body: 'Create detailed system architecture, database schemas, and API contracts. Our design team develops wireframes and interactive prototypes, focusing on usability, accessibility, and scalable design systems aligned with your product vision.',
-  },
-  {
-    icon: 'branch',
-    step: '03',
-    title: 'Agile Development Architecture',
-    body: 'Build modular, scalable applications using Agile sprints. We follow clean code practices, version control, and CI/CD pipelines while developing REST or GraphQL APIs, backend services, and integrations that align precisely with defined architecture.',
-  },
-  {
-    icon: 'shield',
-    step: '04',
-    title: 'QA Testing & Bug Fixing',
-    body: 'Ensure exceptional quality through automated and manual testing, including unit, integration, regression, and performance testing. We identify bottlenecks, security vulnerabilities, and edge cases to deliver stable and production-ready software solutions.',
-  },
-  {
-    icon: 'rocket',
-    step: '05',
-    title: 'Deployment & Go-Live',
-    body: 'Deploy applications using secure, scalable cloud environments with CI/CD pipelines. We handle environment configuration, containerization, and release management to ensure smooth production rollout with minimal downtime.',
-  },
-  {
-    icon: 'refresh',
-    step: '06',
-    title: 'Maintenance & Support',
-    body: 'Provide ongoing monitoring, performance optimization, and issue resolution. We manage updates, scalability enhancements, and security patches to ensure your software remains reliable, efficient, and aligned with evolving business needs.',
-  },
-];
-
-const engagementCards = [
-  {
-    icon: 'users',
-    title: 'Dedicated Team',
-    body: 'Get full-time developers working only on your project, managed directly by you or with our support. Ideal for long-term builds or scaling an existing product without hiring in-house.',
-  },
-  {
-    icon: 'clock',
-    title: 'Time & Material Model',
-    body: 'Flexible and best for projects with changing requirements. You pay for the actual time and resources used, making it easier to adapt the scope as the product evolves.',
-  },
-  {
-    icon: 'wallet',
-    title: 'Fixed Cost Model',
-    body: 'Set a clear scope, timeline, and budget from the start. This model works well for MVPs or projects with well-defined deliverables and limited variation.',
-  },
-  {
-    icon: 'userCheck',
-    title: 'Staff Augmentation',
-    body: 'Quickly add experienced developers to your in-house team without the overhead of hiring. We handle vetting, onboarding, and support so you can move faster.',
-  },
-];
-
-
-const title = 'AI-Powered Software Development Company | Space-O';
-const description =
-  'Partner with a software development company trusted since 2010. 300+ software solutions, 4,400+ mobile apps, 350+ web apps, and 500+ SaaS solutions delivered.';
+/* Every word on this page now lives in src/content/pages/home.json, which the
+   Markstage editor writes. This file only draws it. */
+const page = pageAt('/');
 
 const SITE = 'https://www.spaceotechnologies.com';
 
@@ -164,77 +38,14 @@ const faqSchema = {
 };
 ---
 
-<Base title={title} description={description} schema={[...serviceSchema, faqSchema]}>
+<Base
+  title={page.seo?.title ?? page.title}
+  description={page.seo?.description ?? ''}
+  schema={[...serviceSchema, faqSchema]}
+>
   <Header />
   <main id="main" tabindex="-1">
-    <Hero />
-    <ClientLogos />
-    <Ratings />
-    <Services />
-    <KeyStats />
-
-    <CtaBanner
-      title="Got a Business Idea? <br />Ready to Take it Digital?"
-      body="We build powerful software, mobile, web, and AI solutions designed to solve real business challenges. Our team brings the right technical expertise to create secure, scalable, and high-performing digital experiences."
-      cta="Book a Free Consultation"
-    />
-
-    <Partners />
-    <CaseStudies />
-    <Testimonials />
-    <Solutions />
-
-    <CtaBanner
-      title="Calculate Your Software Development Cost"
-      body="Get a personalized cost estimate based on your project requirements. Enter a few details to see your estimated development cost instantly."
-      cta="Calculate the Cost"
-      href="/contact-us/"
-    />
-
-    <Accordion
-      id="applied-ai"
-      band
-      eyebrow="Integrates AI"
-      title="How Space-O Technologies Integrates <br class='hidden lg:inline' />AI and Emerging Technologies"
-      lede="We design and build custom AI-driven solutions that solve real business problems, from automating workflows to analyzing data and improving decision-making."
-      items={aiCards}
-    />
-
-
-    <WhyUs />
-
-    <Awards />
-
-    <Accordion
-      id="responsible-ai"
-      eyebrow="Responsible AI Framework"
-      title="Responsible AI, Built for Enterprise Scrutiny"
-      lede="Production AI demands more than a working model. Every AI system we ship is engineered for data privacy, regulatory compliance, and ongoing safety: by default, not as an add-on."
-      items={responsibleAiCards}
-    />
-
-    <CardGrid
-      id="process"
-      invert
-      timeline
-      eyebrow="Our Process"
-      title="Our Framework for Building <br class='hidden lg:inline' /> Scalable Software"
-      lede="We bring together product discovery, technical architecture, development, testing, and deployment to create software that performs beyond launch. Every stage is aligned with your business requirements, technical priorities, user needs, and long-term growth plans."
-      cards={processCards}
-    />
-
-    <Accordion
-      id="engagement"
-      eyebrow="Choose Fits For Project"
-      title="Engagement Models We Offer"
-      lede="Choose the engagement model that fits your project needs. Whether you need a dedicated team, extra developers, or a fixed-cost solution for a well-defined scope, we have a model that works for you."
-      items={engagementCards}
-      columns={2}
-    />
-    <HireDevelopers />
-    <Industries />
-    <TechStack />
-    <Faq />
+    <Sections sections={page.sections} />
   </main>
   <StickyCta />
   <Footer />

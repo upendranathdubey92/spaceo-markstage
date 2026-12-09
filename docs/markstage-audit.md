@@ -65,3 +65,46 @@ Three separate causes, all ours:
 
 Steps 1 and 2 do not touch the design. Step 3 is where the "pixel to pixel" requirement has to be
 held: the components stay exactly as they are, only their data moves.
+
+---
+
+## Update, 2026-12-09 — the homepage is now a Markstage page entry
+
+The gap this audit opened at the top ("`bind()` is called zero times, the editor has no page to
+edit") is closed for the homepage.
+
+**What changed**
+
+- `src/content/pages/home.json` — the page: `uri`, `title`, `seo`, and a **21-entry `sections`
+  list**, each `{ discriminant, value }`. Every word that used to be typed into a `.astro` file
+  is in here.
+- `markstage.config.mjs` — a **`pages` collection** (`url: '{uri}'`), and a **`schema`** key
+  pointing at `markstage/page-fields.mjs`, the field schema that tells the editor what each kind
+  of section holds. The editor's "Add section" now offers **17 kinds**.
+- `src/components/sections/Sections.astro` — draws the list, one component per `discriminant`.
+- `src/components/sections/plan.ts` — one `sectionBinder(i)` and one `bindSection(i)` per section.
+- `src/components/sections/SplitHead.astro` — live's 740/520 header, bound once instead of eleven
+  times.
+- `src/lib/markstage/bind.ts` — the re-export the section components import.
+- `src/lib/schema/sections.ts` — what the build accepts; `markstage/page-fields.mjs` must agree.
+- `src/pages/index.astro` went from **235 lines of copy and imports to 50 lines** that only draw.
+- `HireDevelopers.astro` is gone: on live it is just another call-to-action band, so it is now a
+  `cta` section like the other three.
+
+**Verified**
+
+- Normal build: **0** `data-ms-` attributes anywhere. The site's output is unchanged.
+- `MARKSTAGE_EDITOR=1` build: **21 `data-ms-section`** marks and **143 `data-ms-field`** bindings.
+- Round trip against the pre-refactor build: **1422 elements before, 1422 after**, and the only
+  differences are the three `data-reveal` attributes that moved onto the process section's header
+  wrapper when it started using `SplitHead`, plus the two hidden inputs the footer script fills in
+  at runtime. Tags, classes, attributes and text are otherwise identical.
+- In the editor: Pages → Home opens with the section outline (1. Hero … 21. FAQ), the Visual tab
+  renders the real page, and clicking the hero `<h1>` makes it `contenteditable` and focused
+  (`class="t-display text-ink ms-hover ms-editing"`).
+- 16 pages, 0 failed requests, 0 console errors; headings and eyebrows still identical to live.
+
+**Still hand-built**
+
+The other 15 pages are still `.astro` files with their copy inline. They can follow the same
+shape — one JSON entry each, the same section kinds — but none of them is section-built yet.

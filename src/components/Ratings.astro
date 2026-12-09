@@ -1,24 +1,21 @@
 ---
-import SectionHead from './SectionHead.astro';
+import SplitHead from './sections/SplitHead.astro';
+import type { SectionProps } from './sections/plan';
 import { ratings } from '../lib/content';
 
 /* Live section 02. The score itself is drawn inside each badge SVG, so no
-   number is written here — nothing to get wrong or invent. */
+   number is written here — nothing to get wrong or invent.
+   The badges are the `ratings` collection; the copy is the page's. */
+interface Props extends SectionProps {
+  mark?: Record<string, string>;
+}
+const { section, b, mark = {} } = Astro.props;
 ---
 
-<section id="ratings" class="border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]">
+<section id={section.id} class="border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]" {...mark}>
   <div class="mx-auto max-w-[1320px] px-[15px]">
     {/* live keeps the heading on the left and the lede on the right */}
-    <div class="grid gap-[30px] lg:grid-cols-[740px_minmax(0,520px)] lg:items-end" data-reveal>
-      <div>
-        <span class="eyebrow">Industry Trust</span>
-        <h2 class="t-section mt-2 text-ink">Recognized Across<br class="hidden lg:inline" />Top Platforms</h2>
-      </div>
-      <p class="text-[16px] leading-[24px] text-muted">
-        Consistently top-rated by the clients we serve and the platforms that evaluate us &mdash;
-        our ratings reflect 16+ years of delivering results.
-      </p>
-    </div>
+    <SplitHead section={section} b={b} />
 
     <ul class="mt-[48px] grid gap-[30px] sm:grid-cols-3" data-reveal-group>
       {

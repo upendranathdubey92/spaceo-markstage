@@ -1,48 +1,49 @@
 ---
 import Button from '../Button.astro';
+import type { SectionProps } from '../sections/plan';
+import type { HeroSection } from '../../lib/schema/sections';
 
 /* The live hero, measured: a 1070px centred column; h1 58px/600 with a
    69.6px line-height and 20px under it; lede 16px/400 with 32px under it;
    then a white card 113px tall (radius 12, 1px #f0f0f0, shadow
    0 4px 20px rgba(0,0,0,.06)) holding three stats; then the two buttons.
    Section padding 140px top, 80px bottom. */
-const stats = [
-  ['50+', 'AI Systems Shipped to Production'],
-  ['30+', 'AI Engineers and Prompt Specialists'],
-  ['5', 'Unicorn Products Built'],
-];
+interface Props extends SectionProps<HeroSection> {
+  mark?: Record<string, string>;
+}
+const { section, b, mark = {} } = Astro.props;
+const stats = section.stats ?? [];
 ---
 
 <section
     class="relative bg-bg pb-14 pt-10 lg:pb-20 lg:pt-[76px]"
     style="background-image: radial-gradient(at 0% 0%, rgba(163, 196, 35, 0.15) 0%, rgba(0, 0, 0, 0) 45%), radial-gradient(at 100% 20%, rgba(226, 60, 60, 0.08) 0%, rgba(0, 0, 0, 0) 45%)"
+    {...mark}
   >
   <div class="relative mx-auto max-w-[1110px] px-5 text-center">
-    <h1 class="t-display text-ink" data-reveal>AI-Powered Software Development Company</h1>
+    <h1 class="t-display text-ink" data-reveal {...b('heading', 'rich')} set:html={section.heading} />
 
-    <p class="mt-5 text-[16px] leading-[1.6] text-muted" data-reveal>
-      Space-O Technologies delivers AI-powered custom software development for startups,
-      enterprises, and global brands. We build scalable software solutions that streamline
-      operations, improve decision-making, and accelerate business growth through AI and modern
-      engineering. Trusted by 1,200+ clients since 2010, including Nike, McAfee, Toshiba, and HP.
-    </p>
+    <p class="mt-5 text-[16px] leading-[1.6] text-muted" data-reveal {...b('lead', 'rich')} set:html={section.lead} />
 
-    <dl class="panel mt-8 grid grid-cols-1 px-6 py-[14px] sm:grid-cols-3" data-reveal-group>
+    <dl class="panel mt-8 grid grid-cols-1 px-6 py-[14px] sm:grid-cols-3" data-reveal-group {...b('stats', 'list')}>
       {
-        stats.map(([v, l], i) => (
+        stats.map((s, i) => (
           <div class={`px-4 py-3 ${i ? 'sm:border-l sm:border-line' : ''}`} data-reveal>
-            <dt class="t-metric text-[#403b3b]">
-              {v}
+            <dt class="t-metric text-[#403b3b]" {...b(`stats.${i}.value`)}>
+              {s.value}
             </dt>
-            <dd class="mt-2 text-[16px] leading-[1.4] text-[#1a1a1a]">{l}</dd>
+            <dd class="mt-2 text-[16px] leading-[1.4] text-[#1a1a1a]" {...b(`stats.${i}.label`)}>{s.label}</dd>
           </div>
         ))
       }
     </dl>
 
-    <div class="mt-8 flex flex-wrap items-center justify-center gap-4" data-reveal>
-      <Button href="/contact-us/" size="lg" arrow={false}>Book a Strategy Call</Button>
-      <Button href="/our-work/" variant="ghost" size="lg" arrow={false}>View Our Work</Button>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-4" data-reveal {...b('buttons', 'list')}>
+      {
+        section.buttons.map((btn) => (
+          <Button href={btn.href} variant={btn.variant} size="lg" arrow={btn.arrow !== false}>{btn.text}</Button>
+        ))
+      }
     </div>
   </div>
 </section>

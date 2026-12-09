@@ -1,69 +1,38 @@
 ---
-import type { IconName } from '../lib/icons';
+import SplitHead from './sections/SplitHead.astro';
+import type { SectionProps } from './sections/plan';
+import type { ProcessSection } from '../lib/schema/sections';
 
-interface Card {
-  title: string;
-  body: string;
-  step?: string;
-  icon?: IconName;
+interface Props extends SectionProps<ProcessSection> {
+  mark?: Record<string, string>;
 }
-
-interface Props {
-  id?: string;
-  index?: string;
-  eyebrow?: string;
-  title: string;
-  lede?: string;
-  cards: Card[];
-  columns?: 2 | 3;
-  timeline?: boolean;
-  invert?: boolean;
-}
-
-const {
-  id,
-  eyebrow,
-  title,
-  lede,
-  cards,
-  columns = 3,
-  timeline = false,
-  invert = false,
-} = Astro.props;
-
-const cols = columns === 2 ? 'lg:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3';
+const { section, b, mark = {} } = Astro.props;
+const cards = section.items ?? [];
 ---
 
 <section
-  id={id}
-  class={`${invert ? 'band' : 'bg-bg'} border-b border-line py-10 lg:pb-[50px] lg:pt-[60px]`}
+  id={section.id}
+  class={`${section.invert ? 'band' : 'bg-bg'} border-b border-line py-10 lg:pb-[50px] lg:pt-[60px]`}
+  {...mark}
 >
   <div class="mx-auto max-w-[1320px] px-[15px]">
-    <div class="grid gap-[30px] lg:grid-cols-[740px_minmax(0,520px)] lg:items-end">
-      <div data-reveal>
-        {eyebrow && <span class="eyebrow">{eyebrow}</span>}
-        <h2 class:list={[eyebrow && 'mt-2', 't-section text-ink']}><Fragment set:html={title} /></h2>
-      </div>
-      {lede && (
-        <p class="text-[16px] leading-[24px] text-muted" data-reveal>{lede}</p>
-      )}
-    </div>
+    <SplitHead section={section} b={b} />
 
     {/* live: 30px/24px padding, a 22px title held clear of the grey numeral
         pinned top right, and the corner brackets on the first card only */}
-    <div class={`mb-[30px] mt-[48px] grid gap-[30px] ${cols}`} data-reveal-group>
+    <div class="mb-[30px] mt-[48px] grid gap-[30px] sm:grid-cols-2 lg:grid-cols-3" data-reveal-group {...b('items', 'list')}>
       {cards.map((c, i) => (
         <div
           class:list={[i === 0 && 'card-brackets', 'relative border border-[#e6e6e6] px-6 py-[30px]']}
           data-reveal
         >
-          <h3 class="mb-2.5 pr-20 text-[22px] font-semibold leading-[30.8px] text-ink">{c.title}</h3>
-          {(timeline || c.step) && (
+          <h3 class="mb-2.5 pr-20 text-[22px] font-semibold leading-[30.8px] text-ink" {...b(`items.${i}.title`)}>{c.title}</h3>
+          {c.step && (
             <span class="numeral absolute right-5 top-[5px] select-none" aria-hidden="true">
-              {c.step ?? String(i + 1).padStart(2, '0')}
+              {c.step}
             </span>
           )}
-          <p class="text-[16px] leading-[24px] text-muted">{c.body}</p>
+          <p class="text-[16px] leading-[24px] text-muted" {...b(`items.${i}.body`, 'rich')}>{c.body}</p>
         </div>
       ))}
     </div>

@@ -1,24 +1,20 @@
 ---
+import SplitHead from './sections/SplitHead.astro';
+import type { SectionProps } from './sections/plan';
 import { techStack } from '../lib/content';
 
 /* Live: a white band, a 200px label column, then square 50px-tall chips with
-   a 24px icon. Every chip is the same height whatever its icon. */
+   a 24px icon. Every chip is the same height whatever its icon.
+   The rows are the `techstack` collection; the copy is the page's. */
+interface Props extends SectionProps {
+  mark?: Record<string, string>;
+}
+const { section, b, mark = {} } = Astro.props;
 ---
 
-<section id="stack" class="border-b border-line bg-bg py-10 lg:pb-[40px] lg:pt-[60px]">
+<section id={section.id} class="border-b border-line bg-bg py-10 lg:pb-[40px] lg:pt-[60px]" {...mark}>
   <div class="mx-auto max-w-[1320px] px-[15px]">
-    <div class="grid gap-[30px] lg:grid-cols-[740px_minmax(0,520px)] lg:items-end" data-reveal>
-      <div>
-        <span class="eyebrow">Proven Technologies</span>
-        <h2 class="t-section mt-2 text-ink">
-          Technology Stack We Use to <br class="hidden lg:inline" />Develop Custom Software
-        </h2>
-      </div>
-      <p class="text-[16px] leading-[24px] text-muted">
-        Being a software development company, we bring proven technologies together to create
-        solutions aligned with your performance, scalability, and security requirements.
-      </p>
-    </div>
+    <SplitHead section={section} b={b} />
 
     <div class="mt-[48px] flex flex-col" data-reveal-group>
       {

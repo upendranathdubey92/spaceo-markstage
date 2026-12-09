@@ -1,0 +1,612 @@
+{
+  "uri": "/",
+  "title": "Home",
+  "seo": {
+    "title": "AI-Powered Software Development Company | Space-O",
+    "description": "Partner with a software development company trusted since 2010. 300+ software solutions, 4,400+ mobile apps, 350+ web apps, and 500+ SaaS solutions delivered."
+  },
+  "sections": [
+    {
+      "discriminant": "hero",
+      "value": {
+        "heading": "AI-Powered Software Development Company",
+        "lead": "Space-O Technologies delivers AI-powered custom software development for startups, enterprises, and global brands. We build scalable software solutions that streamline operations, improve decision-making, and accelerate business growth through AI and modern engineering. Trusted by 1,200+ clients since 2010, including Nike, McAfee, Toshiba, and HP.",
+        "stats": [
+          {
+            "value": "50+",
+            "label": "AI Systems Shipped to Production"
+          },
+          {
+            "value": "30+",
+            "label": "AI Engineers and Prompt Specialists"
+          },
+          {
+            "value": "5",
+            "label": "Unicorn Products Built"
+          }
+        ],
+        "buttons": [
+          {
+            "text": "Book a Strategy Call",
+            "href": "/contact-us/",
+            "variant": "primary",
+            "arrow": false
+          },
+          {
+            "text": "View Our Work",
+            "href": "/our-work/",
+            "variant": "ghost",
+            "arrow": false
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "clientLogos",
+      "value": {
+        "id": "scaled",
+        "heading": "Businesses That Scaled With Us",
+        "lead": "We don’t just build software. We build long-term partnerships — and our 97% client retention proves it.",
+        "button": {
+          "text": "Contact Us",
+          "href": "/contact-us/",
+          "variant": "ghost"
+        },
+        "items": [
+          {
+            "name": "Nike",
+            "src": "/live/clients/client-logo-01.svg",
+            "w": 74
+          },
+          {
+            "name": "McAfee",
+            "src": "/live/clients/client-logo-02.svg",
+            "w": 114
+          },
+          {
+            "name": "Naqel",
+            "src": "/live/clients/client-logo-03.svg",
+            "w": 75
+          },
+          {
+            "name": "Saint Gobain",
+            "src": "/live/clients/client-logo-04.svg",
+            "w": 96
+          },
+          {
+            "name": "Toshiba",
+            "src": "/live/clients/Toshiba.svg",
+            "w": 117
+          },
+          {
+            "name": "HP",
+            "src": "/live/clients/hp.svg",
+            "w": 41
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "ratings",
+      "value": {
+        "id": "ratings",
+        "eyebrow": "Industry Trust",
+        "heading": "Recognized Across<br class=\"hidden lg:inline\" />Top Platforms",
+        "lead": "Consistently top-rated by the clients we serve and the platforms that evaluate us — our ratings reflect 16+ years of delivering results."
+      }
+    },
+    {
+      "discriminant": "services",
+      "value": {
+        "id": "capabilities",
+        "eyebrow": "Our Services",
+        "heading": "Services We Offer to Power Your Business Growth",
+        "lead": "Your software development partner for building new solutions, transforming legacy systems, automating business processes, and integrating APIs and AI around your unique business requirements.",
+        "button": {
+          "text": "Start Your Project Today",
+          "href": "/contact-us/",
+          "variant": "ghost"
+        },
+        "tabs": [
+          {
+            "id": "software",
+            "icon": "code",
+            "tab": "Software Development Services",
+            "title": "AI-Powered Software Development Services",
+            "body": "An AI-powered software development company delivering results since 2010, we build reliable, scalable solutions across healthcare, fintech, retail, and enterprise systems. With 300+ solutions and 500+ SaaS products delivered, we specialize in custom software, SaaS platforms, and MVP development, using modern architectures, QA, and DevOps to ensure faster time to market and outcomes aligned with business needs.",
+            "metric": "300+",
+            "metricLabel": "solutions delivered",
+            "links": [
+              "Enterprise Software Development Services",
+              "Software Development Outsourcing",
+              "Healthcare Software Development Services",
+              "Fintech Software Development Services",
+              "ERP Software Development Services",
+              "Software Maintenance Services",
+              "SaaS Development Services",
+              "MVP Development Services",
+              "CMS Development Services",
+              "CRM Development Service",
+              "Full-Stack Development Services",
+              "API Development Services"
+            ]
+          },
+          {
+            "id": "mobile",
+            "icon": "mobile",
+            "tab": "Mobile Development Services",
+            "title": "Mobile Development Services",
+            "body": "We design, develop, and deploy native and cross-platform mobile applications for iOS, Android, iPadOS, and hybrid environments, serving startups and enterprises. With 4,400+ apps delivered across B2B, B2C, and on-demand use cases, our team leverages modern frameworks, scalable architectures, and secure backend integrations, along with automated testing and CI/CD pipelines, to deliver high-performance, store-compliant mobile applications.",
+            "metric": "4,400+",
+            "metricLabel": "apps delivered",
+            "links": [
+              "Mobile App Development Services",
+              "Enterprise Mobile App Development",
+              "B2B Mobile App Development",
+              "Android App Development Services",
+              "iOS App Development Services",
+              "iPad App Development Services",
+              "Cross-Platform App Development Services",
+              "React Native App Development",
+              "On-Demand App Development Services"
+            ]
+          },
+          {
+            "id": "web",
+            "icon": "globe",
+            "tab": "Web Development Services",
+            "title": "Web Development Services",
+            "body": "We design and develop high-performance websites, web apps, and enterprise portals using modern stacks like PHP, Laravel, Node.js, Angular, and Ruby on Rails. With 350+ solutions delivered, we build PWAs, B2B platforms, and full-stack apps using scalable architectures and secure APIs to ensure fast, SEO-ready experiences with long-term scalability.",
+            "metric": "350+",
+            "metricLabel": "web solutions",
+            "links": [
+              "Web Development Services",
+              "Enterprise Web Application Development Services",
+              "Web Application Development Services",
+              "PWA Development Services",
+              "Web Portal Development Services",
+              "B2B Web Portal Development Services",
+              "Backend Development Services",
+              "Frontend Development Services",
+              "PHP Development Services",
+              "Laravel Development Services",
+              "Node.js Development Services",
+              "Angular Development",
+              "RoR Development Services"
+            ]
+          },
+          {
+            "id": "ai",
+            "icon": "spark",
+            "tab": "AI Development Services",
+            "title": "AI Development Services",
+            "body": "We engineer AI solutions that move beyond experimentation into production workflows. From generative AI and conversational systems to custom agents, computer vision, and machine learning models, we build scalable solutions with robust data pipelines and deployment frameworks. Our approach ensures seamless integration, strong governance, and reliable performance at scale.",
+            "metric": "50+",
+            "metricLabel": "AI systems in production",
+            "links": [
+              "AI Development Services",
+              "Gen AI Development Services",
+              "GenAI Integration Services",
+              "AI Chatbot Development Services",
+              "AI Agent Development Services",
+              "Computer Vision Dev Services",
+              "ML Development Services",
+              "LLM Development Services",
+              "AI App Development Services",
+              "Predictive Analytics Development",
+              "AI Deployment Services",
+              "AI Maintenance and Support"
+            ]
+          },
+          {
+            "id": "servicenow",
+            "icon": "layers",
+            "tab": "ServiceNow Development Services",
+            "title": "ServiceNow Development Services",
+            "body": "As a ServiceNow development partner, we manage the full platform lifecycle, including implementation, integration, migration, managed services, and support. Our certified team designs scalable workflows, integrates systems via APIs, and optimizes the Now Platform across ITSM, ITOM, and custom modules. We focus on automation, data consistency, and governance to improve efficiency and ensure reliable, enterprise-grade performance.",
+            "metric": null,
+            "metricLabel": null,
+            "links": [
+              "ServiceNow Development Services",
+              "ServiceNow Implementation Services",
+              "ServiceNow Integration Services",
+              "ServiceNow Migration Services",
+              "ServiceNow Managed Services",
+              "ServiceNow Support Services"
+            ]
+          },
+          {
+            "id": "hire",
+            "icon": "users",
+            "tab": "Hire Dedicated Developers",
+            "title": "Hire Dedicated Developers",
+            "body": "Scale your engineering capacity with vetted, dedicated developers across AI, mobile, web, backend, and full-stack roles. With 180+ engineers and delivery expertise since 2010, our team integrates seamlessly with your in-house processes, aligning with your tools, sprint cycles, and governance models. We follow structured onboarding, secure development practices, and agile execution to ensure consistent velocity, code quality, and long-term maintainability.",
+            "metric": "180+",
+            "metricLabel": "engineers on staff",
+            "links": [
+              "Hire Software Developers",
+              "Hire Prompt Engineers",
+              "Hire AI Developers",
+              "Hire Mobile App Developers",
+              "Hire Android Developers",
+              "Hire iOS App Developers",
+              "Hire MVP Developers",
+              "Hire API Developers",
+              "Hire Backend Developers",
+              "Hire Web Developers",
+              "Hire Full Stack Developers",
+              "Hire RoR Developers",
+              "Hire Fintech Software Developers",
+              "Hire Generative AI Developers",
+              "Hire Chatbot Developers",
+              "Hire AI Agent Developers",
+              "Hire LLM Developers"
+            ]
+          },
+          {
+            "id": "consulting",
+            "icon": "compass",
+            "tab": "IT Consulting Services",
+            "title": "IT Consulting Services",
+            "body": "Our consultants partner with you to architect and execute a results-driven IT strategy, covering AI/ML adoption, ERP selection, and platform modernization. Leveraging proven expertise since 2010, we assess your current architecture, define a scalable target state, and deliver a structured roadmap with clear milestones, risk mitigation, and governance.",
+            "metric": "16 yrs",
+            "metricLabel": "of delivery experience",
+            "links": [
+              "IT Consulting Services",
+              "AI Consulting Services",
+              "Generative AI Consulting Services",
+              "Computer Vision Consulting",
+              "ML Consulting Services",
+              "Software Development Consulting",
+              "App Development Consulting",
+              "ERP Consulting Services",
+              "Odoo Consulting Services",
+              "ServiceNow Consulting Services",
+              "Web Development Consulting Services",
+              "ReactJS Consulting Services",
+              "Node.js Consulting Services",
+              "Laravel Consulting Services",
+              "Ruby on Rails Consulting Services"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "keyStats",
+      "value": {
+        "id": "numbers",
+        "eyebrow": "Key Stats",
+        "heading": "Technology-Driven. Human-Powered. AI-Focused.",
+        "lead": "Years of experience. Thousands of successful projects. Businesses that continue to trust us. Explore the numbers that reflect our expertise, capabilities, and commitment to delivering software that drives business growth.",
+        "items": [
+          {
+            "value": "16+",
+            "label": "Years in Software Engineering"
+          },
+          {
+            "value": "1200+",
+            "label": "Happy Clients"
+          },
+          {
+            "value": "300+",
+            "label": "Software Solutions Developed"
+          },
+          {
+            "value": "97%",
+            "label": "Client Retention"
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "heading": "Got a Business Idea? <br />Ready to Take it Digital?",
+        "lead": "We build powerful software, mobile, web, and AI solutions designed to solve real business challenges. Our team brings the right technical expertise to create secure, scalable, and high-performing digital experiences.",
+        "button": {
+          "text": "Book a Free Consultation",
+          "href": "/contact-us/"
+        }
+      }
+    },
+    {
+      "discriminant": "partners",
+      "value": {
+        "id": "partners",
+        "eyebrow": "Our Partnerships",
+        "heading": "Trusted by Leading AI &amp; Cloud Technology Platforms",
+        "lead": "Our expertise across AWS, OpenAI, and Claude strengthens our ability to deliver custom software, mobile, web, and AI solutions built for performance, security, and scale.",
+        "items": [
+          {
+            "name": "OpenAI Select Partner",
+            "src": "/live/partners/OpenAI-Select-Partner-Badge.svg"
+          },
+          {
+            "name": "AWS Partner",
+            "src": "/live/partners/aws-partner.svg"
+          },
+          {
+            "name": "Claude Certified Architect",
+            "src": "/live/partners/Claude-Certified-Architect.svg"
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "work",
+      "value": {
+        "id": "work",
+        "eyebrow": "Success Stories",
+        "heading": "Our Software Development Projects &amp; Case Studies",
+        "lead": "See what the right software development partner can do for your business, from launching new products to automating operations and implementing AI-powered solutions.",
+        "button": {
+          "text": "See What We’ve Built",
+          "href": "/our-work/",
+          "variant": "ghost"
+        }
+      }
+    },
+    {
+      "discriminant": "testimonials",
+      "value": {
+        "id": "clients",
+        "eyebrow": "Clients",
+        "heading": "Clients Love Space-O Technologies",
+        "scoreLabels": [
+          "Quality",
+          "Schedule",
+          "Cost",
+          "Willing to Refer"
+        ],
+        "items": [
+          {
+            "sector": "Medical",
+            "project": "Custom Software Development for Medical Devices Company",
+            "summary": "Space-O Technologies develops a custom software system for a medical devices company. The team has integrated the system with the client’s existing processes and implemented encryption and security protocols.",
+            "quote": "Their deep understanding of the medical industry and commitment to tailored solutions has impressed us the most.",
+            "body": "Space-O Technologies has delivered a system that has significantly improved the client’s data protection and compliance processes. The team has a deep understanding of the medical industry and outstanding project management. Space-O Technologies communicates clearly and delivers work on schedule.",
+            "name": "Semin Oktay",
+            "role": "Owner, CardioMed Device Consultants",
+            "place": "Edgewater, Maryland"
+          },
+          {
+            "sector": "Consumer products & services",
+            "project": "Software Dev for Map-Based Dispatch Solutions Provider",
+            "summary": "Space-O Technologies has developed an MVP for a map-based dispatch solutions provider’s product. The team has built a map-based dispatch system using Google Maps, accessible through web and native mobile apps.",
+            "quote": "There is a high level of talent, and the company focuses on hiring the right individuals for the job.",
+            "body": "Space-O Technologies has successfully delivered the MVP and is now moving forward with its second version. The team manages the project well, ensuring they promptly address issues and meet the client’s needs. They also showcase a high level of talent and communicate via email and online meetings.",
+            "name": "Anonymous",
+            "role": "Founder, Map-Based Dispatch Solutions Provider",
+            "place": "Toronto, Ontario"
+          },
+          {
+            "sector": "Education",
+            "project": "Custom Software Dev for Education Solutions Initiative",
+            "summary": "Space-O Technologies has built custom software for an education solutions initiative. The team has worked on features such as offline functionality, personalized learning paths, and progress tracking.",
+            "quote": "Their project management was excellent.",
+            "body": "Thanks to Space-O Technologies, the client has reached communities that were previously excluded from digital education. The team has delivered every milestone on time and is responsive to the client’s needs. Moreover, their resources maintain open communication and adapt quickly to feedback.",
+            "name": "Soraya Fouladi",
+            "role": "CEO, JARA",
+            "place": "San Francisco, California"
+          },
+          {
+            "sector": "Medical",
+            "project": "Custom Platform Development for Medical Device Co",
+            "summary": "Space-O Technologies has developed a custom platform for a medical device company. The team has built a UI, integrated a backend system, and incorporated workflow tools for project management.",
+            "quote": "They went beyond just building software by aligning their work with our mission and user base.",
+            "body": "Space-O Technologies has delivered a user-friendly platform that improves efficiency in component organization and streamlines inventory updates. The team’s project management is outstanding; they have delivered on time and communicated clearly. Their understanding of the client’s niche stands out.",
+            "name": "Julie Schulte",
+            "role": "CEO & Co-Founder, Chamfr",
+            "place": "Oakland, California"
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "solutions",
+      "value": {
+        "id": "solutions",
+        "eyebrow": "Customizable &amp; Scalable",
+        "heading": "AI-Integrated Custom Software Solutions We Develop",
+        "lead": "Partner with a software development company that delivers intelligent, customized software across CRM, ERP, fleet, and learning management systems, built to enhance efficiency and automate routine business processes."
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "heading": "Calculate Your Software Development Cost",
+        "lead": "Get a personalized cost estimate based on your project requirements. Enter a few details to see your estimated development cost instantly.",
+        "button": {
+          "text": "Calculate the Cost",
+          "href": "/contact-us/"
+        }
+      }
+    },
+    {
+      "discriminant": "accordion",
+      "value": {
+        "id": "applied-ai",
+        "band": true,
+        "eyebrow": "Integrates AI",
+        "heading": "How Space-O Technologies Integrates <br class=\"hidden lg:inline\" />AI and Emerging Technologies",
+        "lead": "We design and build custom AI-driven solutions that solve real business problems, from automating workflows to analyzing data and improving decision-making.",
+        "items": [
+          {
+            "title": "AI-Powered Software Development",
+            "body": "We integrate AI features into custom applications, including chatbots, recommendation engines, and image or voice recognition. Tools like OpenAI and TensorFlow allow us to build intelligent user interactions."
+          },
+          {
+            "title": "Machine Learning for Smarter Decisions",
+            "body": "We apply machine learning models to detect patterns, predict outcomes, and automate decisions. Use cases include fraud detection, customer segmentation, and sentiment analysis using NLP techniques."
+          },
+          {
+            "title": "Big Data Engineering and Analytics",
+            "body": "We design data pipelines and analytics platforms to process large-scale data using Hadoop, Spark, and cloud tools, helping you uncover insights and make faster decisions."
+          },
+          {
+            "title": "Computer Vision Software and Solutions",
+            "body": "We develop systems that analyze images and videos using deep learning and real-time processing for tasks like face recognition, defect detection, or content filtering."
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "whyUs",
+      "value": {
+        "id": "why-us",
+        "heading": "Why We’re A Trusted Software<br class=\"hidden lg:inline\" />Development Company",
+        "lead": "We focus on building software that makes a meaningful difference to your business. By combining technical expertise with a business-first approach, we create solutions that improve operations, enable growth, and adapt to changing needs."
+      }
+    },
+    {
+      "discriminant": "awards",
+      "value": {
+        "id": "awards",
+        "eyebrow": "Awards &amp; Recognition",
+        "heading": "Awards &amp; Recognition for Software Development Excellence",
+        "lead": "Every badge here is earned through verified client feedback on Clutch, reflecting our commitment to on-time delivery, technical quality, and long-term partnerships.",
+        "button": {
+          "text": "Contact Us",
+          "href": "/contact-us/",
+          "variant": "ghost"
+        }
+      }
+    },
+    {
+      "discriminant": "accordion",
+      "value": {
+        "id": "responsible-ai",
+        "eyebrow": "Responsible AI Framework",
+        "heading": "Responsible AI, Built for Enterprise Scrutiny",
+        "lead": "Production AI demands more than a working model. Every AI system we ship is engineered for data privacy, regulatory compliance, and ongoing safety: by default, not as an add-on.",
+        "items": [
+          {
+            "title": "Your Data, Your Control",
+            "body": "We do not train foundation models on client data. We work exclusively with model providers under contracts that prohibit training on your inputs and outputs. PII and sensitive fields are masked before reaching any third-party model."
+          },
+          {
+            "title": "Compliance, By Design",
+            "body": "Our compliance posture covers SOC 2 certification, ISO 27001 alignment, and HIPAA-ready frameworks for healthcare AI engagements. All data handling follows GDPR requirements by default, with region-specific residency options."
+          },
+          {
+            "title": "Evaluation and Observability",
+            "body": "Every model we put into production is wrapped in an evaluation suite covering accuracy, hallucination rate, bias checks, latency, and cost, with continuous monitoring. We red-team new releases before they ship."
+          },
+          {
+            "title": "Human in the Loop",
+            "body": "For consequential decisions in hiring, lending, clinical, and legal workflows, we design human-review checkpoints into the process by default. A qualified human reviews and approves before any output influences a final decision."
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "process",
+      "value": {
+        "id": "process",
+        "invert": true,
+        "eyebrow": "Our Process",
+        "heading": "Our Framework for Building <br class=\"hidden lg:inline\" /> Scalable Software",
+        "lead": "We bring together product discovery, technical architecture, development, testing, and deployment to create software that performs beyond launch. Every stage is aligned with your business requirements, technical priorities, user needs, and long-term growth plans.",
+        "items": [
+          {
+            "step": "01",
+            "title": "Requirement Analysis",
+            "body": "Collaborate with stakeholders to define business goals, user journeys, and technical requirements. We conduct feasibility analysis, identify system dependencies, and document functional and non-functional requirements to ensure a clear development roadmap."
+          },
+          {
+            "step": "02",
+            "title": "Planning & UI/UX Design",
+            "body": "Create detailed system architecture, database schemas, and API contracts. Our design team develops wireframes and interactive prototypes, focusing on usability, accessibility, and scalable design systems aligned with your product vision."
+          },
+          {
+            "step": "03",
+            "title": "Agile Development Architecture",
+            "body": "Build modular, scalable applications using Agile sprints. We follow clean code practices, version control, and CI/CD pipelines while developing REST or GraphQL APIs, backend services, and integrations that align precisely with defined architecture."
+          },
+          {
+            "step": "04",
+            "title": "QA Testing & Bug Fixing",
+            "body": "Ensure exceptional quality through automated and manual testing, including unit, integration, regression, and performance testing. We identify bottlenecks, security vulnerabilities, and edge cases to deliver stable and production-ready software solutions."
+          },
+          {
+            "step": "05",
+            "title": "Deployment & Go-Live",
+            "body": "Deploy applications using secure, scalable cloud environments with CI/CD pipelines. We handle environment configuration, containerization, and release management to ensure smooth production rollout with minimal downtime."
+          },
+          {
+            "step": "06",
+            "title": "Maintenance & Support",
+            "body": "Provide ongoing monitoring, performance optimization, and issue resolution. We manage updates, scalability enhancements, and security patches to ensure your software remains reliable, efficient, and aligned with evolving business needs."
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "accordion",
+      "value": {
+        "id": "engagement",
+        "columns": 2,
+        "eyebrow": "Choose Fits For Project",
+        "heading": "Engagement Models We Offer",
+        "lead": "Choose the engagement model that fits your project needs. Whether you need a dedicated team, extra developers, or a fixed-cost solution for a well-defined scope, we have a model that works for you.",
+        "items": [
+          {
+            "title": "Dedicated Team",
+            "body": "Get full-time developers working only on your project, managed directly by you or with our support. Ideal for long-term builds or scaling an existing product without hiring in-house."
+          },
+          {
+            "title": "Time & Material Model",
+            "body": "Flexible and best for projects with changing requirements. You pay for the actual time and resources used, making it easier to adapt the scope as the product evolves."
+          },
+          {
+            "title": "Fixed Cost Model",
+            "body": "Set a clear scope, timeline, and budget from the start. This model works well for MVPs or projects with well-defined deliverables and limited variation."
+          },
+          {
+            "title": "Staff Augmentation",
+            "body": "Quickly add experienced developers to your in-house team without the overhead of hiring. We handle vetting, onboarding, and support so you can move faster."
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "id": "hire",
+        "heading": "Find Skilled Developers for Your Next Project",
+        "lead": "Get access to skilled mobile, web, software, cloud, and AI engineers who can complement your existing team. Bring the right technical expertise to your project and accelerate development without compromising quality.",
+        "button": {
+          "text": "Hire Dedicated Developers Today",
+          "href": "/contact-us/"
+        }
+      }
+    },
+    {
+      "discriminant": "industries",
+      "value": {
+        "id": "sectors",
+        "eyebrow": "Industry Specific",
+        "heading": "Industries We Serve",
+        "lead": "We develop industry-specific software solutions for healthcare, fintech, logistics, retail, and more, helping businesses tackle unique challenges with custom-built technology."
+      }
+    },
+    {
+      "discriminant": "techStack",
+      "value": {
+        "id": "stack",
+        "eyebrow": "Proven Technologies",
+        "heading": "Technology Stack We Use to <br class=\"hidden lg:inline\" />Develop Custom Software",
+        "lead": "Being a software development company, we bring proven technologies together to create solutions aligned with your performance, scalability, and security requirements."
+      }
+    },
+    {
+      "discriminant": "faq",
+      "value": {
+        "id": "faq",
+        "eyebrow": "FAQs",
+        "heading": "Frequently Asked Questions"
+      }
+    }
+  ]
+}

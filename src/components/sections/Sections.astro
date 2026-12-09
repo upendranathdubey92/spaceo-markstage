@@ -1,0 +1,60 @@
+---
+// Draws a page's sections in the order the page entry lists them, one component per `discriminant`.
+// Each component still draws its own band, so the markup is what it was before the page became a
+// Markstage entry; what changed is where the words come from. The editor's marks (data-ms-section,
+// data-ms-field) are added only when MARKSTAGE_EDITOR=1, so a normal build is unchanged.
+import Hero from '../v2/HeroV2.astro';
+import ClientLogos from '../ClientLogos.astro';
+import Ratings from '../Ratings.astro';
+import Services from '../v2/ServiceIndex.astro';
+import KeyStats from '../v2/DataStrip.astro';
+import Cta from '../CtaBanner.astro';
+import Partners from '../Partners.astro';
+import Work from '../v2/WorkScroller.astro';
+import Testimonials from '../Testimonials.astro';
+import Solutions from '../Solutions.astro';
+import Accordion from '../Accordion.astro';
+import WhyUs from '../WhyUs.astro';
+import Awards from '../Awards.astro';
+import Process from '../CardGrid.astro';
+import Industries from '../Industries.astro';
+import TechStack from '../TechStack.astro';
+import Faq from '../Faq.astro';
+import { planBindings } from './plan';
+import type { Section, SectionKind } from '../../lib/schema/sections';
+
+interface Props {
+  sections: Section[];
+}
+const { sections } = Astro.props;
+
+const COMPONENTS: Record<SectionKind, any> = {
+  hero: Hero,
+  clientLogos: ClientLogos,
+  ratings: Ratings,
+  services: Services,
+  keyStats: KeyStats,
+  cta: Cta,
+  partners: Partners,
+  work: Work,
+  testimonials: Testimonials,
+  solutions: Solutions,
+  accordion: Accordion,
+  whyUs: WhyUs,
+  awards: Awards,
+  process: Process,
+  industries: Industries,
+  techStack: TechStack,
+  faq: Faq,
+};
+
+const { binders, marks } = planBindings(sections);
+---
+
+{
+  sections.map((s, i) => {
+    const Comp = COMPONENTS[s.discriminant];
+    if (!Comp) throw new Error(`No component for section kind "${s.discriminant}"`);
+    return <Comp section={s.value} index={i} b={binders[i]} mark={marks[i]} />;
+  })
+}

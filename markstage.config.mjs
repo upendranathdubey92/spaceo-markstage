@@ -1,9 +1,23 @@
 import { defineConfig } from '@markstage/astro';
+import { options as schemaOptions } from './markstage/page-fields.mjs';
 
 export default defineConfig({
   siteName: 'Space-O Technologies',
 
+  /* The pages collection's field schema (markstage/page-fields.mjs): it tells the page editor which
+     kinds of section 'Add section' offers and what each one holds. */
+  schema: { keystatic: './markstage/page-fields.mjs', options: schemaOptions },
+
   collections: [
+    {
+      // the homepage and every other section-built page: one JSON file holding a `sections` list
+      id: 'pages',
+      label: 'Pages',
+      format: 'json',
+      dir: 'src/content/pages',
+      url: '{uri}',
+      fields: { url: 'uri' },
+    },
     {
       id: 'faq',
       label: 'FAQ',

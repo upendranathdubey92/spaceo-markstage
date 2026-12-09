@@ -1,0 +1,19 @@
+---
+// Live's `section-header--split`: a 740px heading column and a 520px lede, bottom aligned, 30px
+// apart. Every section that uses it binds the same three fields, so they are bound once here.
+import type { Binder } from '../../lib/markstage/bind';
+
+interface Props {
+  section: { eyebrow?: string; heading?: string; lead?: string };
+  b: Binder;
+}
+const { section, b } = Astro.props;
+---
+
+<div class="grid gap-[30px] lg:grid-cols-[740px_minmax(0,520px)] lg:items-end" data-reveal>
+  <div>
+    {section.eyebrow && <span class="eyebrow" {...b('eyebrow')} set:html={section.eyebrow} />}
+    <h2 class:list={['t-section text-ink', section.eyebrow && 'mt-2']} {...b('heading', 'rich')} set:html={section.heading} />
+  </div>
+  {section.lead && <p class="text-[16px] leading-[24px] text-muted" {...b('lead', 'rich')} set:html={section.lead} />}
+</div>

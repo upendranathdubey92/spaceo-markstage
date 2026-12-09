@@ -68,3 +68,14 @@ export const navigation = (navRaw?.default ?? navRaw ?? {}) as {
   primary: { label: string; href: string }[];
   footer: Record<string, { label: string; href: string }[]>;
 };
+
+/* The page entries Markstage edits: one JSON file per page, each a `sections` list. */
+const pageEntries = import.meta.glob('../content/pages/*.json', { eager: true }) as Record<string, Entry>;
+
+export const pages = Object.values(pageEntries).map((m: any) => (m.default ?? m)) as import('./schema/sections').Page[];
+
+export function pageAt(uri: string) {
+  const page = pages.find((p) => p.uri === uri);
+  if (!page) throw new Error(`No page entry has the address "${uri}" — add one in src/content/pages/`);
+  return page;
+}

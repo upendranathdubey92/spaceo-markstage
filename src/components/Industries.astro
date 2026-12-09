@@ -1,20 +1,18 @@
 ---
-import SectionHead from './SectionHead.astro';
+import SplitHead from './sections/SplitHead.astro';
+import type { SectionProps } from './sections/plan';
 import { industries } from '../lib/content';
+
+/* The tiles are the `industries` collection; the copy is the page's. */
+interface Props extends SectionProps {
+  mark?: Record<string, string>;
+}
+const { section, b, mark = {} } = Astro.props;
 ---
 
-<section id="sectors" class="band border-b border-line py-10 lg:pb-[50px] lg:pt-[60px]">
+<section id={section.id} class="band border-b border-line py-10 lg:pb-[50px] lg:pt-[60px]" {...mark}>
   <div class="mx-auto max-w-[1320px] px-[15px]">
-    <div class="grid gap-[30px] lg:grid-cols-[740px_minmax(0,520px)] lg:items-end" data-reveal>
-      <div>
-        <span class="eyebrow">Industry Specific</span>
-        <h2 class="t-section mt-2 text-ink">Industries We Serve</h2>
-      </div>
-      <p class="text-[16px] leading-[24px] text-muted">
-        We develop industry-specific software solutions for healthcare, fintech, logistics, retail,
-        and more, helping businesses tackle unique challenges with custom-built technology.
-      </p>
-    </div>
+    <SplitHead section={section} b={b} />
 
     <ul
       class="mt-[48px] grid gap-[30px] grid-cols-2 sm:grid-cols-3 lg:grid-cols-4"

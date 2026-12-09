@@ -1,37 +1,28 @@
 ---
+import SplitHead from '../sections/SplitHead.astro';
+import type { SectionProps } from '../sections/plan';
+import type { StatsSection } from '../../lib/schema/sections';
 
-/* Live section 03: a lede and four plain stat blocks, 330x160 each.
-   The figures and their labels are the live page's own. */
-const stats = [
-  ['16+', 'Years in Software Engineering'],
-  ['1200+', 'Happy Clients'],
-  ['300+', 'Software Solutions Developed'],
-  ['97%', 'Client Retention'],
-];
+/* Live section 03: a lede and four plain stat blocks, 330x160 each. */
+interface Props extends SectionProps<StatsSection> {
+  mark?: Record<string, string>;
+}
+const { section, b, mark = {} } = Astro.props;
+const stats = section.items ?? [];
 ---
 
-<section id="numbers" class="border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]">
+<section id={section.id} class="border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]" {...mark}>
   <div class="mx-auto max-w-[1320px] px-[15px]">
-    <div class="grid gap-[30px] lg:grid-cols-[740px_minmax(0,520px)] lg:items-end" data-reveal>
-      <div>
-        <span class="eyebrow">Key Stats</span>
-        <h2 class="t-section mt-2 text-ink">Technology-Driven. Human-Powered. AI-Focused.</h2>
-      </div>
-      <p class="text-[16px] leading-[24px] text-muted">
-        Years of experience. Thousands of successful projects. Businesses that continue to trust
-        us. Explore the numbers that reflect our expertise, capabilities, and commitment to
-        delivering software that drives business growth.
-      </p>
-    </div>
+    <SplitHead section={section} b={b} />
 
-    <dl class="mt-[48px] grid grid-cols-2 gap-[30px] lg:grid-cols-4" data-reveal-group>
+    <dl class="mt-[48px] grid grid-cols-2 gap-[30px] lg:grid-cols-4" data-reveal-group {...b('items', 'list')}>
       {
-        stats.map(([v, l]) => (
+        stats.map((s, i) => (
           <div class="brackets-on-hover border border-[#e6e6e6] p-6" data-reveal>
-            <dt class="text-[34px] font-medium leading-[1.6] text-muted">
-              {v}
+            <dt class="text-[34px] font-medium leading-[1.6] text-muted" {...b(`items.${i}.value`)}>
+              {s.value}
             </dt>
-            <dd class="text-[16px] leading-[1.6] text-muted">{l}</dd>
+            <dd class="text-[16px] leading-[1.6] text-muted" {...b(`items.${i}.label`)}>{s.label}</dd>
           </div>
         ))
       }
