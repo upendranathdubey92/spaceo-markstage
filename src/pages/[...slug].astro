@@ -1,0 +1,31 @@
+---
+// Every page the editor makes. A page entry in src/content/pages/ carries its own address (`uri`)
+// and its `sections`; this route builds one page per entry, so a new page needs no new code.
+// Astro gives a hand-written route priority over this one, so the pages that still have their own
+// .astro file keep it; the catch-all only picks up what nothing else claims.
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Sections from '../components/sections/Sections.astro';
+import Footer from '../components/Footer.astro';
+import { pages } from '../lib/content';
+
+export function getStaticPaths() {
+  return pages
+    .filter((page) => page.uri && page.uri !== '/')
+    .map((page) => ({
+      // "/our-work/" becomes the slug "our-work"
+      params: { slug: page.uri.replace(/^\/+|\/+$/g, '') },
+      props: { page },
+    }));
+}
+
+const { page } = Astro.props;
+---
+
+<Base title={page.seo?.title ?? page.title} description={page.seo?.description ?? ''}>
+  <Header />
+  <main id="main" tabindex="-1">
+    <Sections sections={page.sections ?? []} />
+  </main>
+  <Footer />
+</Base>

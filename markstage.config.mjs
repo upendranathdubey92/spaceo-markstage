@@ -17,6 +17,28 @@ export default defineConfig({
     parts: { header: 'Header', footer: 'Footer', stickyCta: 'Sticky bar' },
   },
 
+  /* Page frames and page types (docs/API-PAGE-TYPES.md). Without a type the editor cannot make a
+     page at all: its New sheet needs one to know what the page starts as. A type with no Library
+     template starts the page blank, and sections are added in the editor. */
+  frames: true,
+  pageTypes: {
+    key: 'pageType',
+    types: [
+      {
+        id: 'landing',
+        label: 'Landing page',
+        collections: ['pages'],
+        frame: 'full',
+      },
+      {
+        id: 'plain',
+        label: 'Plain page',
+        collections: ['pages'],
+        frame: 'plain',
+      },
+    ],
+  },
+
   collections: [
     {
       id: 'settings',
@@ -32,6 +54,7 @@ export default defineConfig({
       format: 'json',
       dir: 'src/content/pages',
       url: '{uri}',
+      frame: 'full',
       fields: { url: 'uri' },
     },
     {
