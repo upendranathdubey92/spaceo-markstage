@@ -9,10 +9,11 @@
   "address": "2 County Court Blvd., Suite 400, Brampton, Ontario L6W 3W8",
   "phones": [
     {
-      "label": "Sales",
+      "label": "",
       "number": "+1 (902) 388-4599"
     }
   ],
   "source": "live site, verbatim",
-  "flagImage": "/flags/canada.svg"
+  "flagImage": "/flags/canada.svg",
+  "sprite": "-220px 0"
 }

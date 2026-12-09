@@ -1,5 +1,5 @@
 {
-  "title": "India (Headquarters) — Service Division",
+  "title": "India (Headquarters) - Service Division",
   "order": 1,
   "country": "India",
   "flag": "🇮🇳",
@@ -18,5 +18,6 @@
     }
   ],
   "source": "live site, verbatim",
-  "flagImage": "/flags/india.svg"
+  "flagImage": "/flags/india.svg",
+  "sprite": "0 0"
 }

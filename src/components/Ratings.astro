@@ -9,18 +9,18 @@ import { ratings } from '../lib/content';
 <section id="ratings" class="border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]">
   <div class="mx-auto max-w-[1320px] px-[15px]">
     {/* live keeps the heading on the left and the lede on the right */}
-    <div class="grid gap-8 lg:grid-cols-2" data-reveal>
+    <div class="grid gap-[30px] lg:grid-cols-[740px_minmax(0,520px)] lg:items-end" data-reveal>
       <div>
         <span class="eyebrow">Industry Trust</span>
-        <h2 class="t-section mt-4 text-ink">Recognized Across Top Platforms</h2>
+        <h2 class="t-section mt-2 text-ink">Recognized Across<br class="hidden lg:inline" />Top Platforms</h2>
       </div>
-      <p class="self-end text-[16px] leading-[1.6] text-muted">
+      <p class="text-[16px] leading-[24px] text-muted">
         Consistently top-rated by the clients we serve and the platforms that evaluate us &mdash;
         our ratings reflect 16+ years of delivering results.
       </p>
     </div>
 
-    <ul class="mt-10 grid gap-[30px] sm:grid-cols-3" data-reveal-group>
+    <ul class="mt-[48px] grid gap-[30px] sm:grid-cols-3" data-reveal-group>
       {
         ratings.map((r) => (
           <li class="border border-[#e6e6e6] p-6" data-reveal>

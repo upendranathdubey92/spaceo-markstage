@@ -1,28 +1,36 @@
 ---
-import SectionHead from './SectionHead.astro';
 import { techStack } from '../lib/content';
+
+/* Live: a white band, a 200px label column, then square 50px-tall chips with
+   a 24px icon. Every chip is the same height whatever its icon. */
 ---
 
-<section id="stack" class="band-invert border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]">
+<section id="stack" class="border-b border-line bg-bg py-10 lg:pb-[40px] lg:pt-[60px]">
   <div class="mx-auto max-w-[1320px] px-[15px]">
-    <div class="grid gap-8 lg:grid-cols-2" data-reveal>
+    <div class="grid gap-[30px] lg:grid-cols-[740px_minmax(0,520px)] lg:items-end" data-reveal>
       <div>
-        <h2 class="t-section text-ink">Technology Stack We Use to Develop Custom Software</h2>
+        <span class="eyebrow">Proven Technologies</span>
+        <h2 class="t-section mt-2 text-ink">
+          Technology Stack We Use to <br class="hidden lg:inline" />Develop Custom Software
+        </h2>
       </div>
-      <p class="self-end text-[16px] leading-[1.6] text-muted">
+      <p class="text-[16px] leading-[24px] text-muted">
         Being a software development company, we bring proven technologies together to create
         solutions aligned with your performance, scalability, and security requirements.
       </p>
     </div>
 
-    <div class="mt-10 flex flex-col" data-reveal-group>
+    <div class="mt-[48px] flex flex-col" data-reveal-group>
       {
         techStack.map((g) => (
-          <div class="border-b border-line py-5 lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-8" data-reveal>
-            <h3 class="text-[20px] font-medium leading-[1.5] text-muted">{g.heading}</h3>
-            <ul class="mt-4 flex flex-wrap gap-3 lg:mt-0">
+          <div
+            class="mb-[30px] border-b border-[#efefef] pb-[15px] last:mb-0 last:border-b-0 last:pb-0 lg:grid lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-x-[30px]"
+            data-reveal
+          >
+            <h3 class="self-start text-[20px] font-medium leading-[30px] text-muted">{g.heading}</h3>
+            <ul class="mt-4 flex flex-wrap lg:mt-0">
               {g.items.map((i) => (
-                <li class="flex items-center gap-2 rounded-[6px] border border-[#e6e6e6] bg-white px-4 py-2.5 text-[15px] text-ink">
+                <li class="mx-[5px] mb-[15px] flex h-[50px] items-center border border-[#e6e6e6] px-4 text-[16px] leading-[25.6px] text-muted">
                   {i.icon && (
                     <img
                       src={i.icon}
@@ -31,7 +39,7 @@ import { techStack } from '../lib/content';
                       height="24"
                       loading="lazy"
                       decoding="async"
-                      class="h-6 w-6 shrink-0 object-contain"
+                      class="mr-[10px] h-6 w-6 shrink-0 object-contain"
                     />
                   )}
                   {i.name}

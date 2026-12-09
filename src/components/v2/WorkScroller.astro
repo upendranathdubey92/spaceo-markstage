@@ -8,10 +8,10 @@ import { caseStudies as projects } from '../../lib/content';
 
 <section id="work" class="band border-b border-line py-10 lg:pb-[50px] lg:pt-[60px]">
   <div class="mx-auto max-w-[1320px] px-[15px]">
-    <div class="grid gap-8 lg:grid-cols-2" data-reveal>
+    <div class="grid gap-[30px] lg:grid-cols-[740px_minmax(0,520px)] lg:items-end" data-reveal>
       <div>
         <span class="eyebrow">Success Stories</span>
-        <h2 class="t-section mt-4 text-ink">
+        <h2 class="t-section mt-2 text-ink">
           Our Software Development Projects &amp; Case Studies
         </h2>
       </div>
@@ -24,7 +24,7 @@ import { caseStudies as projects } from '../../lib/content';
       </div>
     </div>
 
-    <div class="mt-10 space-y-10" data-reveal-group>
+    <div class="mt-[48px] space-y-10" data-reveal-group>
       {
         projects.map((p, i) => (
           <article class="grid grid-cols-1 border border-[#e6e6e6] bg-white lg:grid-cols-2" data-reveal>

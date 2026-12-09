@@ -8,9 +8,12 @@ import { faqs } from '../lib/content';
 
 <section id="faq" class="band border-b border-line py-10 lg:pb-[50px] lg:pt-[60px]">
   <div class="mx-auto max-w-[1320px] px-[15px]">
-    <h2 class="t-section text-center text-ink" data-reveal>Frequently Asked Questions</h2>
+    <div class="text-center" data-reveal>
+      <span class="eyebrow">FAQs</span>
+      <h2 class="t-section mt-2 text-ink">Frequently Asked Questions</h2>
+    </div>
 
-    <div class="mt-10 space-y-5" data-reveal-group>
+    <div class="mt-[48px] space-y-5" data-reveal-group>
       {
         faqs.map((f, i) => (
           <details class="faq group border border-[#e6e6e6] bg-white" open={i === 0} data-reveal>

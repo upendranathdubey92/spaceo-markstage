@@ -28,7 +28,7 @@ const { id, eyebrow, title, lede, items, band = false } = Astro.props;
     <div class="grid gap-10 lg:grid-cols-2 lg:gap-16">
       <div data-reveal>
         {eyebrow && <span class="eyebrow">{eyebrow}</span>}
-        <h2 class="t-section mt-4 text-ink"><Fragment set:html={title} /></h2>
+        <h2 class="t-section mt-2 text-ink"><Fragment set:html={title} /></h2>
         {lede && <p class="mt-5 text-[16px] leading-[1.6] text-muted">{lede}</p>}
       </div>
 

@@ -1,5 +1,5 @@
 {
-  "title": "India — Product Division",
+  "title": "India - Product Division",
   "order": 2,
   "country": "India",
   "flag": "🇮🇳",
@@ -9,5 +9,6 @@
   "address": "B-301-307, Sankalp Iconic Tower, Near Iscon Cross Road, Ambli – Bopal Rd, Ahmedabad, Gujarat 380058",
   "phones": [],
   "source": "live site, verbatim",
-  "flagImage": "/flags/india.svg"
+  "flagImage": "/flags/india.svg",
+  "sprite": "-330px 0"
 }

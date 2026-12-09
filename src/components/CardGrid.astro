@@ -1,6 +1,4 @@
 ---
-import SectionHead from './SectionHead.astro';
-import Icon from './Icon.astro';
 import type { IconName } from '../lib/icons';
 
 interface Card {
@@ -24,7 +22,6 @@ interface Props {
 
 const {
   id,
-  index,
   eyebrow,
   title,
   lede,
@@ -39,32 +36,34 @@ const cols = columns === 2 ? 'lg:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3';
 
 <section
   id={id}
-  class={`${invert ? 'band ' : ''}border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]`}
+  class={`${invert ? 'band' : 'bg-bg'} border-b border-line py-10 lg:pb-[50px] lg:pt-[60px]`}
 >
   <div class="mx-auto max-w-[1320px] px-[15px]">
-    <div class="grid gap-8 lg:grid-cols-2">
-      <div>
-        <h2 class="t-section text-ink" data-reveal><Fragment set:html={title} /></h2>
+    <div class="grid gap-[30px] lg:grid-cols-[740px_minmax(0,520px)] lg:items-end">
+      <div data-reveal>
+        {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+        <h2 class:list={[eyebrow && 'mt-2', 't-section text-ink']}><Fragment set:html={title} /></h2>
       </div>
       {lede && (
-        <p class="self-end text-[16px] leading-[1.6] text-muted" data-reveal>{lede}</p>
+        <p class="text-[16px] leading-[24px] text-muted" data-reveal>{lede}</p>
       )}
     </div>
 
-    {/* live draws every card the same way: a hairline box, the step number
-        grey at the top right, then the title and the body */}
-    <div class={`mt-10 grid gap-[30px] ${cols}`} data-reveal-group>
+    {/* live: 30px/24px padding, a 22px title held clear of the grey numeral
+        pinned top right, and the corner brackets on the first card only */}
+    <div class={`mb-[30px] mt-[48px] grid gap-[30px] ${cols}`} data-reveal-group>
       {cards.map((c, i) => (
-        <div class="border border-[#e6e6e6] p-6" data-reveal>
-          <div class="flex items-start justify-between gap-4">
-            <h3 class="text-[20px] font-semibold leading-[1.4] text-ink">{c.title}</h3>
-            {(timeline || c.step) && (
-              <span class="numeral shrink-0 select-none self-start leading-none" aria-hidden="true">
-                {c.step ?? String(i + 1).padStart(2, '0')}
-              </span>
-            )}
-          </div>
-          <p class="-mt-4 text-[16px] leading-[1.6] text-muted">{c.body}</p>
+        <div
+          class:list={[i === 0 && 'card-brackets', 'relative border border-[#e6e6e6] px-6 py-[30px]']}
+          data-reveal
+        >
+          <h3 class="mb-2.5 pr-20 text-[22px] font-semibold leading-[30.8px] text-ink">{c.title}</h3>
+          {(timeline || c.step) && (
+            <span class="numeral absolute right-5 top-[5px] select-none" aria-hidden="true">
+              {c.step ?? String(i + 1).padStart(2, '0')}
+            </span>
+          )}
+          <p class="text-[16px] leading-[24px] text-muted">{c.body}</p>
         </div>
       ))}
     </div>

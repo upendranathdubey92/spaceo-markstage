@@ -1,31 +1,32 @@
 ---
-import SectionHead from './SectionHead.astro';
-import Icon from './Icon.astro';
-import type { IconName } from '../lib/icons';
 import { solutions } from '../lib/content';
+
+/* Live: a split header (740 / 520, bottom aligned), then nine hairline cards
+   in three columns. The first card carries the corner brackets. */
 ---
 
 <section id="solutions" class="border-b border-line bg-bg py-10 lg:pb-[50px] lg:pt-[60px]">
   <div class="mx-auto max-w-[1320px] px-[15px]">
-    <div class="grid gap-8 lg:grid-cols-2" data-reveal>
+    <div class="grid gap-[30px] lg:grid-cols-[740px_minmax(0,520px)] lg:items-end" data-reveal>
       <div>
-        <span class="eyebrow">Custom Solutions</span>
-        <h2 class="t-section mt-4 text-ink">AI-Integrated Custom Software Solutions We Develop</h2>
+        <span class="eyebrow">Customizable &amp; Scalable</span>
+        <h2 class="t-section mt-2 text-ink">AI-Integrated Custom Software Solutions We Develop</h2>
       </div>
-      <p class="self-end text-[16px] leading-[1.6] text-muted">Partner with a software development company that delivers intelligent, customized software across CRM, ERP, fleet, and learning management systems, built to enhance efficiency and automate routine business processes.</p>
+      <p class="text-[16px] leading-[24px] text-muted">Partner with a software development company that delivers intelligent, customized software across CRM, ERP, fleet, and learning management systems, built to enhance efficiency and automate routine business processes.</p>
     </div>
 
     <div
-      class="mt-10 grid gap-[30px] sm:grid-cols-2 lg:grid-cols-3"
+      class="mt-[48px] grid gap-[30px] sm:grid-cols-2 lg:grid-cols-3"
       data-reveal-group
     >
       {
-        solutions.map((c) => (
-          <div class="flex flex-col border border-[#e6e6e6] p-6" data-reveal>
-            <h3 class="mt-6 font-display text-lg font-medium leading-snug tracking-tight text-ink">
-              {c.title}
-            </h3>
-            <p class="mt-4 text-[16px] leading-[1.6] text-muted">{c.body}</p>
+        solutions.map((c, i) => (
+          <div
+            class:list={[i === 0 && 'card-brackets', 'flex flex-col border border-[#e6e6e6] p-6']}
+            data-reveal
+          >
+            <h3 class="mb-3 text-[20px] font-semibold leading-[28px] text-ink">{c.title}</h3>
+            <p class="text-[16px] leading-[24px] text-muted">{c.body}</p>
           </div>
         ))
       }
