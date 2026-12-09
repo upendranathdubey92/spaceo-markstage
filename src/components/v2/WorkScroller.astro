@@ -33,10 +33,11 @@ const { section, b, mark = {} } = Astro.props;
               <h3 class="text-[24px] font-medium leading-[1.4] text-ink">{p.title}</h3>
               <p class="mt-4 text-[16px] leading-[1.6] text-muted">{p.body}</p>
               <a
-                href="/our-work/"
+                href={section.cardLink.href}
                 class="mt-6 inline-flex items-center gap-2 self-start border-b border-ink pb-1 text-[16px] text-ink hover:border-[#e23c3c] hover:text-[#e23c3c]"
+                {...b('cardLink.text')}
               >
-                See Project Details
+                {section.cardLink.text}
                 <img src="/live/ui/arrow-black-new.svg" alt="" width="20" height="16" aria-hidden="true" class="h-4 w-5" />
               </a>
             </div>

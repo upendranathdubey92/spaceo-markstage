@@ -344,6 +344,10 @@
           "text": "See What We’ve Built",
           "href": "/our-work/",
           "variant": "ghost"
+        },
+        "cardLink": {
+          "text": "See Project Details",
+          "href": "/our-work/"
         }
       }
     },
@@ -400,7 +404,13 @@
             "role": "CEO & Co-Founder, Chamfr",
             "place": "Oakland, California"
           }
-        ]
+        ],
+        "summaryLabel": "Project Summary",
+        "viewAll": {
+          "text": "View All",
+          "href": "/our-work/"
+        },
+        "score": "5.0"
       }
     },
     {

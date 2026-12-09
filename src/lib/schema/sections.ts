@@ -66,6 +66,7 @@ export interface PartnersSection extends Base {
 
 export interface WorkSection extends Base {
   button?: Button;
+  cardLink: { text: string; href: string };
 }
 
 export interface Review {
@@ -82,6 +83,9 @@ export interface Review {
 
 export interface TestimonialsSection extends Base {
   items: Review[];
+  summaryLabel: string;
+  viewAll: { text: string; href: string };
+  score: string;
   scoreLabels: string[];
 }
 

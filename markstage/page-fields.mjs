@@ -75,10 +75,13 @@ const KINDS = {
     label: 'Partners',
     fields: { items: array(object({ name: text('Name'), src: text('Badge file') }, 'Partner'), 'Partners') },
   },
-  work: copyOnly('Case studies', { button: button() }),
+  work: copyOnly('Case studies', { button: button(), cardLink: object({ text: text('Text'), href: text('Address') }, 'Project link') }),
   testimonials: {
     label: 'Client reviews',
     fields: {
+      summaryLabel: text('Summary label'),
+      viewAll: object({ text: text('Text'), href: text('Address') }, 'View all link'),
+      score: text('Score'),
       scoreLabels: array(text('Label'), 'Score labels'),
       items: array(
         object(
